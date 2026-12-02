@@ -11,7 +11,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   color: #fff;
   background:
     linear-gradient(rgba(20,12,8,.55), rgba(20,12,8,.75)),
-    url("../img/haydarpasa-kapak.jpg") center / cover no-repeat;
+    url("../img/kapak.jpg") center / cover no-repeat;
 }
 .hero h1 { font-size: clamp(2rem, 6vw, 3.8rem); margin: 0 0 .5rem; letter-spacing: .02em; }
 .hero p { margin: 0 0 1.5rem; opacity: .9; }
