@@ -25,3 +25,14 @@ h2 { color: #8b2e1f; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
 .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 audio { width: 100%; }
 img { max-width: 100%; height: auto; }
+.sol-gorsel {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 45%;
+  background: url("../img/sol-gorsel.jpg") left center / cover no-repeat;
+  opacity: .25;
+  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent);
+  mask-image: linear-gradient(to right, #000 30%, transparent);
+  pointer-events: none;
+}
+.hero-icerik { position: relative; z-index: 1; }
