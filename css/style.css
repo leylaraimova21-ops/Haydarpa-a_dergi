@@ -12,6 +12,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   background:
     linear-gradient(rgba(20,12,8,.55), rgba(20,12,8,.75)),
     url("../img/kapak.jpg") center / cover no-repeat;
+  isolation: isolate;
 }
 .hero h1 {
   position: absolute;
@@ -28,16 +29,17 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
 .hero .kredi { position: absolute; right: 1rem; bottom: .5rem; margin: 0; font-size: .75rem; opacity: .7; }
 
 .sol-gorsel {
+ .sol-gorsel {
   position: absolute;
   top: 0; bottom: 0; left: 0;
   width: 45%;
-  background: url("../img/sol-gorsel.jpg") left center / cover no-repeat;
-  opacity: .15;
+  background: url("../sol-gorsel.jpg") left center / cover no-repeat;
+  opacity: .25;
   -webkit-mask-image: linear-gradient(to right, #000 30%, transparent);
   mask-image: linear-gradient(to right, #000 30%, transparent);
   pointer-events: none;
+  z-index: -1;
 }
-.hero-icerik { position: relative; z-index: 1; }
 
 section { margin: 3rem 0; }
 h2 { color: #8b2e1f; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
