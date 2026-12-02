@@ -24,7 +24,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   top: 0; bottom: 0; left: 0;
   width: 45%;
   background: url("../img/sol-gorsel.jpg") left center / cover no-repeat;
-  opacity: .25;
+  opacity: .15;
   -webkit-mask-image: linear-gradient(to right, #000 30%, transparent);
   mask-image: linear-gradient(to right, #000 30%, transparent);
   pointer-events: none;
