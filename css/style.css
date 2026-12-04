@@ -5,6 +5,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
 .hero {
   position: relative;
   isolation: isolate;
+  display: flow-root;
   min-height: 75vh;
   color: #fff;
   background:
