@@ -9,7 +9,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   color: #fff;
   background:
     linear-gradient(rgba(20,12,8,.55), rgba(20,12,8,.75)),
-    url("../kapak.jpg") center / cover no-repeat;
+    url("../kapak1.jpg") center / cover no-repeat;
 }
 
 .hero-baslik {
