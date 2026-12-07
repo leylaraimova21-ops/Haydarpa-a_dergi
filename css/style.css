@@ -15,7 +15,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(20,12,8,.55), rgba(20,12,8,.75));
+  background: linear-gradient(rgba(20,12,8,.35), rgba(20,12,8,.6));
   z-index: -2;
 }
 
@@ -43,9 +43,11 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
 .slayt.onceki { opacity: 1; z-index: 1; transition: none; }
 .slayt.aktif  { opacity: 1; z-index: 2; }
 
+/* script çalışmazsa ilk fotoğraf yine de görünsün */
+.slaytlar:not(.hazir) .slayt:first-child { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
-  .slayt { animation: none; }
-  .slayt:nth-child(1) { opacity: 1; }
+  .slayt { transition: none; }
 }
 
 /* ---------- Başlık, menü, kredi ---------- */
@@ -86,6 +88,10 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   margin: 0;
   font-size: .75rem;
   opacity: .7;
+}
+
+@media (max-width: 700px) {
+  .hero { min-height: 70vh; }
 }
 
 /* ---------- Genel içerik ---------- */
@@ -132,7 +138,3 @@ img { max-width: 100%; height: auto; }
 .kart:hover { border-color: #8b2e1f; transform: translateY(-3px); }
 .kart h2 { margin: 0 0 .4rem; border: none; padding: 0; font-size: 1.3rem; }
 .kart p { margin: 0; font-size: .95rem; color: #555; }
-
-@media (prefers-reduced-motion: reduce) {
-  .slayt { transition: none; }
-}
