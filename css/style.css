@@ -206,19 +206,9 @@ footer {
 .yan h2 { margin: 0 0 .2rem; border: 0; padding: 0; font-size: 1.4rem; color: var(--yazi); }
 .yan-alt { font: .8rem var(--sans); color: var(--gri); margin: 0 0 1rem; }
 
-.haber-liste { list-style: none; margin: 0 0 1rem; padding: 0; }
-.haber-liste li { border-top: 1px solid var(--cizgi); padding: .9rem 0; }
-.haber-liste .tarih {
-  display: block;
-  font: 600 .7rem var(--sans);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--vurgu);
-  margin-bottom: .25rem;
-}
-.haber-liste a { font-weight: 600; font-size: 1.05rem; line-height: 1.35; text-decoration: none; }
-.haber-liste a:hover { color: var(--vurgu); }
-.yan iframe { max-width: 100%; }
+.fb-kutu { margin: 0 0 1rem; overflow: hidden; }
+.fb-kutu iframe { display: block; max-width: 100%; }
+.fb-not { font: .75rem var(--sans); color: var(--gri); margin: .6rem 0 0; }
 
 @media (max-width: 900px) {
   .kapsayici { grid-template-columns: 1fr; gap: 2rem; }
