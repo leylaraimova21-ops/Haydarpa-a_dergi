@@ -6,23 +6,6 @@
   <title>Haydarpaşa E-Dergi</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-  <script>
-  const slaytlar = document.querySelectorAll('.slayt');
-  const BEKLEME = 4500;
-  let sira = 0;
-
-  slaytlar[0].classList.add('aktif');
-
-  setInterval(() => {
-    const onceki = slaytlar[sira];
-    sira = (sira + 1) % slaytlar.length;
-
-    slaytlar.forEach(s => s.classList.remove('onceki'));
-    onceki.classList.remove('aktif');
-    onceki.classList.add('onceki');
-    slaytlar[sira].classList.add('aktif');
-  }, BEKLEME);
-</script>
 <body>
 
   <header class="hero">
@@ -51,6 +34,7 @@
       <a href="dayanisma.html">Haydarpaşa Dayanışması</a>
     </nav>
 
+    <p class="kredi">Görseller: Kaynakça sayfasında</p>
   </header>
 
   <main>
@@ -77,12 +61,32 @@
     </section>
 
     <section id="tango">
-      <h2>Haydarpaşa Dayanışması</h2>
+      <h2>Tango Dayanışması</h2>
       <p>Etkinlik anlatımı, fotoğraflar, videolar...</p>
     </section>
   </main>
 
-  <footer>© Tarihi Çevre Koruma ve Restorasyon Tasarımı · Kocaeli Üniversitesi</footer>
+  <footer>© Restorasyon Grubu · Kocaeli Üniversitesi</footer>
+
+  <script>
+    const kutu = document.querySelector('.slaytlar');
+    const slaytlar = document.querySelectorAll('.slayt');
+    const BEKLEME = 4500; // her fotoğrafın ekranda kalma süresi (ms)
+    let sira = 0;
+
+    kutu.classList.add('hazir');
+    slaytlar[0].classList.add('aktif');
+
+    setInterval(() => {
+      const onceki = slaytlar[sira];
+      sira = (sira + 1) % slaytlar.length;
+
+      slaytlar.forEach(s => s.classList.remove('onceki'));
+      onceki.classList.remove('aktif');
+      onceki.classList.add('onceki');
+      slaytlar[sira].classList.add('aktif');
+    }, BEKLEME);
+  </script>
 
 </body>
 </html>
