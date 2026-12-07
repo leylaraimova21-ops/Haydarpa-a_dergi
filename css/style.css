@@ -29,15 +29,15 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   background-position: center 30%;
   background-repeat: no-repeat;
   opacity: 0;
-  animation: gecis 27 s infinite;
+  animation: gecis 31.5 s infinite;
 }
 .slayt:nth-child(1) { background-image: url("../img/kapak1.jpg"); }
 .slayt:nth-child(2) { background-image: url("../img/kapak2.jpg"); animation-delay: 4.5s; }
 .slayt:nth-child(3) { background-image: url("../img/kapak3.jpg"); animation-delay: 9s; }
 .slayt:nth-child(4) { background-image: url("../img/kapak4.jpg"); animation-delay: 13.5s; }
 .slayt:nth-child(5) { background-image: url("../img/kapak5.jpg"); animation-delay: 18s; }
-.slayt:nth-child(5) { background-image: url("../img/kapak6.jpg"); animation-delay: 22.5s; }
-.slayt:nth-child(5) { background-image: url("../img/kapak7.jpg"); animation-delay: 27s; }
+.slayt:nth-child(6) { background-image: url("../img/kapak6.jpg"); animation-delay: 22.5s; }
+.slayt:nth-child(7) { background-image: url("../img/kapak7.jpg"); animation-delay: 27s; }
 
 @keyframes gecis {
   0%   { opacity: 0; }
