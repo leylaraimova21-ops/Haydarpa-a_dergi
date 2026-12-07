@@ -24,7 +24,6 @@ audio { width: 100%; }
   color: #fff;
   background: #1c120d;
 }
-/* menünün okunması için üstte, altyazı için altta hafif karartma */
 .hero::after {
   content: "";
   position: absolute;
@@ -121,8 +120,6 @@ audio { width: 100%; }
 }
 
 /* ---------- Ana sayfa düzeni ---------- */
-.sayfa { max-width: 1160px; padding: 2.5rem 1.2rem; }
-
 .lead { max-width: 760px; padding-bottom: 2.5rem; border-bottom: 1px solid var(--cizgi); }
 .etiket {
   font: 600 .72rem var(--sans);
@@ -160,7 +157,7 @@ audio { width: 100%; }
 
 .yazi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 2rem;
 }
 .yazi { border-top: 1px solid var(--cizgi); padding-top: 1rem; }
@@ -184,6 +181,55 @@ footer {
   padding: 1.5rem 1.2rem;
   font: .8rem var(--sans);
   color: var(--gri);
+}
+
+/* ---------- Sağ yan sütun ---------- */
+.kapsayici {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.5rem 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 3rem;
+  align-items: start;
+}
+.kapsayici main { max-width: none; margin: 0; padding: 0; }
+
+.yan {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  border-left: 1px solid var(--cizgi);
+  padding-left: 2rem;
+}
+.yan h2 { margin: 0 0 .2rem; border: 0; padding: 0; font-size: 1.4rem; color: var(--yazi); }
+.yan-alt { font: .8rem var(--sans); color: var(--gri); margin: 0 0 1rem; }
+
+.haber-liste { list-style: none; margin: 0 0 1rem; padding: 0; }
+.haber-liste li { border-top: 1px solid var(--cizgi); padding: .9rem 0; }
+.haber-liste .tarih {
+  display: block;
+  font: 600 .7rem var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+  margin-bottom: .25rem;
+}
+.haber-liste a { font-weight: 600; font-size: 1.05rem; line-height: 1.35; text-decoration: none; }
+.haber-liste a:hover { color: var(--vurgu); }
+.yan iframe { max-width: 100%; }
+
+@media (max-width: 900px) {
+  .kapsayici { grid-template-columns: 1fr; gap: 2rem; }
+  .yan {
+    position: static;
+    max-height: none;
+    border-left: 0;
+    padding-left: 0;
+    border-top: 2px solid var(--yazi);
+    padding-top: 1.5rem;
+  }
 }
 
 /* ---------- Alt sayfaların üst çubuğu ---------- */
