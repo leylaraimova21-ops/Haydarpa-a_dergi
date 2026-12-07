@@ -3,72 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Haydarpaşa E-Dergi</title>
+  <title>Haydarpaşa ve Çevresi · KIRMIZI AKS E-Dergi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="hero">
-    <div class="slaytlar">
-      <div class="slayt"></div>
-      <div class="slayt"></div>
-      <div class="slayt"></div>
-      <div class="slayt"></div>
-      <div class="slayt"></div>
-      <div class="slayt"></div>
-      <div class="slayt"></div>
-    </div>
-
-    <div class="hero-baslik">
-      <h1>Haydarpaşa ve Çevresi</h1>
-      <p>KIRMIZI AKS e-dergisi · Sayı 1</p>
-    </div>
-
-    <nav>
+  <header class="ust">
+    <div class="ust-ince">KIRMIZI AKS e-dergisi · Sayı 1</div>
+    <a class="logo" href="index.html">Haydarpaşa ve Çevresi</a>
+    <nav class="menu">
       <a href="index.html">Ana sayfa</a>
-      <a href="khalkedon.html">Khalkedon Antik kent</a>
-      <a href="demiryol.html">Haydarpaşa Demiryol yapımı</a>
+      <a href="podcast.html">Podcast</a>
       <a href="yeldegirmeni.html">Yeldeğirmen Mahallesi</a>
-      <a href="vapur.html">Vapur iskelesi</a>
-      <a href="yangin.html">Yangınlar Kronolojisi</a>
-      <a href="dayanisma.html">Haydarpaşa Dayanışması</a>
-      <a href="sanat.html">Haydarpaşa ve Sanat</a>
+      <a href="yanginlar.html">Yangınlar kronolojisi</a>
+      <a href="gorseller.html">Görseller</a>
       <a href="kaynakca.html">Kaynakça</a>
+      <a href="dayanisma.html">Haydarpaşa Dayanışması</a>
     </nav>
-
-    <p class="kredi">Görseller: Kaynakça sayfasında</p>
   </header>
 
-  <main>
-    <section id="yazilar">
-      <h2>Yazılar</h2>
-      <article>
-        <h3>Başlık</h3>
-        <p>Metin buraya...</p>
-      </article>
+  <main class="sayfa">
+
+    <section class="lead">
+      <figure class="lead-gorsel">
+        <div class="slaytlar">
+          <div class="slayt"></div>
+          <div class="slayt"></div>
+          <div class="slayt"></div>
+          <div class="slayt"></div>
+          <div class="slayt"></div>
+          <div class="slayt"></div>
+          <div class="slayt"></div>
+        </div>
+        <figcaption>Görseller: Kaynakça sayfasında</figcaption>
+      </figure>
+
+      <div class="lead-metin">
+        <a class="etiket" href="yanginlar.html">Yangınlar</a>
+        <h2><a href="yanginlar.html">Yangınlar Kronolojisi</a></h2>
+        <p class="yazar">Yazan: İsim Soyisim</p>
+        <p>Haydarpaşa'nın tarihi boyunca yaşadığı yangınlar, hasarlar ve sonrasında yapılan müdahaleler.</p>
+        <a class="devam" href="yanginlar.html">Devamını oku →</a>
+      </div>
     </section>
 
-    <section id="video">
-      <h2>Video</h2>
+    <section class="bolum" id="yazilar">
+      <div class="bolum-baslik">
+        <h2>Son Yazılar</h2>
+        <a href="yazilar.html">Tüm yazılar →</a>
+      </div>
+      <div class="yazi-grid">
+        <article class="yazi">
+          <a class="etiket" href="#">Restorasyon</a>
+          <h3><a href="#">Yazı başlığı</a></h3>
+          <p class="yazar">Yazan: İsim Soyisim</p>
+          <p>Yazının iki cümlelik kısa özeti buraya gelir.</p>
+        </article>
+        <article class="yazi">
+          <a class="etiket" href="#">Mahalle</a>
+          <h3><a href="#">Yazı başlığı</a></h3>
+          <p class="yazar">Yazan: İsim Soyisim</p>
+          <p>Yazının iki cümlelik kısa özeti buraya gelir.</p>
+        </article>
+        <article class="yazi">
+          <a class="etiket" href="#">Tarih</a>
+          <h3><a href="#">Yazı başlığı</a></h3>
+          <p class="yazar">Yazan: İsim Soyisim</p>
+          <p>Yazının iki cümlelik kısa özeti buraya gelir.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bolum" id="ses">
+      <div class="bolum-baslik">
+        <h2>Podcast</h2>
+        <a href="podcast.html">Tüm bölümler →</a>
+      </div>
+      <div class="bant">
+        <h3>Bölüm başlığı</h3>
+        <p>Bölümün kısa açıklaması, konuklar, süre.</p>
+        <audio controls src="audio/kayit1.mp3"></audio>
+      </div>
+    </section>
+
+    <section class="bolum" id="video">
+      <div class="bolum-baslik">
+        <h2>Video</h2>
+      </div>
       <div class="video-wrap">
         <iframe src="https://www.youtube.com/embed/VIDEO_ID"
                 title="Video başlığı" allowfullscreen></iframe>
       </div>
     </section>
 
-    <section id="ses">
-      <h2>Ses Kayıtları</h2>
-      <p>Kayıt adı</p>
-      <audio controls src="audio/kayit1.mp3"></audio>
-    </section>
-
-    <section id="tango">
-      <h2>Haydarpaşa Dayanışması</h2>
+    <section class="bolum" id="tango">
+      <div class="bolum-baslik">
+        <h2>Haydarpaşa Dayanışması</h2>
+        <a href="dayanisma.html">Devamı →</a>
+      </div>
       <p>Etkinlik anlatımı, fotoğraflar, videolar...</p>
     </section>
+
   </main>
 
-  <footer>© Restorasyon Grubu · Kocaeli Üniversitesi</footer>
+  <footer>© KIRMIZI AKS · Restorasyon Grubu · Kocaeli Üniversitesi</footer>
 
   <script>
     const kutu = document.querySelector('.slaytlar');
