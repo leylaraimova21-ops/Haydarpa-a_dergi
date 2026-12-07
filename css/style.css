@@ -183,7 +183,7 @@ footer {
   color: var(--gri);
 }
 
-/* ---------- Sağ yan sütun ---------- */
+/* ---------- Sağ yan sütun: Facebook + Instagram alt alta ---------- */
 .kapsayici {
   max-width: 1160px;
   margin: 0 auto;
@@ -196,25 +196,36 @@ footer {
 .kapsayici main { max-width: none; margin: 0; padding: 0; }
 
 .yan {
-  position: sticky;
-  top: 1.5rem;
-  max-height: calc(100vh - 3rem);
-  overflow-y: auto;
   border-left: 1px solid var(--cizgi);
   padding-left: 2rem;
 }
 .yan h2 { margin: 0 0 .2rem; border: 0; padding: 0; font-size: 1.4rem; color: var(--yazi); }
-.yan-alt { font: .8rem var(--sans); color: var(--gri); margin: 0 0 1rem; }
+.yan-alt { font: .8rem var(--sans); color: var(--gri); margin: 0 0 1.2rem; }
 
-.fb-kutu { margin: 0 0 1rem; overflow: hidden; }
+.sosyal { border-top: 2px solid var(--yazi); padding-top: .8rem; margin-bottom: 2rem; }
+.sosyal-baslik {
+  margin: 0 0 .8rem;
+  font: 600 .78rem var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--yazi);
+}
+
+.fb-kutu { margin: 0 0 .8rem; overflow: hidden; }
 .fb-kutu iframe { display: block; max-width: 100%; }
-.fb-not { font: .75rem var(--sans); color: var(--gri); margin: .6rem 0 0; }
+.ig-kutu { margin: 0 0 .8rem; }
+.ig-kutu iframe {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--cizgi);
+  border-radius: 4px;
+}
+.fb-not { font: .75rem var(--sans); color: var(--gri); margin: 0; }
 
 @media (max-width: 900px) {
   .kapsayici { grid-template-columns: 1fr; gap: 2rem; }
   .yan {
-    position: static;
-    max-height: none;
     border-left: 0;
     padding-left: 0;
     border-top: 2px solid var(--yazi);
