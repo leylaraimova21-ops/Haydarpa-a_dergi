@@ -111,20 +111,39 @@
 
     <aside class="yan">
       <h2>Dayanışmadan Haberler</h2>
-      <p class="yan-alt">Haydarpaşa Dayanışması · Facebook</p>
+      <p class="yan-alt">Haydarpaşa Dayanışması</p>
 
-      <div class="fb-kutu">
-        <iframe
-          src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fp%2FHaydarpa%25C5%259Fa-Dayan%25C4%25B1%25C5%259Fmas%25C4%25B1-100064623882410%2F&tabs=timeline&width=300&height=520&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false"
-          width="300" height="520" title="Haydarpaşa Dayanışması Facebook paylaşımları"
-          style="border:none;overflow:hidden" scrolling="no" frameborder="0"
-          allowfullscreen="true"
-          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-          loading="lazy"></iframe>
+      <div class="sekmeler" role="tablist">
+        <button class="sekme" role="tab" type="button" data-panel="panel-fb" aria-selected="true">Facebook</button>
+        <button class="sekme" role="tab" type="button" data-panel="panel-ig" aria-selected="false">Instagram</button>
       </div>
 
-      <a class="devam" href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/" target="_blank" rel="noopener">Facebook'ta aç →</a>
-      <p class="fb-not">Paylaşımlar Facebook tarafından sunulur. Görünmüyorsa yukarıdaki bağlantıyı kullanın.</p>
+      <!-- Facebook -->
+      <div class="panel" id="panel-fb" role="tabpanel">
+        <div class="fb-kutu">
+          <iframe
+            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fp%2FHaydarpa%25C5%259Fa-Dayan%25C4%25B1%25C5%259Fmas%25C4%25B1-100064623882410%2F&tabs=timeline&width=300&height=520&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false"
+            width="300" height="520" title="Haydarpaşa Dayanışması Facebook paylaşımları"
+            style="border:none;overflow:hidden" scrolling="no" frameborder="0"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            loading="lazy"></iframe>
+        </div>
+        <a class="devam" href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/" target="_blank" rel="noopener">Facebook'ta aç →</a>
+      </div>
+
+      <!-- Instagram -->
+      <div class="panel" id="panel-ig" role="tabpanel" hidden>
+        <div class="ig-kutu">
+          <iframe
+            src="https://www.instagram.com/haydarpasadayanismasi/embed"
+            title="Haydarpaşa Dayanışması Instagram paylaşımları"
+            loading="lazy" scrolling="no" frameborder="0" allowtransparency="true"></iframe>
+        </div>
+        <a class="devam" href="https://www.instagram.com/haydarpasadayanismasi/" target="_blank" rel="noopener">Instagram'da aç →</a>
+      </div>
+
+      <p class="fb-not">Paylaşımlar Facebook ve Instagram tarafından sunulur. Görünmüyorsa "aç" bağlantısını kullanın.</p>
     </aside>
 
   </div>
@@ -132,6 +151,7 @@
   <footer>© KIRMIZI AKS · Restorasyon Grubu · Kocaeli Üniversitesi</footer>
 
   <script>
+    // ---- Slayt gösterisi ----
     const kutu = document.querySelector('.slaytlar');
     const slaytlar = document.querySelectorAll('.slayt');
     const BEKLEME = 4500; // her fotoğrafın ekranda kalma süresi (ms)
@@ -149,7 +169,11 @@
       onceki.classList.add('onceki');
       slaytlar[sira].classList.add('aktif');
     }, BEKLEME);
-  </script>
 
-</body>
-</html>
+    // ---- Facebook / Instagram sekmeleri ----
+    const sekmeler = document.querySelectorAll('.sekme');
+    const paneller = document.querySelectorAll('.panel');
+    sekmeler.forEach(b => {
+      b.addEventListener('click', () => {
+        sekmeler.forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+        paneller.forEach(p =>
