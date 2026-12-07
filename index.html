@@ -40,6 +40,26 @@
     <p class="hero-alt">KIRMIZI AKS e-dergisi · Sayı 1 · Görseller: Kaynakça sayfasında</p>
   </header>
 
+  <!-- ===== Ses kaydı: görseller ile tarihçe arasında ===== -->
+  <section class="ses-bandi" aria-label="Ses kaydı">
+    <div class="ses-ic">
+      <div class="ses-metin">
+        <span class="etiket">Ses kaydı</span>
+        <h2>Ses kaydının başlığı</h2>
+        <p>Kısa açıklama · Konuşmacı / kaynak · Süre</p>
+      </div>
+
+      <div class="oynatici">
+        <button type="button" class="oyn-btn" id="oyn-btn" aria-label="Oynat">
+          <span class="oyn-ikon" aria-hidden="true"></span>
+        </button>
+        <input type="range" class="oyn-bar" id="oyn-bar" min="0" max="100" step="0.1" value="0" aria-label="Ses kaydı konumu">
+        <span class="oyn-zaman" id="oyn-zaman">00:00 / 00:00</span>
+        <audio id="ses" preload="metadata" src="audio/tarihce.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
   <div class="kapsayici">
 
     <main>
@@ -123,12 +143,33 @@
 
   </div>
 
+  <!-- ===== Öne çıkan videolar (koyu bölüm) ===== -->
+  <section class="videolar" id="videolar">
+    <div class="videolar-ic">
+      <div class="videolar-ust">
+        <h2>Öne Çıkan Videolar</h2>
+        <a href="gorseller.html">Tüm videolar →</a>
+      </div>
+      <div class="videolar-govde">
+        <div class="vid-ana">
+          <div class="vid-oynatici" id="vid-oynatici"></div>
+          <div class="vid-alt">
+            <p class="vid-baslik" id="vid-baslik"></p>
+            <p class="vid-kredi" id="vid-kredi"></p>
+          </div>
+        </div>
+        <ul class="vid-liste" id="vid-liste"></ul>
+      </div>
+    </div>
+  </section>
+
   <footer>© KIRMIZI AKS · Restorasyon Grubu · Kocaeli Üniversitesi</footer>
 
   <script async defer crossorigin="anonymous"
           src="https://connect.facebook.net/tr_TR/sdk.js#xfbml=1&version=v23.0"></script>
 
   <script>
+    // ---- Slayt gösterisi ----
     const kutu = document.querySelector('.slaytlar');
     const slaytlar = document.querySelectorAll('.slayt');
     const BEKLEME = 4500; // her fotoğrafın ekranda kalma süresi (ms)
@@ -146,6 +187,146 @@
       onceki.classList.add('onceki');
       slaytlar[sira].classList.add('aktif');
     }, BEKLEME);
+
+    // ---- Ses oynatıcı ----
+    (function () {
+      const ses = document.getElementById('ses');
+      const btn = document.getElementById('oyn-btn');
+      const bar = document.getElementById('oyn-bar');
+      const zaman = document.getElementById('oyn-zaman');
+
+      function bicim(s) {
+        if (!isFinite(s)) s = 0;
+        const dk = Math.floor(s / 60);
+        const sn = Math.floor(s % 60);
+        return String(dk).padStart(2, '0') + ':' + String(sn).padStart(2, '0');
+      }
+
+      function guncelle() {
+        const d = ses.duration || 0;
+        const oran = d ? (ses.currentTime / d) * 100 : 0;
+        bar.value = oran;
+        bar.style.setProperty('--dolu', oran + '%');
+        zaman.textContent = bicim(ses.currentTime) + ' / ' + bicim(d);
+      }
+
+      btn.addEventListener('click', function () {
+        if (ses.paused) { ses.play(); } else { ses.pause(); }
+      });
+
+      ses.addEventListener('play', function () {
+        btn.classList.add('caliyor');
+        btn.setAttribute('aria-label', 'Duraklat');
+      });
+      ['pause', 'ended'].forEach(function (o) {
+        ses.addEventListener(o, function () {
+          btn.classList.remove('caliyor');
+          btn.setAttribute('aria-label', 'Oynat');
+        });
+      });
+      ['timeupdate', 'loadedmetadata', 'durationchange'].forEach(function (o) {
+        ses.addEventListener(o, guncelle);
+      });
+
+      bar.addEventListener('input', function () {
+        if (ses.duration) {
+          ses.currentTime = (bar.value / 100) * ses.duration;
+        }
+        guncelle();
+      });
+
+      guncelle();
+    })();
+
+    // ---- Öne çıkan videolar ----
+    // YouTube bağlantılarını buraya yapıştırın. Her video için bir satır.
+    // url: YouTube bağlantısı | baslik: görünecek başlık | sure: "13:49" (boş bırakılabilir) | kredi: yapımcı/kaynak (boş bırakılabilir)
+    const VIDEOLAR = [
+      { url: 'https://www.youtube.com/watch?v=VIDEO_ID_1', baslik: 'Video başlığı 1', sure: '', kredi: 'Yapım: ...' },
+      { url: 'https://www.youtube.com/watch?v=VIDEO_ID_2', baslik: 'Video başlığı 2', sure: '', kredi: '' },
+      { url: 'https://www.youtube.com/watch?v=VIDEO_ID_3', baslik: 'Video başlığı 3', sure: '', kredi: '' },
+      { url: 'https://www.youtube.com/watch?v=VIDEO_ID_4', baslik: 'Video başlığı 4', sure: '', kredi: '' }
+    ];
+
+    function videoId(u) {
+      const m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+    function kapakUrl(id) {
+      return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+    }
+
+    const oynatici = document.getElementById('vid-oynatici');
+    const vBaslik = document.getElementById('vid-baslik');
+    const vKredi = document.getElementById('vid-kredi');
+    const vListe = document.getElementById('vid-liste');
+
+    function videoSec(i) {
+      const v = VIDEOLAR[i];
+      const id = videoId(v.url);
+
+      oynatici.innerHTML = '';
+      const kapak = document.createElement('button');
+      kapak.type = 'button';
+      kapak.className = 'vid-kapak';
+      kapak.setAttribute('aria-label', v.baslik + ' videosunu oynat');
+      if (id) {
+        kapak.style.backgroundImage = 'url(' + kapakUrl(id) + ')';
+        kapak.innerHTML = '<span class="vid-oynat" aria-hidden="true"></span>';
+        kapak.addEventListener('click', function () {
+          oynatici.innerHTML = '';
+          const f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          f.title = v.baslik;
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          oynatici.appendChild(f);
+        });
+      } else {
+        kapak.disabled = true;
+        kapak.innerHTML = '<span class="vid-bos">Video bağlantısı eklenecek</span>';
+      }
+      oynatici.appendChild(kapak);
+
+      vBaslik.textContent = v.baslik;
+      vKredi.textContent = v.kredi || '';
+      vListe.querySelectorAll('.vid-oge').forEach(function (b, k) {
+        b.classList.toggle('aktif', k === i);
+      });
+    }
+
+    VIDEOLAR.forEach(function (v, i) {
+      const id = videoId(v.url);
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vid-oge';
+
+      const kucuk = document.createElement('span');
+      kucuk.className = 'vid-kucuk';
+      if (id) kucuk.style.backgroundImage = 'url(' + kapakUrl(id) + ')';
+
+      const metin = document.createElement('span');
+      metin.className = 'vid-metin';
+      const t = document.createElement('span');
+      t.className = 'vid-oge-baslik';
+      t.textContent = v.baslik;
+      metin.appendChild(t);
+      if (v.sure) {
+        const s = document.createElement('span');
+        s.className = 'vid-sure';
+        s.textContent = v.sure;
+        metin.appendChild(s);
+      }
+
+      b.appendChild(kucuk);
+      b.appendChild(metin);
+      b.addEventListener('click', function () { videoSec(i); });
+      li.appendChild(b);
+      vListe.appendChild(li);
+    });
+
+    videoSec(0);
   </script>
 
 </body>
