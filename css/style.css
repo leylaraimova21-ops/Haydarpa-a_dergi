@@ -20,20 +20,40 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
 }
 
 /* ---------- Slayt gösterisi (5 fotoğraf, 6 sn'den 30 sn) ---------- */
-.slaytlar { position: absolute; inset: 0; z-index: -3; }
+.slaytlar { position: absolute; inset: 0; z-index: -3; overflow: hidden; }
+
 .slayt {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
   opacity: 0;
-  animation: gecis 30s infinite;
+    animation: gecis 22.5s infinite;
 }
-.slayt:nth-child(1) { background-image: url("../img/kapak1.jpg"); }
-.slayt:nth-child(2) { background-image: url("../img/kapak2.jpg"); animation-delay: 6s; }
-.slayt:nth-child(3) { background-image: url("../img/kapak3.jpg"); animation-delay: 12s; }
-.slayt:nth-child(4) { background-image: url("../img/kapak4.jpg"); animation-delay: 18s; }
-.slayt:nth-child(5) { background-image: url("../img/kapak5.jpg"); animation-delay: 24s; }
+.slayt::before,
+.slayt::after {
+  content: "";
+  position: absolute;
+  background-image: var(--img);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* arka plan: aynı fotoğrafın bulanık, karartılmış hali */
+.slayt::before {
+  inset: 0;
+  background-size: cover;
+  filter: blur(24px) brightness(.7);
+  transform: scale(1.1);
+}
+/* ön plan: fotoğraf kırpılmadan, menünün üstünde tam görünür */
+.slayt::after {
+  inset: 0 0 3.5rem 0;
+  background-size: contain;
+}
+
+.slayt:nth-child(1) { --img: url("../img/kapak1.jpg"); }
+.slayt:nth-child(2) { --img: url("../img/kapak2.jpg"); animation-delay: 4.5s; }
+.slayt:nth-child(3) { --img: url("../img/kapak3.jpg"); animation-delay: 9s; }
+.slayt:nth-child(4) { --img: url("../img/kapak4.jpg"); animation-delay: 13.5s; }
+.slayt:nth-child(5) { --img: url("../img/kapak5.jpg"); animation-delay: 18s; }
 
 @keyframes gecis {
   0%   { opacity: 0; }
