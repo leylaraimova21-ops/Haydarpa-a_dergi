@@ -11,6 +11,8 @@
 </head>
 <body>
 
+  <div id="fb-root"></div>
+
   <header class="hero">
     <div class="slaytlar">
       <div class="slayt"></div>
@@ -26,8 +28,7 @@
       <a class="logo" href="index.html">Haydarpaşa <em>ve Çevresi</em></a>
       <nav class="menu">
         <a href="index.html">Ana sayfa</a>
-        <a href="khalkedon.html">Khalkedon Antik Kent</a>
-        <a href="demiryol.html">Demiryol yapımı</a>
+        <a href="podcast.html">Podcast</a>
         <a href="yeldegirmeni.html">Yeldeğirmen Mahallesi</a>
         <a href="yanginlar.html">Yangınlar kronolojisi</a>
         <a href="gorseller.html">Görseller</a>
@@ -36,7 +37,7 @@
       </nav>
     </div>
 
-    <p class="hero-alt">KIRMIZI AKS e-dergisi · Sayı 1 · 2026</p>
+    <p class="hero-alt">KIRMIZI AKS e-dergisi · Sayı 1 · Görseller: Kaynakça sayfasında</p>
   </header>
 
   <div class="kapsayici">
@@ -114,17 +115,19 @@
       <h2>Dayanışmadan Haberler</h2>
       <p class="yan-alt">Haydarpaşa Dayanışması</p>
 
-      <!-- Facebook (küçük künye kartı) -->
+      <!-- Facebook (künye kartı, Türkçe) -->
       <div class="sosyal">
         <h3 class="sosyal-baslik">Facebook</h3>
         <div class="fb-kutu">
-          <iframe
-            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fp%2FHaydarpa%25C5%259Fa-Dayan%25C4%25B1%25C5%259Fmas%25C4%25B1-100064623882410%2F&width=300&height=100&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false"
-            width="300" height="100" title="Haydarpaşa Dayanışması Facebook sayfası"
-            style="border:none;overflow:hidden" scrolling="no" frameborder="0"
-            allowfullscreen="true"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            loading="lazy"></iframe>
+          <div class="fb-page"
+               data-href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/"
+               data-tabs=""
+               data-width="300"
+               data-height="100"
+               data-small-header="true"
+               data-adapt-container-width="true"
+               data-hide-cover="true"
+               data-show-facepile="false"></div>
         </div>
         <a class="devam" href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/" target="_blank" rel="noopener">Facebook'ta aç →</a>
       </div>
@@ -134,7 +137,7 @@
         <h3 class="sosyal-baslik">Instagram</h3>
         <div class="ig-kutu">
           <iframe
-            src="https://www.instagram.com/haydarpasadayanismasi/embed"
+            src="https://www.instagram.com/haydarpasadayanismasi/embed/?hl=tr"
             title="Haydarpaşa Dayanışması Instagram paylaşımları"
             loading="lazy" scrolling="no" frameborder="0" allowtransparency="true"></iframe>
         </div>
@@ -147,6 +150,10 @@
   </div>
 
   <footer>© KIRMIZI AKS · Restorasyon Grubu · Kocaeli Üniversitesi</footer>
+
+  <!-- Facebook yazılımı: dil tr_TR (İngilizce için en_US yazın) -->
+  <script async defer crossorigin="anonymous"
+          src="https://connect.facebook.net/tr_TR/sdk.js#xfbml=1&version=v23.0"></script>
 
   <script>
     const kutu = document.querySelector('.slaytlar');
