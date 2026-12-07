@@ -20,7 +20,7 @@ audio { width: 100%; }
 .hero {
   position: relative;
   isolation: isolate;
-  height: clamp(300px, 50vh, 520px);
+  height: clamp(440px, 80vh, 780px);
   color: #fff;
   background: #1c120d;
 }
