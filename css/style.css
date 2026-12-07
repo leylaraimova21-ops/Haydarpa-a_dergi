@@ -29,7 +29,7 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   background-position: center 30%;
   background-repeat: no-repeat;
   opacity: 0;
-  animation: gecis 22.5s infinite;
+  animation: gecis 27 s infinite;
 }
 .slayt:nth-child(1) { background-image: url("../img/kapak1.jpg"); }
 .slayt:nth-child(2) { background-image: url("../img/kapak2.jpg"); animation-delay: 4.5s; }
