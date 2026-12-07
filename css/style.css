@@ -8,11 +8,47 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   display: flow-root;
   min-height: 75vh;
   color: #fff;
-  background:
-    linear-gradient(rgba(20,12,8,.55), rgba(20,12,8,.75)),
-    url("../img/kapak1.jpg") center / cover no-repeat;
+  background: #1c120d;
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(20,12,8,.55), rgba(20,12,8,.75));
+  z-index: -2;
+}
+
+/* ---------- Slayt gösterisi (5 fotoğraf, 6 sn'den 30 sn) ---------- */
+.slaytlar { position: absolute; inset: 0; z-index: -3; }
+.slayt {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: gecis 30s infinite;
+}
+.slayt:nth-child(1) { background-image: url("../img/kapak1.jpg"); }
+.slayt:nth-child(2) { background-image: url("../img/kapak2.jpg"); animation-delay: 6s; }
+.slayt:nth-child(3) { background-image: url("../img/kapak3.jpg"); animation-delay: 12s; }
+.slayt:nth-child(4) { background-image: url("../img/kapak4.jpg"); animation-delay: 18s; }
+.slayt:nth-child(5) { background-image: url("../img/kapak5.jpg"); animation-delay: 24s; }
+
+@keyframes gecis {
+  0%   { opacity: 0; }
+  4%   { opacity: 1; }
+  20%  { opacity: 1; }
+  28%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slayt { animation: none; }
+  .slayt:nth-child(1) { opacity: 1; }
+}
+
+/* ---------- Başlık, menü, kredi ---------- */
 .hero-baslik {
   position: absolute;
   top: 1.5rem;
@@ -50,18 +86,6 @@ main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
   margin: 0;
   font-size: .75rem;
   opacity: .7;
-}
-
-.sol-gorsel {
-  position: absolute;
-  top: 0; bottom: 0; left: 0;
-  width: 45%;
-  background: url("../sol-gorsel.jpg") left center / cover no-repeat;
-  opacity: .25;
-  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent);
-  mask-image: linear-gradient(to right, #000 30%, transparent);
-  pointer-events: none;
-  z-index: -1;
 }
 
 /* ---------- Genel içerik ---------- */
