@@ -201,13 +201,8 @@ const OLAYLAR = [
 function kronolojiBaslat(kutuId) {
   if (!window.TL) { return; } // TimelineJS yüklenemediyse sayfayı bozma
 
+  // Not: "title" (kapak slaytı) bilerek yok; kronoloji ilk olaydan başlar.
   const veri = {
-    title: {
-      text: {
-        headline: 'Haydarpaşa Kronolojisi',
-        text: '<p>Khalkedon\'dan 2026\'ya uzanan tarih. Başlamak için sağ oka tıklayın.</p>'
-      }
-    },
     events: OLAYLAR.map(function (o) {
       const e = {
         start_date: { year: o.yil },
