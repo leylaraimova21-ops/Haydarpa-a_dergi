@@ -33,6 +33,16 @@
   background-color: #111 !important;
 }
 
+/* ---- Gölgeleri kaldır (koyu zeminde bulanık görünüyor) ---- */
+#timeline-embed .tl-slidenav-title,
+#timeline-embed .tl-slidenav-description,
+#timeline-embed .tl-headline,
+#timeline-embed .tl-headline-date,
+#timeline-embed .tl-timemarker *,
+#timeline-embed .tl-timeaxis * {
+  text-shadow: none !important;
+}
+
 /* ---- Slayt yazıları ---- */
 #timeline-embed .tl-headline,
 #timeline-embed h2.tl-headline,
@@ -73,25 +83,49 @@
 #timeline-embed .tl-timenav,
 #timeline-embed .tl-timenav-slider,
 #timeline-embed .tl-timenav-slider-background,
+#timeline-embed .tl-timeaxis,
 #timeline-embed .tl-timeaxis-background,
-#timeline-embed .tl-menubar {
+#timeline-embed .tl-timeaxis-content-container {
   background-color: #1a1a1a !important;
 }
 #timeline-embed .tl-timenav { border-top: 1px solid #333 !important; }
 
-/* tarih ekseni */
-#timeline-embed .tl-timeaxis-tick-text,
-#timeline-embed .tl-timeaxis .tl-timeaxis-content-container .tl-timeaxis-tick .tl-timeaxis-tick-text {
-  color: #a8a8a8 !important;
+/* tarih ekseni: içindeki bütün yazılar ve çizgiler açık renk */
+#timeline-embed .tl-timeaxis,
+#timeline-embed .tl-timeaxis * {
+  color: #c9c9c9 !important;
 }
-#timeline-embed .tl-timeaxis-tick-text-major,
-#timeline-embed .tl-timeaxis-major .tl-timeaxis-tick-text {
+#timeline-embed .tl-timeaxis-tick,
+#timeline-embed .tl-timeaxis-tick * {
+  border-color: #555 !important;
+}
+#timeline-embed .tl-timeaxis-major .tl-timeaxis-tick-text,
+#timeline-embed .tl-timeaxis-major .tl-timeaxis-tick-text * {
   color: #ff9a3d !important;
 }
 
-/* yakınlaştır / uzaklaştır / ileri / geri düğmeleri */
-#timeline-embed .tl-menubar-button { color: #bdbdbd !important; }
-#timeline-embed .tl-menubar-button:hover { color: #ff7a00 !important; }
+/* ---- Yakınlaştır / uzaklaştır / ileri / geri düğme kutusu ---- */
+#timeline-embed .tl-menubar,
+#timeline-embed .tl-menubar-container,
+#timeline-embed .tl-menubar-button {
+  background-color: #2a2a2a !important;
+  border-color: #3a3a3a !important;
+}
+#timeline-embed .tl-menubar,
+#timeline-embed .tl-menubar * {
+  color: #d0d0d0 !important;
+}
+#timeline-embed .tl-menubar-button:hover,
+#timeline-embed .tl-menubar-button:hover * {
+  color: #ff7a00 !important;
+}
+
+/* TimelineJS imzası (sol alt) */
+#timeline-embed .tl-attribution,
+#timeline-embed .tl-attribution a {
+  background-color: #1a1a1a !important;
+  color: #777 !important;
+}
 
 /* ---- Olay kutuları ---- */
 #timeline-embed .tl-timemarker .tl-timemarker-content-container {
