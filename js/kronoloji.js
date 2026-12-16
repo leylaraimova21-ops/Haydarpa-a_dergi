@@ -34,22 +34,22 @@ const OLAYLAR = [
   { yil: 1844, bitis: 1846, goster: '1844–1846',
     baslik: 'Askeri hastane',
     metin: 'Abdülmecid döneminde askeri hastane inşa edilir.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/05-askeri-hastane.jpg', kredi: 'Kaynak adı' },
 
   { yil: 1854, bitis: 1856, goster: '1854–1856',
     baslik: 'Kırım Savaşı',
     metin: 'Kırım Savaşı sırasında Selimiye hastanesi ve mezarlık kullanılır. Yaklaşık 6000 Kırım mezarı vardır, çoğu kolera salgınından.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/06-kirim-savasi.jpg', kredi: 'Kaynak adı' },
 
   { yil: 1857,
     baslik: 'Kraliçe Victoria\'nın anıtı',
     metin: 'Kraliçe Victoria\'nın yaptırdığı anıt mezarlığa dikilir.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/07-victoria-aniti.jpg', kredi: 'Kaynak adı' },
 
   { yil: 1871,
     baslik: 'Haydarpaşa–İzmit demiryolunun yapımı başlar',
     metin: 'Haydarpaşa–İzmit demiryolunun yapımına başlanır.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/08-demiryolu-yapimi.jpg', kredi: 'Kaynak adı' },
 
   { yil: 1872, ay: 3, gun: 11,
     baslik: 'İlk gar binasının temeli atılır',
