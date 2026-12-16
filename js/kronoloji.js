@@ -223,15 +223,15 @@ function kronolojiBaslat(kutuId) {
     language: 'tr',
     hash_bookmark: false,
 
-    // Alt şerit: ekranın yaklaşık yarısı, en az 300 px (daha çok sıra = daha az üst üste binme)
-    timenav_height_percentage: 50,
-    timenav_height_min: 300,
+    // Alt şerit: ekranın ~%30'u (en az 210 px) → görsel alanı büyür, çizgi kısalır
+    timenav_height_percentage: 30,
+    timenav_height_min: 210,
 
-    // Zaman ölçeği: yüksek yakınlık, olaylar birbirinden uzaklaşır
+    // Zaman ölçeği
     zoom_sequence: [6, 8, 11, 15, 20, 30, 45, 70],
     initial_zoom: 3,
 
-    // Olay kutuları: ince ve yeterince geniş
+    // Olay kutuları
     marker_width_min: 150,
     marker_height_min: 30,
     marker_padding: 6
