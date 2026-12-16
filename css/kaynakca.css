@@ -2,6 +2,20 @@
    KAYNAKÇA — PDF okuyucu (ekranı kaplayan siyah-turuncu pencere)
    ============================================================ */
 
+/* ---- Üst çubuktaki site adı: ana sayfadaki logo gibi ---- */
+.ust-bar .baslik {
+  font: 700 clamp(1.2rem, 2.2vw, 1.6rem) var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--yazi);
+}
+.ust-bar .baslik em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--vurgu);
+}
+
 /* kapak artık bir düğme: görünümünü sıfırla */
 button.pdf-kapak {
   width: 100%;
