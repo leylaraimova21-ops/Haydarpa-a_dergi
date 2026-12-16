@@ -86,15 +86,27 @@
 /* ============================================================
    OLAYLAR: hepsi eksende nokta; sadece SEÇİLİ olayda
    çizgi + başlık kutusu görünür
+   (öğeleri gizlemiyoruz; sadece şeffaf yapıyoruz, böylece
+    noktalar ve çizgiler yerinde kalıyor)
    ============================================================ */
 
-/* tıklamayı kutular değil, noktalar/çizgiler karşılasın */
-#timeline-embed .tl-timemarker { pointer-events: none; }
-
-/* seçili olmayan olayların kutusu ve süre çubuğu gizli */
-#timeline-embed .tl-timemarker .tl-timemarker-content-container,
-#timeline-embed .tl-timemarker .tl-timemarker-timespan {
+/* ---- Seçili olmayan olaylar: kutu şeffaf, yazı yok ---- */
+#timeline-embed .tl-timemarker .tl-timemarker-content-container {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+#timeline-embed .tl-timemarker .tl-timemarker-content {
   visibility: hidden !important;
+}
+
+/* süre (aralık) çubukları görünmesin */
+#timeline-embed .tl-timemarker .tl-timemarker-timespan,
+#timeline-embed .tl-timemarker .tl-timemarker-timespan-content {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 /* çizgiler: normalde görünmez ama tıklanabilir */
@@ -107,7 +119,7 @@
   cursor: pointer;
 }
 
-/* eksendeki nokta (her olay için) */
+/* eksendeki nokta (her olay için gri) */
 #timeline-embed .tl-timemarker-line-left:after,
 #timeline-embed .tl-timemarker-line-right:after {
   background: #9a9a9a !important;
@@ -118,9 +130,12 @@
 #timeline-embed .tl-timemarker.tl-timemarker-active { z-index: 50 !important; }
 
 #timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
-  visibility: visible !important;
-  pointer-events: auto;
   background: #ff7a00 !important;
+  border-color: #ff7a00 !important;
+  pointer-events: auto;
+}
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content {
+  visibility: visible !important;
 }
 #timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container * {
   color: #111 !important;
