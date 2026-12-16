@@ -83,40 +83,52 @@
 #timeline-embed .tl-attribution { background: transparent !important; }
 #timeline-embed .tl-attribution a { color: #777 !important; }
 
-/* ---- Olay kutuları ---- */
-#timeline-embed .tl-timemarker .tl-timemarker-content-container {
-  background: #2a2a2a !important;
+/* ============================================================
+   OLAYLAR: hepsi eksende nokta; sadece SEÇİLİ olayda
+   çizgi + başlık kutusu görünür
+   ============================================================ */
+
+/* tıklamayı kutular değil, noktalar/çizgiler karşılasın */
+#timeline-embed .tl-timemarker { pointer-events: none; }
+
+/* seçili olmayan olayların kutusu ve süre çubuğu gizli */
+#timeline-embed .tl-timemarker .tl-timemarker-content-container,
+#timeline-embed .tl-timemarker .tl-timemarker-timespan {
+  visibility: hidden !important;
 }
-#timeline-embed .tl-timemarker .tl-timemarker-content-container * {
-  color: #e6e6e6 !important;
+
+/* çizgiler: normalde görünmez ama tıklanabilir */
+#timeline-embed .tl-timemarker-line-left,
+#timeline-embed .tl-timemarker-line-right {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  pointer-events: auto;
+  cursor: pointer;
 }
+
+/* eksendeki nokta (her olay için) */
+#timeline-embed .tl-timemarker-line-left:after,
+#timeline-embed .tl-timemarker-line-right:after {
+  background: #9a9a9a !important;
+  border-color: #9a9a9a !important;
+}
+
+/* ---- SEÇİLİ olay: turuncu kutu + yukarı çıkan çizgi + turuncu nokta ---- */
+#timeline-embed .tl-timemarker.tl-timemarker-active { z-index: 50 !important; }
+
 #timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
+  visibility: visible !important;
+  pointer-events: auto;
   background: #ff7a00 !important;
 }
 #timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container * {
   color: #111 !important;
 }
 
-/* süreç (aralık) göstergeleri */
-#timeline-embed .tl-timemarker-timespan { background: #444 !important; }
-#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-timespan {
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-left {
   background: #ff7a00 !important;
 }
-
-/* ---- Kutudan eksene inen çizgiler kalksın, sadece eksendeki nokta kalsın ---- */
-#timeline-embed .tl-timemarker-line-left,
-#timeline-embed .tl-timemarker-line-right {
-  background: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-/* eksendeki nokta */
-#timeline-embed .tl-timemarker-line-left:after,
-#timeline-embed .tl-timemarker-line-right:after {
-  background: #9a9a9a !important;
-  border-color: #9a9a9a !important;
-}
-/* seçili olayın noktası turuncu */
 #timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-left:after,
 #timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-right:after {
   background: #ff7a00 !important;
