@@ -7,7 +7,7 @@
 //  goster  : ekranda görünecek tarih yazısı (boş bırakılabilir)
 //  baslik  : kısa başlık
 //  metin   : açıklama
-//  gorsel  : görsel yolu (ör. 'img/kronoloji/1908.jpg'), yoksa boş
+//  gorsel  : görsel yolu (ör. 'img/01-khalkedon.jpeg'), yoksa boş
 //  kredi   : görselin kaynağı/telif sahibi
 // ============================================================
 const OLAYLAR = [
@@ -222,11 +222,18 @@ function kronolojiBaslat(kutuId) {
   window.timeline = new TL.Timeline(kutuId, veri, {
     language: 'tr',
     hash_bookmark: false,
-    timenav_height: 300,                       // alt şerit daha yüksek: daha çok sıra sığar
+
+    // Alt şerit: ekranın yaklaşık yarısı, en az 300 px (daha çok sıra = daha az üst üste binme)
+    timenav_height_percentage: 50,
+    timenav_height_min: 300,
+
+    // Zaman ölçeği: yüksek yakınlık, olaylar birbirinden uzaklaşır
     zoom_sequence: [6, 8, 11, 15, 20, 30, 45, 70],
-    initial_zoom: 2,                           // açılışta olaylar birbirinden uzak durur
-    marker_width_min: 150,                     // olay kutuları en az bu kadar geniş
-    marker_height_min: 34,
-    marker_padding: 8
+    initial_zoom: 3,
+
+    // Olay kutuları: ince ve yeterince geniş
+    marker_width_min: 150,
+    marker_height_min: 30,
+    marker_padding: 6
   });
 }
