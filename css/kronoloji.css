@@ -19,7 +19,7 @@
 
 #timeline-embed {
   width: 100%;
-  height: clamp(580px, 85vh, 780px);
+  height: clamp(620px, 88vh, 820px);
   background: #111;
   border-top: 2px solid #ff7a00;
 }
@@ -79,25 +79,42 @@
   color: #ff7a00 !important;
 }
 
-/* ---- Alt zaman şeridi ---- */
-#timeline-embed .tl-timenav,
+/* ---- Alt zaman şeridi ----
+   Zemin yalnızca en dıştaki kutuda; içteki katmanlar şeffaf olmalı,
+   yoksa tarih ekseni örtülür. */
+#timeline-embed .tl-timenav {
+  background-color: #1a1a1a !important;
+  border-top: 1px solid #333 !important;
+}
 #timeline-embed .tl-timenav-slider,
 #timeline-embed .tl-timenav-slider-background,
 #timeline-embed .tl-timeaxis,
 #timeline-embed .tl-timeaxis-background,
 #timeline-embed .tl-timeaxis-content-container {
-  background-color: #1a1a1a !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
-#timeline-embed .tl-timenav { border-top: 1px solid #333 !important; }
 
-/* tarih ekseni: içindeki bütün yazılar ve çizgiler açık renk */
+/* tarih ekseni: öne çıkar, yazılar ve çizgiler açık renk */
+#timeline-embed .tl-timeaxis {
+  z-index: 20 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
 #timeline-embed .tl-timeaxis,
 #timeline-embed .tl-timeaxis * {
-  color: #c9c9c9 !important;
+  color: #d0d0d0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 #timeline-embed .tl-timeaxis-tick,
 #timeline-embed .tl-timeaxis-tick * {
-  border-color: #555 !important;
+  border-color: #666 !important;
+}
+#timeline-embed .tl-timeaxis-tick-text,
+#timeline-embed .tl-timeaxis-tick-text * {
+  font-size: 12px !important;
+  font-weight: 600 !important;
 }
 #timeline-embed .tl-timeaxis-major .tl-timeaxis-tick-text,
 #timeline-embed .tl-timeaxis-major .tl-timeaxis-tick-text * {
@@ -123,7 +140,7 @@
 /* TimelineJS imzası (sol alt) */
 #timeline-embed .tl-attribution,
 #timeline-embed .tl-attribution a {
-  background-color: #1a1a1a !important;
+  background-color: transparent !important;
   color: #777 !important;
 }
 
