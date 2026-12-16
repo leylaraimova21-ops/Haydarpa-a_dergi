@@ -1,0 +1,141 @@
+/* ============================================================
+   Kronoloji bölümü: siyah + turuncu tema
+   Turuncu değiştirmek için #ff7a00 değerlerini bulup değiştirin.
+   ============================================================ */
+
+/* ---- Bölüm çerçevesi (ana sayfada kapaktan sonra) ---- */
+.kr-band { background: #111; color: #fff; padding: 0 0 2.5rem; }
+.kr-bolum { max-width: 1160px; margin: 0 auto; padding: 2.5rem 1.2rem 0; }
+.kr-bolum-ust { margin-bottom: 1.2rem; }
+.kr-bolum .etiket { color: #ff7a00; }
+.kr-bolum h2 {
+  margin: .3rem 0 .2rem;
+  border: 0;
+  padding: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #fff;
+}
+.kr-bolum-ust p { margin: 0; font: .85rem var(--sans); color: #aaa; }
+
+#timeline-embed {
+  width: 100%;
+  height: clamp(580px, 85vh, 780px);
+  background: #111;
+  border-top: 2px solid #ff7a00;
+}
+
+/* ---- TimelineJS: zemin ---- */
+#timeline-embed .tl-timeline,
+#timeline-embed .tl-storyslider,
+#timeline-embed .tl-slider-container-mask,
+#timeline-embed .tl-slide,
+#timeline-embed .tl-slide-background {
+  background-color: #111 !important;
+}
+
+/* ---- Slayt yazıları ---- */
+#timeline-embed .tl-headline,
+#timeline-embed h2.tl-headline,
+#timeline-embed .tl-slide h3 {
+  color: #fff !important;
+}
+#timeline-embed .tl-headline-date,
+#timeline-embed h3.tl-headline-date {
+  color: #ff7a00 !important;
+}
+#timeline-embed .tl-text-content,
+#timeline-embed .tl-text-content p,
+#timeline-embed .tl-text-content li {
+  color: #d6d6d6 !important;
+}
+#timeline-embed .tl-text-content a { color: #ff9a3d !important; }
+#timeline-embed .tl-media-caption,
+#timeline-embed .tl-media-credit {
+  color: #9a9a9a !important;
+}
+
+/* ---- Yan oklar (önceki/sonraki) ---- */
+#timeline-embed .tl-slidenav-previous,
+#timeline-embed .tl-slidenav-next,
+#timeline-embed .tl-slidenav-icon {
+  color: #ff7a00 !important;
+}
+#timeline-embed .tl-slidenav-title,
+#timeline-embed .tl-slidenav-description {
+  color: #bdbdbd !important;
+}
+#timeline-embed .tl-slidenav-next:hover .tl-slidenav-title,
+#timeline-embed .tl-slidenav-previous:hover .tl-slidenav-title {
+  color: #ff7a00 !important;
+}
+
+/* ---- Alt zaman şeridi ---- */
+#timeline-embed .tl-timenav,
+#timeline-embed .tl-timenav-slider,
+#timeline-embed .tl-timenav-slider-background,
+#timeline-embed .tl-timeaxis-background,
+#timeline-embed .tl-menubar {
+  background-color: #1a1a1a !important;
+}
+#timeline-embed .tl-timenav { border-top: 1px solid #333 !important; }
+
+/* tarih ekseni */
+#timeline-embed .tl-timeaxis-tick-text,
+#timeline-embed .tl-timeaxis .tl-timeaxis-content-container .tl-timeaxis-tick .tl-timeaxis-tick-text {
+  color: #a8a8a8 !important;
+}
+#timeline-embed .tl-timeaxis-tick-text-major,
+#timeline-embed .tl-timeaxis-major .tl-timeaxis-tick-text {
+  color: #ff9a3d !important;
+}
+
+/* yakınlaştır / uzaklaştır / ileri / geri düğmeleri */
+#timeline-embed .tl-menubar-button { color: #bdbdbd !important; }
+#timeline-embed .tl-menubar-button:hover { color: #ff7a00 !important; }
+
+/* ---- Olay kutuları ---- */
+#timeline-embed .tl-timemarker .tl-timemarker-content-container {
+  background-color: #2a2a2a !important;
+  border-color: #3a3a3a !important;
+}
+#timeline-embed .tl-timemarker .tl-timemarker-content-container h2,
+#timeline-embed .tl-timemarker .tl-headline,
+#timeline-embed .tl-timemarker .tl-headline-title {
+  color: #e6e6e6 !important;
+}
+#timeline-embed .tl-timemarker:hover .tl-timemarker-content-container {
+  background-color: #3a3a3a !important;
+}
+
+/* aktif (seçili) olay: turuncu */
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
+  background-color: #ff7a00 !important;
+  border-color: #ff7a00 !important;
+}
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container h2,
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-headline,
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-headline-title {
+  color: #111 !important;
+}
+
+/* olay çizgileri ve noktalar */
+#timeline-embed .tl-timemarker-line-left,
+#timeline-embed .tl-timemarker-line-right {
+  background-color: #555 !important;
+}
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-left,
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-right {
+  background-color: #ff7a00 !important;
+}
+#timeline-embed .tl-timemarker-line-left:after,
+#timeline-embed .tl-timemarker-line-right:after {
+  background-color: #777 !important;
+}
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-left:after,
+#timeline-embed .tl-timemarker.tl-timemarker-active .tl-timemarker-line-right:after {
+  background-color: #ff7a00 !important;
+}
+
+/* süreç (aralık) çubukları */
+#timeline-embed .tl-timemarker-timespan { background-color: #444 !important; }
+#timeline-embed .tl-timemarker-active .tl-timemarker-timespan { background-color: #ff7a00 !important; }
