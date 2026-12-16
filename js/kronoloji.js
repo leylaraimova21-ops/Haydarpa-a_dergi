@@ -221,7 +221,12 @@ function kronolojiBaslat(kutuId) {
 
   window.timeline = new TL.Timeline(kutuId, veri, {
     language: 'tr',
-    timenav_height: 220,
-    hash_bookmark: false
+    hash_bookmark: false,
+    timenav_height: 300,                       // alt şerit daha yüksek: daha çok sıra sığar
+    zoom_sequence: [6, 8, 11, 15, 20, 30, 45, 70],
+    initial_zoom: 2,                           // açılışta olaylar birbirinden uzak durur
+    marker_width_min: 150,                     // olay kutuları en az bu kadar geniş
+    marker_height_min: 34,
+    marker_padding: 8
   });
 }
