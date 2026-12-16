@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaynakça · Haydarpaşa ve Çevresi · KIRMIZI AKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kaynakca.css">
+</head>
+<body>
 
+  <header class="ust-bar">
+    <a class="baslik" href="index.html">Haydarpaşa ve Çevresi</a>
+    <nav>
+      <a href="index.html">Ana sayfa</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="yeldegirmeni.html">Yeldeğirmen Mahallesi</a>
+      <a href="yanginlar.html">Yangınlar</a>
+      <a href="gorseller.html">Görseller</a>
+      <a href="kaynakca.html" aria-current="page">Kaynakça</a>
+      <a href="dayanisma.html">Haydarpaşa Dayanışması</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="sayfa-baslik">Kaynakça</h1>
+    <p class="sayfa-giris">Çalışmada yararlanılan makaleler, kitaplar ve raporlar. Kapağa tıklayarak metni doğrudan bu sayfada okuyabilir ya da PDF'i indirebilirsiniz.</p>
+
+    <h2>Kitaplık</h2>
+    <div class="pdf-grid" id="pdf-kutu"></div>
+
+    <h2>Web kaynakları</h2>
+    <ul class="kaynak-liste">
+      <li>Journal of the International Committee for the Conservation of Modern Architecture (ICCAUA): <a href="https://journal.iccaua.com" target="_blank" rel="noopener">journal.iccaua.com</a></li>
+      <li>Vikipedi, "Haydarpaşa Garı" maddesi: <a href="https://tr.wikipedia.org/wiki/Haydarpa%C5%9Fa_Garı" target="_blank" rel="noopener">tr.wikipedia.org</a></li>
+      <li>Hürriyet Daily News (bağlantı eklenecek)</li>
+      <li>GZT (bağlantı eklenecek)</li>
+      <li>Kaynak adı (bağlantı eklenecek)</li>
+    </ul>
+
+    <h2>Görsel kredileri</h2>
+    <ul class="kaynak-liste">
+      <li>Kapak çizimi: Boğaç Kökbaş</li>
+      <li>Diğer görseller: kaynak adı (eklenecek)</li>
+    </ul>
+  </main>
+
+  <footer>© KIRMIZI AKS · Restorasyon Grubu · Kocaeli Üniversitesi</footer>
+
+  <!-- ===== PDF okuyucu (tam ekran) ===== -->
+  <div class="okuyucu" id="okuyucu" role="dialog" aria-modal="true" aria-label="PDF okuyucu">
+    <div class="oku-ust">
+      <span class="oku-baslik" id="oku-baslik"></span>
+      <span class="oku-sayfa-no" id="oku-sayfa-no"></span>
+      <div class="oku-araclar">
+        <button type="button" class="oku-btn" id="oku-kucult" aria-label="Küçült">−</button>
+        <button type="button" class="oku-btn" id="oku-buyut" aria-label="Büyüt">+</button>
+        <a class="oku-btn" id="oku-indir" href="#" download>İndir</a>
+        <a class="oku-btn" id="oku-yeni" href="#" target="_blank" rel="noopener">Yeni sekmede aç</a>
+        <button type="button" class="oku-btn oku-kapat" id="oku-kapat">Kapat ✕</button>
+      </div>
+    </div>
+    <div class="oku-alan" id="oku-alan"></div>
+  </div>
+
+  <script>
+    // ============================================================
+    // PDF KÜTÜPHANESİ
+    // PDF'leri "pdf/" klasörüne, kapak görsellerini "img/kapaklar/" klasörüne yükleyin.
+    // Her kaynak için bir satır. kapak boş bırakılabilir (ilk harf gösterilir).
+    //   baslik | yazar | yil | tur: "Makale", "Kitap", "Rapor"...
+    //   kapak: 'img/kapaklar/ornek.jpg'   pdf: 'pdf/ornek.pdf'
+    // Dosya adları: küçük harf, Türkçe karakter ve boşluk olmadan.
+    // ============================================================
+    const KAYNAKLAR = [
+      { baslik: 'Makalenin başlığı', yazar: 'Yazar Adı', yil: '2015', tur: 'Makale', kapak: 'kapak.jpg', pdf: 'pdf/makale1.pdf.pdf' },
+    ];
+
+    // ---- Kartları oluştur ----
+    const kutu = document.getElementById('pdf-kutu');
+
+    if (!KAYNAKLAR.length) {
+      kutu.innerHTML = '<p class="yan-alt">PDF dosyaları yakında eklenecek.</p>';
+    }
+
+    KAYNAKLAR.forEach(function (k) {
+      const kart = document.createElement('article');
+      kart.className = 'pdf-kart';
+
+      const kapak = document.createElement('button');
+      kapak.type = 'button';
+      kapak.className = 'pdf-kapak';
+      kapak.setAttribute('data-harf', (k.baslik || '?').charAt(0).toUpperCase());
+      kapak.setAttribute('aria-label', k.baslik + ' metnini oku');
+      kapak.addEventListener('click', function () { oku(k); });
+
+      if (k.kapak) {
+        const img = document.createElement('img');
+        img.src = k.kapak;
+        img.alt = k.baslik;
+        img.loading = 'lazy';
+        img.onerror = function () { img.remove(); }; // görsel yoksa ilk harf kalır
+        kapak.appendChild(img);
+      }
+      if (k.tur) {
+        const tur = document.createElement('span');
+        tur.className = 'pdf-tur';
+        tur.textContent = k.tur;
+        kapak.appendChild(tur);
+      }
+
+      const bilgi = document.createElement('div');
+      bilgi.className = 'pdf-bilgi';
+
+      const h = document.createElement('h3');
+      h.textContent = k.baslik;
+      bilgi.appendChild(h);
+
+      const alt = [k.yazar, k.yil].filter(Boolean).join(' · ');
+      if (alt) {
+        const p = document.createElement('p');
+        p.textContent = alt;
+        bilgi.appendChild(p);
+      }
+
+      const islem = document.createElement('div');
+      islem.className = 'pdf-islem';
+
+      const okuBtn = document.createElement('button');
+      okuBtn.type = 'button';
+      okuBtn.textContent = 'Oku →';
+      okuBtn.addEventListener('click', function () { oku(k); });
+
+      const indir = document.createElement('a');
+      indir.href = k.pdf;
+      indir.setAttribute('download', '');
+      indir.textContent = 'İndir';
+
+      islem.appendChild(okuBtn);
+      islem.appendChild(indir);
+      bilgi.appendChild(islem);
+
+      kart.appendChild(kapak);
+      kart.appendChild(bilgi);
+      kutu.appendChild(kart);
+    });
+
+    // ============================================================
+    // PDF OKUYUCU (PDF.js)
+    // ============================================================
+    const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const okuyucu = document.getElementById('okuyucu');
+    const alan = document.getElementById('oku-alan');
+    const baslikEl = document.getElementById('oku-baslik');
+    const sayfaNoEl = document.getElementById('oku-sayfa-no');
+    const indirEl = document.getElementById('oku-indir');
+    const yeniEl = document.getElementById('oku-yeni');
+
+    let belge = null;      // açık PDF
+    let yakin = 1;         // yakınlaştırma çarpanı
+    let gozlemci = null;   // sayfaları kaydırdıkça çizen gözlemci
+    let kurSayac = 0;      // eski çizimleri iptal etmek için
+
+    function pdfjsYukle() {
+      return new Promise(function (tamam, hata) {
+        if (window.pdfjsLib) { tamam(); return; }
+        const s = document.createElement('script');
+        s.src = PDFJS;
+        s.onload = function () {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+          tamam();
+        };
+        s.onerror = hata;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function oku(k) {
+      okuyucu.classList.add('acik');
+      document.body.classList.add('oku-acik');
+      baslikEl.textContent = k.baslik;
+      sayfaNoEl.textContent = '';
+      indirEl.href = k.pdf;
+      yeniEl.href = k.pdf;
+      yakin = 1;
+      alan.innerHTML = '<p class="oku-durum">Yükleniyor…</p>';
+
+      try {
+        await pdfjsYukle();
+        belge = await pdfjsLib.getDocument(k.pdf).promise;
+        await sayfalariKur();
+      } catch (e) {
+        alan.innerHTML = '<p class="oku-durum">PDF burada açılamadı. ' +
+          '<a href="' + k.pdf + '" target="_blank" rel="noopener">Yeni sekmede açın</a> ' +
+          'ya da dosyanın "pdf/" klasöründe olduğundan emin olun.</p>';
+      }
+    }
+
+    async function sayfalariKur() {
+      const bu = ++kurSayac;
+      if (gozlemci) gozlemci.disconnect();
+      alan.innerHTML = '';
+
+      const ilk = await belge.getPage(1);
+      if (bu !== kurSayac) return;
+      const v1 = ilk.getViewport({ scale: 1 });
+      const oran = v1.height / v1.width;
+      const genis = Math.min(alan.clientWidth - 16, 1000) * yakin;
+
+      gozlemci = new IntersectionObserver(function (girdiler) {
+        girdiler.forEach(function (g) { if (g.isIntersecting) ciz(g.target, bu); });
+      }, { root: alan, rootMargin: '700px 0px' });
+
+      for (let i = 1; i <= belge.numPages; i++) {
+        const sk = document.createElement('div');
+        sk.className = 'oku-sayfa-kutu';
+        sk.dataset.no = i;
+        sk.style.width = genis + 'px';
+        sk.style.height = (genis * oran) + 'px';
+        alan.appendChild(sk);
+        gozlemci.observe(sk);
+      }
+      sayfaNoGuncelle();
+    }
+
+    async function ciz(sk, bu) {
+      if (sk.dataset.cizildi) return;
+      sk.dataset.cizildi = '1';
+      const sayfa = await belge.getPage(Number(sk.dataset.no));
+      if (bu !== kurSayac) return;
+
+      const genis = parseFloat(sk.style.width);
+      const v0 = sayfa.getViewport({ scale: 1 });
+      const v = sayfa.getViewport({ scale: genis / v0.width });
+      const dpr = window.devicePixelRatio || 1;
+
+      const cv = document.createElement('canvas');
+      cv.width = Math.floor(v.width * dpr);
+      cv.height = Math.floor(v.height * dpr);
+      sk.style.height = v.height + 'px';
+
+      await sayfa.render({
+        canvasContext: cv.getContext('2d'),
+        viewport: v,
+        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+      }).promise;
+      if (bu !== kurSayac) return;
+      sk.appendChild(cv);
+    }
+
+    function sayfaNoGuncelle() {
+      if (!belge) return;
+      const kutular = alan.querySelectorAll('.oku-sayfa-kutu');
+      const esik = alan.scrollTop + alan.clientHeight / 3;
+      let no = 1;
+      for (let i = 0; i < kutular.length; i++) {
+        if (kutular[i].offsetTop + kutular[i].offsetHeight > esik) { no = i + 1; break; }
+        no = i + 1;
+      }
+      sayfaNoEl.textContent = no + ' / ' + belge.numPages;
+    }
+    alan.addEventListener('scroll', sayfaNoGuncelle);
+
+    function yakinlastir(adim) {
+      if (!belge) return;
+      yakin = Math.max(0.6, Math.min(2.6, yakin + adim));
+      sayfalariKur();
+    }
+    document.getElementById('oku-buyut').addEventListener('click', function () { yakinlastir(0.2); });
+    document.getElementById('oku-kucult').addEventListener('click', function () { yakinlastir(-0.2); });
+
+    function kapat() {
+      okuyucu.classList.remove('acik');
+      document.body.classList.remove('oku-acik');
+      kurSayac++;
+      if (gozlemci) gozlemci.disconnect();
+      if (belge) { belge.destroy(); belge = null; }
+      alan.innerHTML = '';
+    }
+    document.getElementById('oku-kapat').addEventListener('click', kapat);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && okuyucu.classList.contains('acik')) kapat();
+    });
+  </script>
+
+</body>
+</html>
