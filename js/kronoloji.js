@@ -14,22 +14,22 @@ const OLAYLAR = [
   { yil: -700, goster: 'MÖ 7. yy.',
     baslik: 'Khalkedon (Kadıköy) kurulur',
     metin: 'Bölgenin bilinen en eski yerleşimi olan Khalkedon (Kadıköy) kurulur.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/01-khalkedon.jpeg', kredi: 'Kaynak adı' },
 
   { yil: -400, goster: 'MÖ 5.–3. yy.',
     baslik: 'İlk sikkeler ve Helenistik anıt',
     metin: 'Khalkedon\'a ait ilk sikkeler ve Helenistik döneme tarihlenen anıt.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/02-sikke-helenistik.jpg', kredi: 'Kaynak adı' },
 
   { yil: 451, goster: 'MS 451',
     baslik: 'Kadıköy Konsili',
     metin: 'Kadıköy Konsili, Sainte Euphemie Kilisesi\'nde toplanır.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/03-kadikoy-konsili.jpeg', kredi: 'Kaynak adı' },
 
   { yil: 1799, bitis: 1825, goster: '1799–1825',
     baslik: 'Selimiye Kışlası',
     metin: 'Selimiye Kışlası 1799\'da inşa edilir, 1808 yangınında hasar görür, II. Mahmud 1825\'te yeniden yaptırır.',
-    gorsel: '', kredi: '' },
+    gorsel: 'img/04-selimiye-kislasi.png', kredi: 'Kaynak adı' },
 
   { yil: 1844, bitis: 1846, goster: '1844–1846',
     baslik: 'Askeri hastane',
