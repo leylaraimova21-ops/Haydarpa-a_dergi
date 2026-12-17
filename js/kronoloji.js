@@ -44,7 +44,7 @@ const OLAYLAR = [
   { yil: 1857,
     baslik: 'Kraliçe Victoria\'nın anıtı',
     metin: 'Kraliçe Victoria\'nın yaptırdığı anıt mezarlığa dikilir.',
-    gorsel: 'img/07-victoria-aniti.jpg', kredi: 'Kaynak adı' },
+    gorsel: 'img/07-victoria-aniti.png', kredi: 'Kaynak adı' },
 
   { yil: 1871,
     baslik: 'Haydarpaşa–İzmit demiryolunun yapımı başlar',
