@@ -24,12 +24,28 @@ const MENU = [
         ozet: '1799\'da inşa edilen kışla ve sonradan yapılan askeri hastane.' },
       { ad: 'Kırım Savaşı Olayları', url: 'kirim-savasi.html',
         ozet: 'Savaş yıllarında hastane, mezarlık ve Kraliçe Victoria\'nın anıtı.' },
+      { ad: 'Haydarpaşa–İzmit Demiryolu', url: 'demiryolu.html',
+        ozet: '1871\'de başlayan yapım ve 1872\'de açılan ilk hat.' },
+      { ad: 'Lojmanlar', url: 'lojmanlar.html',
+        ozet: 'İlk gar binasıyla birlikte yapılan memur ve işçi lojmanları.' },
+      { ad: 'Liman ve Bağdat Demiryolu', url: 'liman-ve-demiryolu.html',
+        ozet: 'Limanın imtiyazı ve liman şirketinin kuruluşu.' },
       { ad: 'Mekteb-i Tıbbiye-i Şahane', url: 'mekteb-i-tibbiye.html',
         ozet: '1903\'te hizmete giren tıp okulu.' },
-      { ad: 'Haydarpaşa Limanı ve Demiryolu', url: 'liman-ve-demiryolu.html',
-        ozet: '1871\'de başlayan demiryolu yapımı ve limanın imtiyazı.' },
       { ad: 'Haydarpaşa Garı', url: 'haydarpasa-gari.html',
-        ozet: '1908\'den bugüne gar binası, yangınlar ve restorasyon.' }
+        ozet: '1908\'de açılan gar binası, 1909 yangını ve tescil.' },
+      { ad: 'Vapur İskelesi', url: 'vapur-iskelesi.html',
+        ozet: '1915\'te Vedat Tek tarafından yapılan iskele.' },
+      { ad: 'Savaş Yılları', url: 'savas-yillari.html',
+        ozet: '1917 cephanelik patlaması ve 1918 bombardımanı.' },
+      { ad: 'Independenta Patlaması', url: 'independenta.html',
+        ozet: '1979 tanker patlamasının gara etkisi.' },
+      { ad: 'Çatı Yangını ve Dava', url: 'yangin-ve-dava.html',
+        ozet: '2010 yangını ve açılan dava.' },
+      { ad: 'Garın Kapanışı ve Devri', url: 'kapanis-ve-devir.html',
+        ozet: '2013 son tren, 2024 devir, 2026 boşaltma.' },
+      { ad: 'Restorasyon', url: 'restorasyon.html',
+        ozet: '2016\'dan bugüne restorasyon ve 2026 test sürüşü.' }
     ]
   },
   {
@@ -71,6 +87,17 @@ function menuYaz() {
 
   document.querySelectorAll('[data-menu]').forEach(function (nav) {
     const ul = menuEl('ul', 'mn');
+
+    // ---- En soldaki "Ana sayfa" bağlantısı ----
+    const anaLi = menuEl('li', 'mn-ana-oge');
+    const anaA = menuEl('a', 'mn-ana', 'Ana sayfa');
+    anaA.href = 'index.html';
+    if (yol === 'index.html') {
+      anaA.classList.add('aktif');
+      anaA.setAttribute('aria-current', 'page');
+    }
+    anaLi.appendChild(anaA);
+    ul.appendChild(anaLi);
 
     MENU.forEach(function (g, i) {
       const li = menuEl('li', 'mn-oge');
