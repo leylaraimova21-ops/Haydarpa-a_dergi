@@ -183,3 +183,50 @@ footer a { color: var(--vurgu); }
   text-transform: uppercase;
   color: var(--vurgu);
 }
+
+/* ---- "Bizim Görüşümüz": solda üye fotoğrafları, sağda metin ---- */
+.kapsayici.uyeli { grid-template-columns: 380px minmax(0, 1fr); }
+.uyeler h2 { margin: 0 0 .2rem; border: 0; padding: 0; font-size: 1.4rem; color: var(--yazi); }
+.uye-alt { font: .8rem var(--sans); color: var(--gri); margin: 0 0 1.2rem; }
+.uye-liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem 1rem;
+  border-top: 2px solid var(--yazi);
+  padding-top: 1rem;
+}
+.uye { margin: 0; text-align: center; }
+.uye-foto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #eee;
+}
+.uye-foto::before {
+  content: attr(data-harf);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 2rem var(--serif);
+  color: #bbb;
+}
+.uye-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.uye figcaption { margin-top: .5rem; font: .85rem/1.3 var(--sans); }
+.uye figcaption strong { display: block; font-weight: 600; color: var(--yazi); }
+.uye figcaption span { display: block; color: var(--gri); font-size: .78rem; }
+
+@media (max-width: 900px) {
+  .kapsayici.uyeli { grid-template-columns: 1fr; }
+  .kapsayici.uyeli .uyeler { order: 2; }
+  .uye-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
+}
