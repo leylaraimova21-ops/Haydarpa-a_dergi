@@ -61,7 +61,7 @@
 .gk-tarih {
   font: italic 0.78rem/1.4 var(--serif, "Source Serif 4", serif);
   color: var(--g-gri);
-  margin: 0;
+  margin: 0 0 .8rem;
 }
 .gk-etiketler {
   display: flex; flex-wrap: wrap; gap: 0.35rem;
@@ -149,25 +149,56 @@
   font-style: normal; color: var(--g-gri);
 }
 
-/* ---- Görüşme listesi (gorusmeler.html) ---- */
-.gl-bas { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 0; }
-.gl-liste {
-  max-width: 900px; margin: 0 auto; padding: 1rem 1.5rem 3rem;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.4rem;
+/* ---- Görüşme listesi (gorusmeler.html) — aynı Qualia düzeni ---- */
+.gl-sayfa { max-width: 940px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+.gl-sayfa .yol { margin-bottom: 1.2rem; }
+.gl-sayfa .gm-etiket { margin-bottom: .5rem; }
+
+.gl-oge {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 3rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--g-cizgi);
 }
-.gl-kart {
-  display: block; text-decoration: none; color: inherit;
-  background: #fff; border: 1px solid var(--g-cizgi);
-  border-top: 3px solid var(--g-turuncu);
-  padding: 1.2rem; text-align: center;
+.gl-oge:last-child { border-bottom: 0; }
+.gl-oge .gk { position: static; }
+.gl-oge .gk-ad a { color: inherit; text-decoration: none; }
+
+.gl-baslik {
+  font: 700 clamp(1.4rem, 2.6vw, 1.85rem)/1.2 var(--serif, "Source Serif 4", serif);
+  margin: 0 0 .9rem;
+  border: 0; padding: 0;
 }
-.gl-kart:hover { background: var(--g-seftali); }
-.gl-kart .gk-foto { width: 96px; height: 96px; margin-bottom: 0.8rem; }
-.gl-kart h2 { font: 600 1rem/1.25 "Poppins", sans-serif; margin: 0; border: 0; padding: 0; }
-.gl-kart .gk-unvan { font-size: 0.88rem; }
-.gl-kart p.ozet { font: 0.92rem/1.55 var(--serif, "Source Serif 4", serif); margin: 0.8rem 0 0; text-align: left; }
-.gl-bos { color: var(--g-gri); font-style: italic; }
+.gl-baslik a { color: #1a1a1a; text-decoration: none; }
+.gl-baslik a:hover { color: var(--g-turuncu); }
+.gl-ozet {
+  font: 400 1.02rem/1.75 var(--serif, "Source Serif 4", serif);
+  color: #1a1a1a;
+  margin: 0 0 1rem;
+}
+.gl-alinti {
+  background: var(--g-seftali);
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  margin: 0 0 1rem;
+  font: 400 .95rem/1.65 var(--serif, "Source Serif 4", serif);
+}
+.gl-alinti p { margin: 0; }
+.gl-alinti p::first-letter {
+  float: left;
+  font: 800 2.7rem/0.85 "Playfair Display", serif;
+  color: var(--g-turuncu);
+  margin: .15rem .4rem 0 0;
+}
+.gl-oku {
+  font: 500 .85rem "Poppins", sans-serif;
+  color: #222; text-decoration: none;
+}
+.gl-oku::after { content: " →"; color: var(--g-turuncu); font-weight: 600; }
+.gl-oku:hover { text-decoration: underline; }
+.gl-bos { color: var(--g-gri); font-style: italic; text-align: center; padding: 2rem 0; }
 
 /* ---- Dar ekran ---- */
 @media (max-width: 1100px) {
@@ -177,5 +208,6 @@
   .gorusme { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
   .gk { position: static; }
   .gk-etiketler { justify-content: center; }
+  .gl-oge { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
   .alinti { float: none; width: auto; margin: 0 0 1.5rem; }
 }
