@@ -46,7 +46,9 @@ const MENU = [
       { ad: 'Manhattan Projesi', url: 'manhattan-projesi.html',
         ozet: '"Haydarpaşa Manhattan Olacak" haberleri ve proje tartışması.' },
       { ad: 'Restorasyon', url: 'restorasyon.html',
-        ozet: '2016\'dan bugüne restorasyon ve 2026 test sürüşü.' }
+        ozet: '2016\'dan bugüne restorasyon ve 2026 test sürüşü.' },
+      { ad: 'Lojmanlar', url: 'lojmanlar-islev.html',
+        ozet: '2026\'da lojmanların boşaltılması ve lojmanların işlev sorunu.' }
     ]
   },
   {
