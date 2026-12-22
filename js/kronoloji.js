@@ -19,7 +19,7 @@ const OLAYLAR = [
   { yil: -400, goster: 'MÖ 5.–3. yy.',
     baslik: 'İlk sikkeler ve Helenistik anıt',
     metin: 'Khalkedon\'un kendi adına basılan ilk sikkeleri ve Helenistik döneme tarihlenen anıt, kentin antik dönemdeki ticari ve siyasi varlığının izlerindendir.',
-    gorsel: 'img/02-sikke-helenistik.jpg', kredi: 'Kaynak adı' },
+    gorsel: 'img/02-sikke-helenistik.jpg', kredi: 'Caner Cangül, 2023 · Kültür Envanteri (CC BY-NC-ND 4.0)' },
 
   { yil: 451, goster: 'MS 451',
     baslik: 'Kadıköy Konsili',
@@ -29,12 +29,12 @@ const OLAYLAR = [
   { yil: 1799, bitis: 1825, goster: '1799–1825',
     baslik: 'Selimiye Kışlası',
     metin: 'III. Selim, yeni kurduğu Nizam-ı Cedid ordusu için 1799\'da ahşap bir kışla yaptırdı. Kışla 1808 yangınında zarar gördü; II. Mahmud 1825\'te yeniden yaptırdı. Selimiye bugünkü taş yapısıyla İstanbul\'un en tanınmış kışlalarından biridir.',
-    gorsel: 'img/04-selimiye-kislasi.png', kredi: 'Kaynak adı' },
+    gorsel: 'img/04-selimiye-kislasi.png', kredi: 'E. Walker, W. Simpson\'ın çiziminden, litografi, 1855-56 · Wellcome Collection (Public Domain)' },
 
   { yil: 1844, bitis: 1846, goster: '1844–1846',
     baslik: 'Askeri hastane',
     metin: 'Abdülmecid döneminde Selimiye çevresinde askeri hastane inşa edilir. Bölge, askeri ve sağlık işlevleriyle kentin bu yakasının önemli bir kurumsal merkezi hâline gelir.',
-    gorsel: 'img/05-askeri-hastane.jpg', kredi: 'Kaynak adı' },
+    gorsel: 'img/05-askeri-hastane.jpg', kredi: 'James Robertson, 1854 · Kültür Envanteri' },
 
   { yil: 1854, bitis: 1856, goster: '1854–1856',
     baslik: 'Kırım Savaşı',
