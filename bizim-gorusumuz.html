@@ -17,23 +17,81 @@
     <nav data-menu></nav>
   </header>
 
-  <main>
-    <h1 class="sayfa-baslik">Bizim Görüşümüz</h1>
-    <p class="sayfa-giris">Haydarpaşa'nın geleceğine dair grubumuzun yaklaşımı ve önerileri.</p>
+  <div class="kapsayici uyeli">
 
-    <section>
-      <h2>Yaklaşımımız</h2>
-      <p>Metin buraya...</p>
-    </section>
+    <aside class="uyeler">
+      <h2>Grubumuz</h2>
+      <p class="uye-alt">Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu</p>
+      <div class="uye-liste" id="uye-liste"></div>
+    </aside>
 
-    <section>
-      <h2>Önerilerimiz</h2>
-      <p>Metin buraya...</p>
-    </section>
-  </main>
+    <main>
+      <h1 class="sayfa-baslik">Bizim Görüşümüz</h1>
+      <p class="sayfa-giris">Haydarpaşa'nın geleceğine dair grubumuzun yaklaşımı ve önerileri.</p>
+
+      <section>
+        <h2>Yaklaşımımız</h2>
+        <p>Metin buraya...</p>
+      </section>
+
+      <section>
+        <h2>Önerilerimiz</h2>
+        <p>Metin buraya...</p>
+      </section>
+    </main>
+
+  </div>
 
   <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
 
   <script src="js/menu.js"></script>
+  <script>
+    // ============================================================
+    // GRUP ÜYELERİ
+    // Fotoğrafları "img/uyeler/" klasörüne yükleyin. Her üye için bir satır.
+    //   ad: görünecek isim | rol: boş bırakılabilir ('') | foto: dosya yolu
+    // Fotoğraf bulunamazsa isminin ilk harfi görünür.
+    // İpucu: dosya adlarını küçük harf ve Türkçe karakter/boşluk olmadan
+    // yazarsanız (örn. ecenaz.png) en sorunsuz çalışır.
+    // ============================================================
+    const UYELER = [
+      { ad: 'Ecenaz Ergün',           rol: '', foto: 'img/uyeler/Ecenaz Ergün.png' },
+      { ad: 'Esma Nur Sevinç',        rol: '', foto: 'img/uyeler/Esma Nur Sevinç.png' },
+      { ad: 'Sudenur Şen',            rol: '', foto: 'img/uyeler/Sudenur Şen.png' },
+      { ad: 'Zeynep İclal Göktepeli', rol: '', foto: 'img/uyeler/Zeynep İclal Göktepeli.png' }
+    ];
+
+    const uyeKutu = document.getElementById('uye-liste');
+    UYELER.forEach(function (u) {
+      const kart = document.createElement('figure');
+      kart.className = 'uye';
+
+      const foto = document.createElement('div');
+      foto.className = 'uye-foto';
+      foto.setAttribute('data-harf', (u.ad || '?').charAt(0).toUpperCase());
+      if (u.foto) {
+        const img = document.createElement('img');
+        img.src = encodeURI(u.foto);
+        img.alt = u.ad;
+        img.loading = 'lazy';
+        img.onerror = function () { img.remove(); }; // foto yoksa ilk harf kalır
+        foto.appendChild(img);
+      }
+
+      const yazi = document.createElement('figcaption');
+      const ad = document.createElement('strong');
+      ad.textContent = u.ad;
+      yazi.appendChild(ad);
+      if (u.rol) {
+        const rol = document.createElement('span');
+        rol.textContent = u.rol;
+        yazi.appendChild(rol);
+      }
+
+      kart.appendChild(foto);
+      kart.appendChild(yazi);
+      uyeKutu.appendChild(kart);
+    });
+  </script>
 </body>
 </html>
