@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görüşmeler · Haydarpaşa ve Çevresi · KIRMIZI AKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/gorusme.css">
+</head>
+<body>
+
+  <header class="ust-bar">
+    <a class="baslik" href="index.html">Haydarpaşa <em>ve Çevresi</em></a>
+    <nav data-menu></nav>
+  </header>
+
+  <div class="gl-bas">
+    <p class="yol"><a href="katilimcilar.html">Katılımcılar</a> / Görüşmeler</p>
+    <h1 class="sayfa-baslik">Görüşmeler</h1>
+    <p class="sayfa-giris">Haydarpaşa sürecinde yer alan kişilerle yaptığımız görüşmeler.</p>
+  </div>
+
+  <div class="gl-liste" id="gl-liste"></div>
+
+  <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
+
+  <script src="js/menu.js"></script>
+  <script>
+    // ============================================================
+    // GÖRÜŞME LİSTESİ — her görüşme için bir blok. Yeni görüşme eklemek için
+    // bloğu kopyalayıp yapıştırın (aralarında virgül olsun).
+    //   ad    : görüşülen kişi
+    //   unvan : ünvanı / mesleği
+    //   foto  : img/gorusmeler/ içindeki dosya (yoksa '' bırakın)
+    //   ozet  : kartta görünecek 1–2 cümle
+    //   url   : görüşme sayfasının dosya adı
+    // ============================================================
+    const GORUSMELER = [
+      { ad: 'Örnek Kişi', unvan: 'Ünvanı / Mesleği', foto: '',
+        ozet: 'Bu bir örnek karttır. Gerçek görüşme eklediğinizde bu satırları silin.',
+        url: 'gorusme-sablon.html' }
+    ];
+
+    const kutu = document.getElementById('gl-liste');
+    if (!GORUSMELER.length) {
+      const p = document.createElement('p');
+      p.className = 'gl-bos';
+      p.textContent = 'Görüşmeler yakında eklenecek.';
+      kutu.appendChild(p);
+    }
+    GORUSMELER.forEach(function (g) {
+      const k = document.createElement('a');
+      k.className = 'gl-kart';
+      k.href = g.url;
+
+      const f = document.createElement('div');
+      f.className = 'gk-foto';
+      f.setAttribute('data-harf', (g.ad || '?').charAt(0).toUpperCase());
+      if (g.foto) {
+        const img = document.createElement('img');
+        img.src = encodeURI('img/gorusmeler/' + g.foto);
+        img.alt = g.ad;
+        img.onerror = function () { img.remove(); };
+        f.appendChild(img);
+      }
+      k.appendChild(f);
+
+      const h = document.createElement('h2');
+      h.textContent = g.ad;
+      k.appendChild(h);
+
+      const u = document.createElement('p');
+      u.className = 'gk-unvan';
+      u.textContent = g.unvan || '';
+      k.appendChild(u);
+
+      if (g.ozet) {
+        const o = document.createElement('p');
+        o.className = 'ozet';
+        o.textContent = g.ozet;
+        k.appendChild(o);
+      }
+      kutu.appendChild(k);
+    });
+  </script>
+</body>
+</html>
