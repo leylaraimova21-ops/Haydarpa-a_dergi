@@ -115,12 +115,6 @@ function menuYaz() {
         panel.appendChild(ali);
       });
 
-      const hepsi = document.createElement('li');
-      const hl = menuEl('a', 'mn-hepsi', 'Tümünü gör →');
-      hl.href = g.sayfa;
-      hepsi.appendChild(hl);
-      panel.appendChild(hepsi);
-
       if (buGrup) btn.classList.add('aktif');
 
       btn.addEventListener('click', function (e) {
