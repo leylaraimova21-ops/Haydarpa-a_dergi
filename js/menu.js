@@ -54,6 +54,9 @@ const MENU = [
   }
 ];
 
+// Sağ üstteki tek başlık: açılır panel yok, doğrudan sayfasına gider.
+const MENU_SAG = { ad: 'Bizim Görüşümüz', url: 'bizim-gorusumuz.html' };
+
 // ---- yardımcılar ----
 function menuEl(tag, sinif, metin) {
   const e = document.createElement(tag);
@@ -115,6 +118,17 @@ function menuYaz() {
       li.appendChild(panel);
       ul.appendChild(li);
     });
+
+    // ---- Sağ üstteki "Bizim Görüşümüz" bağlantısı ----
+    const sagLi = menuEl('li', 'mn-sag');
+    const sagA = menuEl('a', 'mn-link', MENU_SAG.ad);
+    sagA.href = MENU_SAG.url;
+    if (yol === MENU_SAG.url) {
+      sagA.classList.add('aktif');
+      sagA.setAttribute('aria-current', 'page');
+    }
+    sagLi.appendChild(sagA);
+    ul.appendChild(sagLi);
 
     nav.appendChild(ul);
   });
