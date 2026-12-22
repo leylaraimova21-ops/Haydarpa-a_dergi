@@ -35,17 +35,7 @@ const MENU = [
       { ad: 'Haydarpaşa Garı', url: 'haydarpasa-gari.html',
         ozet: '1908\'de açılan gar binası, 1909 yangını ve tescil.' },
       { ad: 'Vapur İskelesi', url: 'vapur-iskelesi.html',
-        ozet: '1915\'te Vedat Tek tarafından yapılan iskele.' },
-      { ad: 'Savaş Yılları', url: 'savas-yillari.html',
-        ozet: '1917 cephanelik patlaması ve 1918 bombardımanı.' },
-      { ad: 'Independenta Patlaması', url: 'independenta.html',
-        ozet: '1979 tanker patlamasının gara etkisi.' },
-      { ad: 'Çatı Yangını ve Dava', url: 'yangin-ve-dava.html',
-        ozet: '2010 yangını ve açılan dava.' },
-      { ad: 'Garın Kapanışı ve Devri', url: 'kapanis-ve-devir.html',
-        ozet: '2013 son tren, 2024 devir, 2026 boşaltma.' },
-      { ad: 'Restorasyon', url: 'restorasyon.html',
-        ozet: '2016\'dan bugüne restorasyon ve 2026 test sürüşü.' }
+        ozet: '1915\'te Vedat Tek tarafından yapılan iskele.' }
     ]
   },
   {
@@ -54,7 +44,9 @@ const MENU = [
     aciklama: 'Garın işlevinin zaman içinde nasıl değiştiği ve tartışıldığı.',
     alt: [
       { ad: 'Manhattan Projesi', url: 'manhattan-projesi.html',
-        ozet: '"Haydarpaşa Manhattan Olacak" haberleri ve proje tartışması.' }
+        ozet: '"Haydarpaşa Manhattan Olacak" haberleri ve proje tartışması.' },
+      { ad: 'Restorasyon', url: 'restorasyon.html',
+        ozet: '2016\'dan bugüne restorasyon ve 2026 test sürüşü.' }
     ]
   },
   {
