@@ -185,7 +185,11 @@ footer a { color: var(--vurgu); }
 }
 
 /* ---- "Bizim Görüşümüz": solda üye fotoğrafları, sağda metin ---- */
-.kapsayici.uyeli { grid-template-columns: 380px minmax(0, 1fr); }
+.kapsayici.uyeli {
+  max-width: 1380px;
+  grid-template-columns: 380px minmax(0, 1fr);
+  padding-left: 1rem;
+}
 .uyeler h2 { margin: 0 0 .2rem; border: 0; padding: 0; font-size: 1.4rem; color: var(--yazi); }
 .uye-alt { font: .8rem var(--sans); color: var(--gri); margin: 0 0 1.2rem; }
 .uye-liste {
