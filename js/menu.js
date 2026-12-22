@@ -59,7 +59,9 @@ const MENU = [
       { ad: 'Demiryolcular', url: 'demiryolcular.html',
         ozet: 'Garda çalışmış ve demiryolu işlevinin sürmesini isteyenler.' },
       { ad: 'Haydarpaşa Dayanışması', url: 'haydarpasa-dayanismasi.html',
-        ozet: '2005\'te kurulan Haydarpaşa Dayanışması.' }
+        ozet: '2005\'te kurulan Haydarpaşa Dayanışması.' },
+      { ad: 'Görüşmeler', url: 'gorusmeler.html',
+        ozet: 'Süreçte yer alan kişilerle yaptığımız görüşmeler.' }
     ]
   }
 ];
@@ -204,7 +206,19 @@ function grupKartlariYaz() {
   });
 }
 
+// ---- Logo: "Yaşayan Miras" üstte, "Haydarpaşa ve Çevresi" altta ----
+// Kapaktaki (a.logo) ve alt sayfalardaki (.ust-bar a.baslik) logoyu değiştirir.
+function logoYaz() {
+  document.querySelectorAll('a.logo, .ust-bar a.baslik').forEach(function (a) {
+    a.textContent = '';
+    a.classList.add('lg-iki');
+    a.appendChild(menuEl('span', 'lg-ust', 'Yaşayan Miras'));
+    a.appendChild(menuEl('span', 'lg-alt', 'Haydarpaşa ve Çevresi'));
+  });
+}
+
 function menuBaslat() {
+  logoYaz();
   menuYaz();
   bolumKartlariYaz();
   grupKartlariYaz();
