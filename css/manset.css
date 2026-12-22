@@ -1,0 +1,70 @@
+/* ============================================================
+   MANŞET — ana sayfadaki Tarihçe başlığı
+   (etiket, büyük başlık, italik alt metin, "Devamını oku", yazar satırı)
+   ============================================================ */
+.manset { margin: 0 0 1.8rem; }
+
+.manset .manset-etiket {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding-bottom: .35rem;
+  font: 600 .74rem var(--sans);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #555;
+  border-bottom: 2px solid #ff9d1c;
+}
+
+.manset .manset-baslik {
+  margin: 0 0 .9rem;
+  padding: 0;
+  border: 0;
+  color: var(--yazi);
+  font: 700 clamp(2.2rem, 4.8vw, 3.7rem)/1.05 var(--serif);
+  letter-spacing: -.01em;
+}
+
+.manset .manset-alt {
+  margin: 0 0 1.4rem;
+  max-width: 34em;
+  font: italic 400 1.15rem/1.75 var(--serif);
+  color: #777;
+}
+
+.manset .manset-satir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+}
+
+.manset .manset-oku {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font: 600 1.05rem var(--sans);
+  color: var(--yazi);
+  text-decoration: none;
+}
+.manset .manset-oku::before {
+  content: "›";
+  color: #ff9d1c;
+  font-size: 1.6em;
+  line-height: 1;
+}
+.manset .manset-oku:hover { color: var(--vurgu); }
+
+.manset .manset-by {
+  font: .72rem var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #777;
+}
+.manset .manset-by em {
+  margin: 0 .3rem 0 .2rem;
+  font: italic 700 .82rem var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #555;
+}
