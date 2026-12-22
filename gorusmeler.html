@@ -18,13 +18,14 @@
     <nav data-menu></nav>
   </header>
 
-  <div class="gl-bas">
+  <main class="gl-sayfa">
     <p class="yol"><a href="katilimcilar.html">Katılımcılar</a> / Görüşmeler</p>
-    <h1 class="sayfa-baslik">Görüşmeler</h1>
-    <p class="sayfa-giris">Haydarpaşa sürecinde yer alan kişilerle yaptığımız görüşmeler.</p>
-  </div>
-
-  <div class="gl-liste" id="gl-liste"></div>
+    <div class="gm-etiket">
+      <strong>Görüşmeler</strong>
+      <span>Katılımcı Görüşmeleri · Alan Araştırması</span>
+    </div>
+    <div id="gl-liste"></div>
+  </main>
 
   <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
 
@@ -33,32 +34,42 @@
     // ============================================================
     // GÖRÜŞME LİSTESİ — her görüşme için bir blok. Yeni görüşme eklemek için
     // bloğu kopyalayıp yapıştırın (aralarında virgül olsun).
-    //   ad    : görüşülen kişi
-    //   unvan : ünvanı / mesleği
-    //   foto  : img/gorusmeler/ içindeki dosya (yoksa '' bırakın)
-    //   ozet  : kartta görünecek 1–2 cümle
-    //   url   : görüşme sayfasının dosya adı
+    //   ad        : görüşülen kişi
+    //   unvan     : ünvanı / mesleği
+    //   foto      : img/gorusmeler/ içindeki dosya (yoksa '' bırakın)
+    //   tarih     : görüşme tarihi
+    //   etiketler : gri kutucuklar, ör. ['demiryolu', 'lojman']
+    //   baslik    : görüşmenin başlığı
+    //   ozet      : 1–2 cümlelik özet
+    //   alinti    : şeftali kutudaki kısa alıntı (istemezseniz '' bırakın)
+    //   url       : görüşme sayfasının dosya adı
     // ============================================================
     const GORUSMELER = [
       { ad: 'Örnek Kişi', unvan: 'Ünvanı / Mesleği', foto: '',
-        ozet: 'Bu bir örnek karttır. Gerçek görüşme eklediğinizde bu satırları silin.',
+        tarih: 'Aralık 2026', etiketler: ['demiryolu', 'lojman'],
+        baslik: 'Görüşmenin başlığı buraya gelir',
+        ozet: 'Bu bir örnek kayıttır. Gerçek görüşme eklediğinizde bu bloğu silin.',
+        alinti: 'Görüşmeden seçilmiş kısa bir alıntı burada görünür.',
         url: 'gorusme-sablon.html' }
     ];
 
+    function el(tag, sinif, metin) {
+      const e = document.createElement(tag);
+      if (sinif) e.className = sinif;
+      if (metin) e.textContent = metin;
+      return e;
+    }
+
     const kutu = document.getElementById('gl-liste');
     if (!GORUSMELER.length) {
-      const p = document.createElement('p');
-      p.className = 'gl-bos';
-      p.textContent = 'Görüşmeler yakında eklenecek.';
-      kutu.appendChild(p);
+      kutu.appendChild(el('p', 'gl-bos', 'Görüşmeler yakında eklenecek.'));
     }
     GORUSMELER.forEach(function (g) {
-      const k = document.createElement('a');
-      k.className = 'gl-kart';
-      k.href = g.url;
+      const oge = el('article', 'gl-oge');
 
-      const f = document.createElement('div');
-      f.className = 'gk-foto';
+      // ---- sol künye ----
+      const gk = el('div', 'gk');
+      const f = el('div', 'gk-foto');
       f.setAttribute('data-harf', (g.ad || '?').charAt(0).toUpperCase());
       if (g.foto) {
         const img = document.createElement('img');
@@ -67,24 +78,38 @@
         img.onerror = function () { img.remove(); };
         f.appendChild(img);
       }
-      k.appendChild(f);
-
-      const h = document.createElement('h2');
-      h.textContent = g.ad;
-      k.appendChild(h);
-
-      const u = document.createElement('p');
-      u.className = 'gk-unvan';
-      u.textContent = g.unvan || '';
-      k.appendChild(u);
-
-      if (g.ozet) {
-        const o = document.createElement('p');
-        o.className = 'ozet';
-        o.textContent = g.ozet;
-        k.appendChild(o);
+      gk.appendChild(f);
+      const h = el('h2', 'gk-ad');
+      const ha = el('a', '', g.ad); ha.href = g.url;
+      h.appendChild(ha);
+      gk.appendChild(h);
+      gk.appendChild(el('p', 'gk-unvan', g.unvan || ''));
+      if (g.tarih || (g.etiketler && g.etiketler.length)) gk.appendChild(el('hr', 'gk-ayrac'));
+      if (g.tarih) gk.appendChild(el('p', 'gk-tarih', g.tarih));
+      if (g.etiketler && g.etiketler.length) {
+        const ul = el('ul', 'gk-etiketler');
+        g.etiketler.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+        gk.appendChild(ul);
       }
-      kutu.appendChild(k);
+      oge.appendChild(gk);
+
+      // ---- sağ metin ----
+      const sag = el('div', 'gl-sag');
+      const b = el('h2', 'gl-baslik');
+      const ba = el('a', '', g.baslik || g.ad); ba.href = g.url;
+      b.appendChild(ba);
+      sag.appendChild(b);
+      if (g.ozet) sag.appendChild(el('p', 'gl-ozet', g.ozet));
+      if (g.alinti) {
+        const q = el('div', 'gl-alinti');
+        q.appendChild(el('p', '', g.alinti));
+        sag.appendChild(q);
+      }
+      const oku = el('a', 'gl-oku', 'Görüşmeyi oku'); oku.href = g.url;
+      sag.appendChild(oku);
+      oge.appendChild(sag);
+
+      kutu.appendChild(oge);
     });
   </script>
 </body>
