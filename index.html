@@ -12,6 +12,7 @@
   <!-- TimelineJS (Knight Lab) ve bizim siyah-turuncu temamız -->
   <link rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
   <link rel="stylesheet" href="css/kronoloji.css">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
 
@@ -30,14 +31,7 @@
 
     <div class="hero-ust">
       <a class="logo" href="index.html">Haydarpaşa <em>ve Çevresi</em></a>
-      <nav class="menu">
-        <a href="index.html">Ana sayfa</a>
-        <a href="yeldegirmeni.html">Lojmanlar</a>
-        <a href="yanginlar.html">Yangın ve Restorasyon</a>
-        <a href="dayanisma.html">Dayanışma</a>
-        <a href="gorseller.html">Sanat</a>
-        <a href="kaynakca.html">Kaynakça</a>
-      </nav>
+      <nav class="menu" data-menu></nav>
     </div>
 
     <p class="hero-alt">KIRMIZI AKS e-dergisi · Sayı 1 </p>
@@ -66,35 +60,14 @@
         <p>Haydarpaşa–İzmit demiryolunun yapımı 1871'de başladı. İlk gar binasının temeli 1872'de atıldı, hat işletmeye açıldı ve bölge, Anadolu'yu İstanbul'a bağlayan demiryolunun denizle buluştuğu nokta olarak önem kazandı. Bugünkü gar binasının temeli 30 Mayıs 1906'da atıldı. Alman mimarlar Otto Ritter ve Helmuth Cuno'nun tasarladığı yapıyı Philipp Holzmann firması inşa etti. Gar, 19 Ağustos 1908'de hizmete açıldı ve İstanbul–Bağdat demiryolunun başlangıç noktası oldu.</p>
         <p>Yapı, 1917'deki cephanelik patlaması ve 1979'daki Independenta tanker patlaması gibi olaylarda ciddi hasar gördü, her seferinde onarılarak ayakta kaldı. 28 Kasım 2010'da çatıda çıkan yangın ve 19 Haziran 2013'te son trenin kalkmasıyla gar yeni bir sürece girdi. 2005'te kurulan Haydarpaşa Dayanışması, bu süreçte garın kamusal kimliğinin korunması için çalışmalarını sürdürdü.</p>
         <p>Restorasyon çalışmaları 2016'da başladı. Gar, 2024'te Kültür ve Turizm Bakanlığı'na devredildi. Haziran 2026'da cephelerdeki restorasyon tamamlandı, 12 Aralık 2026'da yapılan test sürüşüyle gar 13 yıl sonra yeniden bir trene kavuştu.</p>
-        <a class="devam" href="yanginlar.html">Devamını oku →</a>
+        <a class="devam" href="katmanlasma.html">Devamını oku →</a>
       </section>
 
       <section class="bolum">
         <div class="bolum-baslik">
           <h2>Bölümler</h2>
         </div>
-        <div class="kartlar">
-          <a class="kart" href="yeldegirmeni.html">
-            <h2>Lojmanlar</h2>
-            <p>Gar çevresindeki lojmanlar ve sakinleri.</p>
-          </a>
-          <a class="kart" href="yanginlar.html">
-            <h2>Yangın ve Restorasyon</h2>
-            <p>Haydarpaşa'da yaşanan yangınlar ve restorasyon süreci.</p>
-          </a>
-          <a class="kart" href="dayanisma.html">
-            <h2>Dayanışma</h2>
-            <p>Etkinlikler, tango dayanışması ve haberler.</p>
-          </a>
-          <a class="kart" href="gorseller.html">
-            <h2>Sanat</h2>
-            <p>Arşiv fotoğrafları, videolar ve sanat çalışmaları.</p>
-          </a>
-          <a class="kart" href="kaynakca.html">
-            <h2>Kaynakça</h2>
-            <p>Kaynaklar ve görsel kredileri.</p>
-          </a>
-        </div>
+        <div class="kartlar gruplar" data-bolumler></div>
       </section>
 
     </main>
@@ -140,7 +113,6 @@
     <div class="videolar-ic">
       <div class="videolar-ust">
         <h2>Öne Çıkan Videolar</h2>
-        <a href="gorseller.html">Tüm videolar →</a>
       </div>
       <div class="videolar-govde">
         <div class="vid-ana">
@@ -155,13 +127,14 @@
     </div>
   </section>
 
-  <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi</footer>
+  <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
 
   <script async defer crossorigin="anonymous"
           src="https://connect.facebook.net/tr_TR/sdk.js#xfbml=1&version=v23.0"></script>
 
   <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
   <script src="js/kronoloji.js"></script>
+  <script src="js/menu.js"></script>
 
   <script>
     // ---- Kronoloji ----
