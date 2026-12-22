@@ -1,0 +1,155 @@
+/* ============================================================
+   MENÜ — üç başlık + açılır alt başlıklar, alt sayfa stilleri
+   (js/menu.js bu yapıyı oluşturur)
+   ============================================================ */
+
+/* ---- Alt sayfalardaki logo: ana sayfadaki gibi ---- */
+.ust-bar .baslik {
+  font: 700 clamp(1.2rem, 2.2vw, 1.6rem) var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--yazi);
+}
+.ust-bar .baslik em { font-style: normal; font-weight: 400; color: var(--vurgu); }
+
+footer a { color: var(--vurgu); }
+
+/* ---- Üç başlık ---- */
+.mn {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.6rem;
+}
+.mn-oge { position: relative; }
+
+.mn-baslik {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: 600 .95rem var(--sans);
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+}
+.mn-baslik:hover,
+.mn-baslik[aria-expanded="true"],
+.mn-baslik.aktif { color: var(--acik); }
+.mn-ok { font-size: .7em; transition: transform .15s; }
+.mn-baslik[aria-expanded="true"] .mn-ok { transform: rotate(180deg); }
+
+/* ---- Açılan alt başlıklar ---- */
+.mn-alt {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: .4rem 0;
+  position: absolute;
+  top: 100%;
+  left: -.9rem;
+  z-index: 50;
+  min-width: 270px;
+  max-width: calc(100vw - 2rem);
+  background: rgba(18,12,8,.95);
+  border-top: 2px solid #ff7a00;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.4);
+}
+.mn-oge.acik .mn-alt { display: block; }
+.mn-oge:last-child .mn-alt { left: auto; right: -.9rem; }
+
+.mn-alt li a {
+  display: block;
+  padding: .5rem 1rem;
+  font: 500 .9rem var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+  white-space: normal;
+  color: #fff;
+  border: 0;
+}
+.mn-alt li a:hover { background: rgba(255,122,0,.2); color: var(--acik); }
+.mn-alt li a[aria-current="page"] { color: var(--acik); border: 0; }
+.mn-alt li a.mn-hepsi {
+  margin-top: .3rem;
+  border-top: 1px solid rgba(255,255,255,.18);
+  color: var(--acik);
+  font-weight: 600;
+}
+
+/* ---- Alt sayfaların beyaz üst çubuğunda ---- */
+.ust-bar .mn-baslik {
+  font: 500 .8rem var(--sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #222;
+  text-shadow: none;
+}
+.ust-bar .mn-baslik:hover,
+.ust-bar .mn-baslik[aria-expanded="true"] { color: var(--vurgu); }
+.ust-bar .mn-baslik.aktif { color: var(--vurgu); box-shadow: inset 0 -2px 0 var(--vurgu); }
+.ust-bar .mn-alt {
+  background: #fff;
+  border: 1px solid var(--cizgi);
+  border-top: 2px solid var(--vurgu);
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+}
+.ust-bar .mn-alt li a { color: #222; }
+.ust-bar .mn-alt li a:hover { background: #f6f3ef; color: var(--vurgu); }
+.ust-bar .mn-alt li a[aria-current="page"] { color: var(--vurgu); }
+.ust-bar .mn-alt li a.mn-hepsi { color: var(--vurgu); border-top-color: var(--cizgi); }
+
+/* telefonda kapaktaki menü kaydırmasın, açılır paneller kesilmesin */
+@media (max-width: 900px) {
+  .hero .menu { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
+  .mn { gap: .3rem 1.2rem; }
+}
+
+/* ---- Ana sayfadaki üç başlık kartı ---- */
+.kartlar.gruplar { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grup-kart {
+  padding: 1.2rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 4px;
+}
+.grup-kart h2 { margin: 0 0 .6rem; border: 0; padding: 0; font-size: 1.3rem; }
+.grup-kart h2 a { color: var(--yazi); text-decoration: none; }
+.grup-kart h2 a:hover { color: var(--vurgu); }
+.grup-kart ul { list-style: none; margin: 0; padding: 0; }
+.grup-kart li { border-top: 1px solid var(--cizgi); }
+.grup-kart li a {
+  display: block;
+  padding: .45rem 0;
+  font: 500 .92rem var(--sans);
+  color: #333;
+  text-decoration: none;
+}
+.grup-kart li a:hover { color: var(--vurgu); }
+
+/* ---- Alt başlık sayfaları ---- */
+.yol { margin: 0 0 .4rem; font: .8rem var(--sans); color: var(--gri); }
+.yol a { color: var(--vurgu); text-decoration: none; }
+.yol a:hover { text-decoration: underline; }
+
+.olay-liste { list-style: none; margin: 1rem 0 2rem; padding: 0; }
+.olay-liste li {
+  margin-bottom: .9rem;
+  padding: .15rem 0 .15rem .9rem;
+  border-left: 3px solid var(--vurgu);
+}
+.olay-liste strong {
+  display: block;
+  font: 600 .78rem var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+}
