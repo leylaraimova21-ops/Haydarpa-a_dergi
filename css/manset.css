@@ -1,33 +1,36 @@
+/* Başlık yazı tipleri (Quanta tarzı manşet için) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Poppins:wght@600&display=swap');
+
 /* ============================================================
    MANŞET — ana sayfadaki Tarihçe başlığı
    (etiket, büyük başlık, italik alt metin, "Devamını oku", yazar satırı)
    ============================================================ */
-.manset { margin: 0 0 1.8rem; }
+.manset { margin: 0 0 2rem; }
 
 .manset .manset-etiket {
   display: inline-block;
-  margin: 0 0 1.1rem;
-  padding-bottom: .35rem;
-  font: 600 .74rem var(--sans);
-  letter-spacing: .28em;
+  margin: 0 0 1.3rem;
+  padding-bottom: .4rem;
+  font: 600 .76rem var(--sans);
+  letter-spacing: .3em;
   text-transform: uppercase;
   color: #555;
   border-bottom: 2px solid #ff9d1c;
 }
 
 .manset .manset-baslik {
-  margin: 0 0 .9rem;
+  margin: 0 0 1rem;
   padding: 0;
   border: 0;
-  color: var(--yazi);
-  font: 700 clamp(2.2rem, 4.8vw, 3.7rem)/1.05 var(--serif);
-  letter-spacing: -.01em;
+  color: #1b1b1b;
+  font: 800 clamp(2.5rem, 5.4vw, 4.2rem)/1.02 "Playfair Display", var(--serif);
+  letter-spacing: -.015em;
 }
 
 .manset .manset-alt {
-  margin: 0 0 1.4rem;
-  max-width: 34em;
-  font: italic 400 1.15rem/1.75 var(--serif);
+  margin: 0 0 1.6rem;
+  max-width: 33em;
+  font: italic 400 1.2rem/1.9 var(--serif);
   color: #777;
 }
 
@@ -42,28 +45,29 @@
 .manset .manset-oku {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  font: 600 1.05rem var(--sans);
-  color: var(--yazi);
+  gap: .6rem;
+  font: 600 1.1rem "Poppins", var(--sans);
+  color: #1b1b1b;
   text-decoration: none;
 }
 .manset .manset-oku::before {
   content: "›";
   color: #ff9d1c;
-  font-size: 1.6em;
+  font-size: 1.7em;
+  font-weight: 700;
   line-height: 1;
 }
 .manset .manset-oku:hover { color: var(--vurgu); }
 
 .manset .manset-by {
   font: .72rem var(--sans);
-  letter-spacing: .14em;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: #777;
+  color: #888;
 }
 .manset .manset-by em {
-  margin: 0 .3rem 0 .2rem;
-  font: italic 700 .82rem var(--serif);
+  margin: 0 .35rem 0 .2rem;
+  font: italic 700 .84rem var(--serif);
   letter-spacing: 0;
   text-transform: none;
   color: #555;
