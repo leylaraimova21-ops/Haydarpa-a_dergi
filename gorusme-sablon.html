@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görüşme · Haydarpaşa ve Çevresi · KIRMIZI AKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/gorusme.css">
+</head>
+<body>
+
+  <header class="ust-bar">
+    <a class="baslik" href="index.html">Haydarpaşa <em>ve Çevresi</em></a>
+    <nav data-menu></nav>
+  </header>
+
+  <!--
+    BU SAYFA BİR ŞABLONDUR. Her görüşme için kopyalayıp yeni bir dosya adıyla
+    kaydedin (ör. gorusme-ad-soyad.html) ve aşağıdaki "DÜZENLE" yerlerini değiştirin.
+    Fotoğrafı img/gorusmeler/ klasörüne yükleyin.
+  -->
+
+  <div class="gorusme">
+
+    <!-- ===== SOL KÜNYE ===== -->
+    <aside class="gk">
+      <!-- DÜZENLE: data-harf = isminin ilk harfi, img src = fotoğraf yolu, alt = isim -->
+      <div class="gk-foto" data-harf="A">
+        <img src="img/gorusmeler/ornek.jpg" alt="Ad Soyad" onerror="this.remove()">
+      </div>
+      <!-- DÜZENLE: isim ve ünvan -->
+      <h2 class="gk-ad">Ad Soyad</h2>
+      <p class="gk-unvan">Ünvanı / Mesleği</p>
+
+      <hr class="gk-ayrac">
+      <!-- DÜZENLE: görüşme tarihi -->
+      <p class="gk-tarih">Görüşme tarihi: gün ay yıl</p>
+      <hr class="gk-ayrac">
+
+      <!-- DÜZENLE: etiketler (istemediğinizi silin) -->
+      <ul class="gk-etiketler">
+        <li>gar</li>
+        <li>katılımcı</li>
+      </ul>
+
+      <a class="gk-hepsi" href="gorusmeler.html">Tüm görüşmeler</a>
+    </aside>
+
+    <!-- ===== ORTA: METİN ===== -->
+    <main>
+      <div class="gm-etiket">
+        <strong>Katılımcı Görüşmesi</strong>
+        <span>Alan Araştırması</span>
+      </div>
+
+      <!-- DÜZENLE: görüşmenin başlığı -->
+      <h1 class="gm-baslik">Görüşmenin başlığı buraya</h1>
+
+      <div class="gm-metin">
+        <!-- İlk paragrafın ilk harfi otomatik büyük ve turuncu olur. -->
+        <p>Görüşmenin giriş paragrafı buraya yazılır. Kişiyi ve görüşmenin bağlamını kısaca tanıtın.</p>
+
+        <!-- ALINTI KUTUSU: kutuyu istediğiniz paragrafın hemen ÖNÜNE koyun.
+             Kutu sağ kenara şeftali renkli olarak yerleşir; ilk harfi otomatik turuncu olur.
+             İstemezseniz bloğu tamamen silin. -->
+        <aside class="alinti">
+          <p>Görüşmeden öne çıkarmak istediğiniz kısa bir alıntı veya özet cümle buraya yazılır.</p>
+          <cite>— Ad Soyad</cite>
+        </aside>
+
+        <p>Metnin devamı buraya yazılır. Her yeni paragraf için ayrı bir &lt;p&gt; satırı ekleyin.</p>
+
+        <!-- SORU–CEVAP biçimi isterseniz şöyle yazın:
+        <p class="soru">Soru buraya?</p>
+        <p>Cevap buraya.</p>
+        -->
+
+        <p>Metin buraya...</p>
+      </div>
+    </main>
+
+    <div></div>
+  </div>
+
+  <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
+
+  <script src="js/menu.js"></script>
+</body>
+</html>
