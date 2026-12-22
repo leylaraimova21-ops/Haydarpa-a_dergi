@@ -9,19 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/kaynakca.css">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
 
   <header class="ust-bar">
     <a class="baslik" href="index.html">Haydarpaşa <em>ve Çevresi</em></a>
-    <nav>
-      <a href="index.html">Ana sayfa</a>
-      <a href="yeldegirmeni.html">Lojmanlar</a>
-      <a href="yanginlar.html">Yangın ve Restorasyon</a>
-      <a href="dayanisma.html">Dayanışma</a>
-      <a href="gorseller.html">Sanat</a>
-      <a href="kaynakca.html" aria-current="page">Kaynakça</a>
-    </nav>
+    <nav data-menu></nav>
   </header>
 
   <main>
@@ -33,10 +27,8 @@
 
     <h2>Web kaynakları</h2>
     <ul class="kaynak-liste">
-     
       <li>TDV İslâm Ansiklopedisi, "Haydarpaşa" maddesi. Erişim tarihi: 16 Aralık 2026. <a href="https://islamansiklopedisi.org.tr/haydarpasa" target="_blank" rel="noopener">islamansiklopedisi.org.tr/haydarpasa</a></li>
       <li>Tugay Kartal, "Raylı ulaşımın merkezi yeniden Haydarpaşa ve Sirkeci olmalıdır", K24 Kitap. Erişim tarihi: 16 Aralık 2026. <a href="https://www.k24kitap.org/tugay-kartal-rayli-ulasimin-merkezi-yeniden-haydarpasa-ve-sirkeci-olmalidir-5451" target="_blank" rel="noopener">k24kitap.org</a></li>
-      
     </ul>
 
     <h2>Görsel kredileri</h2>
@@ -46,7 +38,7 @@
     </ul>
   </main>
 
-  <footer>© KIRMIZI AKS · Restorasyon Grubu · Kocaeli Üniversitesi</footer>
+  <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi</footer>
 
   <!-- ===== PDF okuyucu (tam ekran) ===== -->
   <div class="okuyucu" id="okuyucu" role="dialog" aria-modal="true" aria-label="PDF okuyucu">
@@ -64,6 +56,7 @@
     <div class="oku-alan" id="oku-alan"></div>
   </div>
 
+  <script src="js/menu.js"></script>
   <script>
     // ============================================================
     // PDF KÜTÜPHANESİ
