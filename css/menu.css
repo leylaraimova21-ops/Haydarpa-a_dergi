@@ -194,7 +194,7 @@ a.lg-iki {
 /* ---- Fotoğraflı alt sayfa: solda fotoğraf sütunu, sağda metin ---- */
 .kapsayici.fotolu {
   max-width: 1380px;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
   gap: 2.5rem;
   padding: 1.5rem 1.5rem 2.5rem;
 }
