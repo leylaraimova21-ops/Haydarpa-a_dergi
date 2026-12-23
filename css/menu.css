@@ -191,6 +191,38 @@ a.lg-iki {
 .ust-bar .baslik .lg-ust { color: var(--yazi); }
 .ust-bar .baslik .lg-alt { color: var(--vurgu); }
 
+/* ---- Fotoğraflı alt sayfa: solda fotoğraf sütunu, sağda metin ---- */
+.kapsayici.fotolu {
+  max-width: 1380px;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 1.5rem 1.5rem 2.5rem;
+}
+.foto-sutun {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: 1.4rem;
+}
+.foto-sutun figure { margin: 0; }
+.foto-sutun img {
+  display: block;
+  width: 100%;
+  height: auto;            /* kırpma yok: CC BY-NC-ND görseller değiştirilemez */
+  border: 1px solid var(--cizgi);
+  background: #f3f0ec;
+}
+.foto-sutun figcaption {
+  margin-top: .45rem;
+  font: .78rem/1.45 var(--sans);
+  color: var(--gri);
+}
+.foto-sutun figcaption strong { color: var(--yazi); font-weight: 600; }
+@media (max-width: 900px) {
+  .kapsayici.fotolu { grid-template-columns: minmax(0, 1fr); }
+  .foto-sutun { position: static; order: 2; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+
 /* telefonda kapaktaki menü kaydırmasın, açılır paneller kesilmesin */
 @media (max-width: 900px) {
   .hero .menu { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
