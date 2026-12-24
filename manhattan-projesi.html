@@ -13,7 +13,12 @@
     /* ---- Gazete kupürü slayt gösterisi ---- */
     .kupur { position: relative; }
     @media (min-width: 901px) {
-      .kapsayici.fotolu { grid-template-columns: minmax(0, 700px) minmax(0, 1fr); }   /* sol sütun daha geniş */
+      .kapsayici.fotolu {
+        max-width: 1600px;                                   /* geniş ekranda görsel daha sola, metin daha geniş */
+        grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+        gap: 2rem;
+        padding-left: 1rem;
+      }
     }
     .kupur-sahne { position: relative; }   /* bej zemin ve çerçeve yok: görsel kendi boyutunda görünür */
     .kupur-sahne a { display: none; }
@@ -140,7 +145,10 @@
       { dosya: 'img/manhattan-2.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-3.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-4.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
+      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-6.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-7.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-8.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
     ];
     const BEKLEME_KUPUR = 5000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
 
