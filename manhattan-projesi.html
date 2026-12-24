@@ -139,7 +139,7 @@
       { dosya: 'img/manhattan-4.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
     ];
-    const BEKLEME_KUPUR = 6000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
+    const BEKLEME_KUPUR = 5000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
 
     (function () {
       const sutun = document.getElementById('kupur-sutun');
@@ -205,7 +205,6 @@
         }
         function otomatik() {
           if (liste.length < 2) return;
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           durdur();
           zamanlayici = setInterval(function () { git(sira + 1, false); }, BEKLEME_KUPUR);
         }
@@ -217,11 +216,9 @@
         if (liste.length < 2) {
           bGeri.style.display = 'none'; bIleri.style.display = 'none'; sayac.style.display = 'none';
         }
-        // Fare üstündeyken ya da odaktayken durur; okunabilsin
+        // Fare üstündeyken durur; okunabilsin
         kutu.addEventListener('mouseenter', durdur);
         kutu.addEventListener('mouseleave', otomatik);
-        kutu.addEventListener('focusin', durdur);
-        kutu.addEventListener('focusout', otomatik);
         kutu.addEventListener('keydown', function (e) {
           if (e.key === 'ArrowLeft') git(sira - 1, true);
           if (e.key === 'ArrowRight') git(sira + 1, true);
