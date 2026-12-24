@@ -40,7 +40,7 @@
     <p class="sayfa-giris">Anlattığımız yerlerin Haydarpaşa ve çevresinde nerede olduğunu buradan görebilirsiniz. Bir işarete tıklayınca kısa bilgi ve ilgili sayfanın bağlantısı açılır.</p>
 
     <div id="harita"></div>
-    <p class="harita-not">Dolu turuncu işaret konumu kesin yeri, içi beyaz işaret yaklaşık yeri gösterir.</p>
+    <p class="harita-not">Dolu işaret konumun kesin olduğunu, içi beyaz işaret yaklaşık olduğunu gösterir.</p>
 
     <ul class="yer-liste" id="yer-liste"></ul>
 
@@ -107,7 +107,7 @@
     YERLER.forEach(function (y, i) {
       const ikon = L.divIcon({
         className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12],
-        html: '<div class="pin' + (y.tahmini ? ' tahmini' : '') + '"></div>'
+        html: pinHtml(y)
       });
       const m = L.marker([y.enlem, y.boylam], { icon: ikon, title: y.ad, draggable: duzenle }).addTo(harita);
       m.bindPopup(kutuIcerik(y));
