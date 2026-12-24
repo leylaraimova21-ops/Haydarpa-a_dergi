@@ -12,20 +12,17 @@
   <style>
     /* ---- Gazete kupürü slayt gösterisi ---- */
     .kupur { position: relative; }
-    .kupur-sahne {
-      position: relative;
-      height: min(62vh, 620px);
-      background: #f3f0ec;
-      border: 1px solid var(--cizgi, #ddd);
-      overflow: hidden;
-    }
-    .kupur-sahne a { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity .6s ease; pointer-events: none; }
-    .kupur-sahne a.aktif { opacity: 1; pointer-events: auto; }
+    .kupur-sahne { position: relative; }   /* bej zemin ve çerçeve yok: görsel kendi boyutunda görünür */
+    .kupur-sahne a { display: none; }
+    .kupur-sahne a.aktif { display: block; animation: kupurGel .6s ease; }
+    @keyframes kupurGel { from { opacity: 0; } to { opacity: 1; } }
     .kupur-sahne img {
-      width: 100%; height: 100%;
+      display: block;
+      width: 100%; height: auto;
+      max-height: 78vh;
       object-fit: contain;      /* kupür kırpılmaz, tamamı görünür */
-      border: 0; background: transparent;
+      background: transparent;
+      border: 1px solid var(--cizgi, #ddd);
     }
     .kupur-ok {
       position: absolute; top: 50%; transform: translateY(-50%);
@@ -41,7 +38,6 @@
     .kupur-noktalar { display: flex; align-items: center; margin-top: .4rem; }
     .kupur-sayac { margin-left: auto; font: .75rem var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
     .kupur-ipucu { font: .72rem var(--sans, 'Inter', sans-serif); color: var(--gri, #777); margin: .3rem 0 0; }
-    @media (max-width: 900px) { .kupur-sahne { height: 60vh; } }
   </style>
 </head>
 <body>
