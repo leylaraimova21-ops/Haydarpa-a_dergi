@@ -1,1 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harita · Haydarpaşa ve Çevresi · KIRMIZI AKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <style>
+    .harita-kutu { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem 2rem; }
+    #harita { height: 68vh; min-height: 420px; border-radius: 6px; border: 1px solid #ddd; z-index: 0; }
+    .harita-not { font: .85rem/1.6 var(--sans, 'Inter', sans-serif); color: var(--gri, #666); margin: .6rem 0 0; }
+    .yer-liste { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .5rem; }
+    .yer-liste button { width: 100%; text-align: left; font: .92rem/1.4 var(--sans, 'Inter', sans-serif); padding: .6rem .8rem; border: 1px solid #ddd; background: #fff; border-radius: 6px; cursor: pointer; }
+    .yer-liste button:hover { border-color: var(--vurgu, #c8501e); color: var(--vurgu, #c8501e); }
+    .pin { width: 22px; height: 22px; border-radius: 50%; background: var(--vurgu, #c8501e); border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.5); box-sizing: border-box; }
+    .pin.tahmini { background: #fff; border-color: var(--vurgu, #c8501e); }
+    .leaflet-popup-content { font: .9rem/1.5 var(--sans, 'Inter', sans-serif); margin: .8rem 1rem; }
+    .leaflet-popup-content strong { display: block; font-family: var(--serif, 'Source Serif 4', serif); font-size: 1.05rem; margin-bottom: .25rem; }
+    .leaflet-popup-content .tahmin-not { color: #777; font-size: .8rem; margin-top: .3rem; }
+    .leaflet-popup-content a { color: var(--vurgu, #c8501e); font-weight: 600; text-decoration: none; }
+    #duzenle-kutu { display: none; margin-top: 1rem; }
+    #duzenle-kutu textarea { width: 100%; height: 190px; font: .85rem/1.5 monospace; padding: .6rem; }
+  </style>
+</head>
+<body>
 
+  <header class="ust-bar">
+    <a class="baslik" href="index.html">Haydarpaşa <em>ve Çevresi</em></a>
+    <nav data-menu></nav>
+  </header>
+
+  <div class="harita-kutu">
+    <p class="yol"><a href="index.html">Ana sayfa</a> / Harita</p>
+    <h1 class="sayfa-baslik">Harita</h1>
+    <p class="sayfa-giris">Anlattığımız yerlerin Haydarpaşa ve çevresinde nerede olduğunu buradan görebilirsiniz. Bir işarete tıklayınca kısa bilgi ve ilgili sayfanın bağlantısı açılır.</p>
+
+    <div id="harita"></div>
+    <p class="harita-not">Dolu turuncu işaret konumu kesin yeri, içi beyaz işaret yaklaşık yeri gösterir.</p>
+
+    <ul class="yer-liste" id="yer-liste"></ul>
+
+    <div id="duzenle-kutu">
+      <p class="harita-not">Düzenleme modu: işaretleri sürükleyin, yeni koordinatlar aşağıda güncellenir. Haritaya tıklarsanız o noktanın koordinatı da gösterilir.</p>
+      <textarea id="duzenle-cikti" readonly></textarea>
+    </div>
+  </div>
+
+  <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/harita.js"></script>
+  <script src="js/menu.js"></script>
+  <script>
+    const duzenle = location.search.indexOf('duzenle') > -1;
+
+    const uydu = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: 'Görüntü: Esri, Maxar, Earthstar Geographics'
+    });
+    const sade = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap katkıda bulunanlar'
+    });
+
+    const harita = L.map('harita', { layers: [uydu], scrollWheelZoom: false }).setView([41.0020, 29.0200], 15);
+    L.control.layers({ 'Uydu': uydu, 'Sade harita': sade }, null, { collapsed: true }).addTo(harita);
+    harita.on('focus', function () { harita.scrollWheelZoom.enable(); });
+    harita.on('blur', function () { harita.scrollWheelZoom.disable(); });
+
+    const liste = document.getElementById('yer-liste');
+    const isaretler = [];
+
+    function kutuIcerik(y) {
+      let h = '<strong></strong><span class="ozet"></span>';
+      const d = document.createElement('div');
+      d.innerHTML = h;
+      d.querySelector('strong').textContent = y.ad;
+      d.querySelector('.ozet').textContent = y.ozet || '';
+      if (y.tahmini) {
+        const n = document.createElement('div');
+        n.className = 'tahmin-not';
+        n.textContent = 'Konum yaklaşıktır.';
+        d.appendChild(n);
+      }
+      if (y.url) {
+        const a = document.createElement('a');
+        a.href = y.url;
+        a.textContent = 'Sayfayı aç →';
+        const p = document.createElement('div');
+        p.style.marginTop = '.5rem';
+        p.appendChild(a);
+        d.appendChild(p);
+      }
+      return d;
+    }
+
+    function cikti() {
+      document.getElementById('duzenle-cikti').value = YERLER.map(function (y, i) {
+        const ll = isaretler[i].getLatLng();
+        return y.ad + ' → enlem: ' + ll.lat.toFixed(5) + ', boylam: ' + ll.lng.toFixed(5);
+      }).join('\n');
+    }
+
+    YERLER.forEach(function (y, i) {
+      const ikon = L.divIcon({
+        className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12],
+        html: '<div class="pin' + (y.tahmini ? ' tahmini' : '') + '"></div>'
+      });
+      const m = L.marker([y.enlem, y.boylam], { icon: ikon, title: y.ad, draggable: duzenle }).addTo(harita);
+      m.bindPopup(kutuIcerik(y));
+      m.on('dragend', cikti);
+      isaretler.push(m);
+
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = y.ad;
+      b.addEventListener('click', function () {
+        harita.flyTo(m.getLatLng(), Math.max(harita.getZoom(), 17), { duration: .8 });
+        m.openPopup();
+        document.getElementById('harita').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      li.appendChild(b);
+      liste.appendChild(li);
+    });
+
+    harita.fitBounds(L.featureGroup(isaretler).getBounds().pad(0.15));
+
+    if (duzenle) {
+      document.getElementById('duzenle-kutu').style.display = 'block';
+      cikti();
+      harita.on('click', function (e) {
+        L.popup().setLatLng(e.latlng)
+          .setContent('Koordinat: ' + e.latlng.lat.toFixed(5) + ', ' + e.latlng.lng.toFixed(5))
+          .openOn(harita);
+      });
+    }
+  </script>
+</body>
+</html>
