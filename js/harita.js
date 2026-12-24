@@ -6,10 +6,22 @@
 //  ozet   : tıklayınca açılan kutudaki kısa açıklama
 //  url    : ilgili sayfanın dosya adı (boş bırakılabilir)
 //  tahmini: true ise kutuda "konum yaklaşıktır" notu görünür
+//  renk   : (isteğe bağlı) işaretin rengi, örn. '#1f6feb'. Yazılmazsa aşağıdaki PIN_RENGI kullanılır.
 //
 // Koordinatları düzeltmek için: harita.html?duzenle adresini açın,
 // işaretleri sürükleyin, alttaki kutuda çıkan yeni koordinatları buraya yazın.
 // ============================================================
+// Tüm işaretlerin ortak rengi. Değiştirmek için sadece bu satırı düzenleyin.
+const PIN_RENGI = '#c8501e';
+
+// İşaretin HTML'i: kesin konum dolu daire, yaklaşık konum içi beyaz daire olur.
+function pinHtml(y) {
+  const r = y.renk || PIN_RENGI;
+  return y.tahmini
+    ? '<div class="pin tahmini" style="border-color:' + r + '"></div>'
+    : '<div class="pin" style="background:' + r + '"></div>';
+}
+
 const YERLER = [
   { ad: 'Khalkedon', enlem: 41.0010, boylam: 29.0235, url: 'khalkedon.html', tahmini: true,
     ozet: 'MÖ 7. yüzyılda kurulan, bölgenin bilinen en eski yerleşimi.' },
