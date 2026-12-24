@@ -142,7 +142,7 @@
       YERLER.forEach(function (y) {
         const ikon = L.divIcon({
           className: '', iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -11],
-          html: '<div class="pin' + (y.tahmini ? ' tahmini' : '') + '"></div>'
+          html: pinHtml(y)
         });
         const m = L.marker([y.enlem, y.boylam], { icon: ikon, title: y.ad }).addTo(hm);
         const d = document.createElement('div');
