@@ -67,7 +67,7 @@ const MENU = [
 ];
 
 // Sağ üstteki tek başlık: açılır panel yok, doğrudan sayfasına gider.
-const MENU_SAG = { ad: 'Bizim Görüşümüz', url: 'bizim-gorusumuz.html' };
+const MENU_SAG = { ad: 'KIRMIZI AKS görüşü', url: 'bizim-gorusumuz.html' };
 
 // ---- yardımcılar ----
 function menuEl(tag, sinif, metin) {
@@ -136,7 +136,7 @@ function menuYaz() {
       ul.appendChild(li);
     });
 
-    // ---- Sağ üstteki "Bizim Görüşümüz" bağlantısı ----
+    // ---- Sağ üstteki "KIRMIZI AKS görüşü" bağlantısı ----
     const sagLi = menuEl('li', 'mn-sag');
     const sagA = menuEl('a', 'mn-link', MENU_SAG.ad);
     sagA.href = MENU_SAG.url;
