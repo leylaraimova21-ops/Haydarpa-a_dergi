@@ -38,12 +38,7 @@
     .kupur-ok.ileri { right: .5rem; }
     .kupur-alt { margin-top: .55rem; min-height: 3.2rem; font: .78rem/1.45 var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
     .kupur-alt strong { color: var(--yazi, #111); font-weight: 600; }
-    .kupur-noktalar { display: flex; gap: .45rem; align-items: center; margin-top: .4rem; }
-    .kupur-noktalar button {
-      width: .6rem; height: .6rem; padding: 0; border-radius: 50%;
-      border: 1px solid var(--gri, #777); background: transparent; cursor: pointer;
-    }
-    .kupur-noktalar button.aktif { background: var(--vurgu, #c8501e); border-color: var(--vurgu, #c8501e); }
+    .kupur-noktalar { display: flex; align-items: center; margin-top: .4rem; }
     .kupur-sayac { margin-left: auto; font: .75rem var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
     .kupur-ipucu { font: .72rem var(--sans, 'Inter', sans-serif); color: var(--gri, #777); margin: .3rem 0 0; }
     @media (max-width: 900px) { .kupur-sahne { height: 60vh; } }
@@ -123,7 +118,7 @@
     <section>
       <h2>Kaynakça</h2>
 
-      
+      <h3>Akademik kaynaklar</h3>
       <ul class="kaynak-liste">
         <li>Yüksel, Ayça. <em>Kent Mekânında Ortak Alan Mücadelesi: Haydarpaşa Garı Örneği</em>. Yüksek lisans tezi, Mimar Sinan Güzel Sanatlar Üniversitesi, Sosyal Bilimler Enstitüsü, Sosyoloji Anabilim Dalı, Genel Sosyoloji ve Metodoloji Programı. Danışman: Doç. Dr. Derya Fırat. İstanbul, Mayıs 2019.</li>
       </ul>
@@ -146,10 +141,7 @@
       { dosya: 'img/manhattan-2.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-3.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-4.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-6.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-7.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-8.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
+      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
     ];
     const BEKLEME_KUPUR = 6000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
 
@@ -186,7 +178,6 @@
         }
 
         const baglar = [];
-        const noktalar = [];
         liste.forEach(function (k, i) {
           const a = document.createElement('a');
           a.href = k.dosya; a.target = '_blank'; a.rel = 'noopener';
@@ -196,13 +187,6 @@
           a.appendChild(im);
           sahne.insertBefore(a, bGeri);
           baglar.push(a);
-
-          const n = document.createElement('button');
-          n.type = 'button';
-          n.setAttribute('aria-label', (i + 1) + '. kupüre git');
-          n.addEventListener('click', function () { git(i, true); });
-          noktaKutu.appendChild(n);
-          noktalar.push(n);
         });
         const sayac = document.createElement('span');
         sayac.className = 'kupur-sayac';
@@ -212,7 +196,6 @@
 
         function goster() {
           baglar.forEach(function (a, i) { a.classList.toggle('aktif', i === sira); });
-          noktalar.forEach(function (n, i) { n.classList.toggle('aktif', i === sira); });
           const k = liste[sira];
           alt.innerHTML = '<strong></strong><br><span></span>';
           alt.querySelector('strong').textContent = k.baslik || '';
@@ -236,7 +219,7 @@
         bGeri.addEventListener('click', function () { git(sira - 1, true); });
         bIleri.addEventListener('click', function () { git(sira + 1, true); });
         if (liste.length < 2) {
-          bGeri.style.display = 'none'; bIleri.style.display = 'none'; noktaKutu.style.display = 'none';
+          bGeri.style.display = 'none'; bIleri.style.display = 'none'; sayac.style.display = 'none';
         }
         // Fare üstündeyken ya da odaktayken durur; okunabilsin
         kutu.addEventListener('mouseenter', durdur);
