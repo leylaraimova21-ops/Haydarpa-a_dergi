@@ -16,7 +16,11 @@
   <link rel="stylesheet" href="css/manset.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
-    #harita-mini { height: 460px; border-radius: 6px; border: 1px solid var(--cizgi, #ddd); z-index: 0; }
+    /* Harita sütunu geniş olsun diye sağ sütun büyütüldü (yalnızca bilgisayar ekranında) */
+    @media (min-width: 901px) {
+      .kapsayici { max-width: 1320px; grid-template-columns: minmax(0, 1fr) 560px; }
+    }
+    #harita-mini { height: 520px; border-radius: 6px; border: 1px solid var(--cizgi, #ddd); z-index: 0; }
     .harita-not-mini { font: .78rem/1.5 var(--sans, 'Inter', sans-serif); color: var(--gri, #666); margin: .6rem 0 .4rem; }
     .pin { width: 20px; height: 20px; border-radius: 50%; background: var(--vurgu, #c8501e); border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.5); box-sizing: border-box; }
     .pin.tahmini { background: #fff; border-color: var(--vurgu, #c8501e); }
@@ -169,7 +173,7 @@
         if (y.url !== 'selimiye-kislasi.html' && y.url !== 'kadikoy-konsili.html') gr.push(m);
       });
       // Başlangıç görünümü: gar çevresindeki küme. Daha çok yakınlaşmak için pad değerini küçültün.
-      hm.fitBounds(L.featureGroup(gr).getBounds().pad(0.05), { maxZoom: 17 });
+      hm.fitBounds(L.featureGroup(gr).getBounds().pad(0.03), { maxZoom: 17 });
     })();
 
     // ---- Slayt gösterisi ----
