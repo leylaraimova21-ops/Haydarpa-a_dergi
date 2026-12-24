@@ -14,10 +14,19 @@
   <link rel="stylesheet" href="css/kronoloji.css">
   <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/manset.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    #harita-mini { height: 460px; border-radius: 6px; border: 1px solid var(--cizgi, #ddd); z-index: 0; }
+    .harita-not-mini { font: .78rem/1.5 var(--sans, 'Inter', sans-serif); color: var(--gri, #666); margin: .6rem 0 .4rem; }
+    .pin { width: 20px; height: 20px; border-radius: 50%; background: var(--vurgu, #c8501e); border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.5); box-sizing: border-box; }
+    .pin.tahmini { background: #fff; border-color: var(--vurgu, #c8501e); }
+    .leaflet-popup-content { font: .88rem/1.5 var(--sans, 'Inter', sans-serif); margin: .8rem 1rem; }
+    .leaflet-popup-content strong { display: block; font-family: var(--serif, 'Source Serif 4', serif); font-size: 1rem; margin-bottom: .25rem; }
+    .leaflet-popup-content .tahmin-not { color: #777; font-size: .78rem; margin-top: .3rem; }
+    .leaflet-popup-content a { color: var(--vurgu, #c8501e); font-weight: 600; text-decoration: none; }
+  </style>
 </head>
 <body>
-
-  <div id="fb-root"></div>
 
   <header class="hero">
     <div class="slaytlar">
@@ -72,46 +81,22 @@
           </div>
         </header>
 
-        <p>Haydarpaşa'nın içinde bulunduğu Kadıköy yakası, MÖ 7. yüzyılda kurulan Khalkedon'dan bu yana yerleşim gören bir bölgedir. 19. yüzyılın başında Selimiye Kışlası'nın yapımıyla askeri bir nitelik kazanan çevre, Kırım Savaşı (1854–1856) sırasında hastane ve mezarlık olarak kullanıldı.</p>
-        <p>Haydarpaşa–İzmit demiryolunun yapımı 1871'de başladı. İlk gar binasının temeli 1872'de atıldı, hat işletmeye açıldı ve bölge, Anadolu'yu İstanbul'a bağlayan demiryolunun denizle buluştuğu nokta olarak önem kazandı. Bugünkü gar binasının temeli 30 Mayıs 1906'da atıldı. Alman mimarlar Otto Ritter ve Helmuth Cuno'nun tasarladığı yapıyı Philipp Holzmann firması inşa etti. Gar, 19 Ağustos 1908'de hizmete açıldı ve İstanbul–Bağdat demiryolunun başlangıç noktası oldu.</p>
-        <p>Yapı, 1917'deki cephanelik patlaması ve 1979'daki Independenta tanker patlaması gibi olaylarda ciddi hasar gördü, her seferinde onarılarak ayakta kaldı. 28 Kasım 2010'da çatıda çıkan yangın ve 19 Haziran 2013'te son trenin kalkmasıyla gar yeni bir sürece girdi. 2005'te kurulan Haydarpaşa Dayanışması, bu süreçte garın kamusal kimliğinin korunması için çalışmalarını sürdürdü.</p>
-        <p>Restorasyon çalışmaları 2016'da başladı. Gar, 2024'te Kültür ve Turizm Bakanlığı'na devredildi. Haziran 2026'da cephelerdeki restorasyon tamamlandı, 12 Aralık 2026'da yapılan test sürüşüyle gar 13 yıl sonra yeniden bir trene kavuştu.</p>
+        <p>Haydarpaşa'nın içinde bulunduğu Kadıköy yakası, MÖ 7. yüzyılda kurulan Khalkedon'dan bu yana yerleşim gören bir bölgedir. Demiryolu ve liman yapılarından önce bölge, geniş çayırlarıyla halkın dinlenmek, gezmek ve etkinlik düzenlemek için kullandığı bir mesire alanıydı. Osmanlı döneminde Haydarpaşa Çayırı, askerî birliklerin toplandığı ve eğitim yaptığı bir alan olarak da kullanıldı. 19. yüzyılın başında Selimiye Kışlası'nın yapımıyla askerî bir nitelik kazanan çevre, Kırım Savaşı (1854–1856) sırasında hastane ve mezarlık olarak kullanıldı. 1844–1846'da yapılan askerî hastane ve sonraki yıllarda kurulan Tıbbiye yapıları, bölgeyi sağlık ve eğitim işlevlerini de barındıran bir yere dönüştürdü (Aslan, 2025, s. 64–68).</p>
+        <p>Haydarpaşa–İzmit demiryolunun yapımı 1871'de başladı. İlk gar binasının temeli 1872'de atıldı, hat işletmeye açıldı ve bölge, Anadolu'yu İstanbul'a bağlayan demiryolunun denizle buluştuğu nokta olarak önem kazandı. Hattın 1873'te İzmit'e ulaşmasıyla istasyon yapıları, demiryolu tesisleri ve ulaşım altyapısı çayırların yerini almaya başladı (Kösebay Erkan ve Ahunbay, 2008, s. 14–16; Aslan, 2025, s. 68). 1899–1903 arasındaki liman ve kıyı dolgusu çalışmalarıyla deniz doldurularak rıhtımlar ve liman yapıları kuruldu; demiryolu ile deniz ulaşımı doğrudan bağlandı, Haydarpaşa yolcu taşımacılığının yanında ticaret ve yük taşımacılığının da merkezi oldu (Kösebay Erkan ve Ahunbay, 2008, s. 21; Aslan, 2025, s. 68–70).</p>
+        <p>Artan yolcu ve yük kapasitesi ilk gar binasını yetersiz bırakınca bugünkü gar binasının temeli 30 Mayıs 1906'da atıldı. Alman mimarlar Otto Ritter ve Helmuth Cuno'nun tasarladığı yapıyı Philipp Holzmann firması inşa etti. Gar, 19 Ağustos 1908'de hizmete açıldı ve İstanbul–Bağdat demiryolunun başlangıç noktası oldu. Birinci Dünya Savaşı sırasında Haydarpaşa askerî sevkiyat ve lojistik açısından önemli bir merkezdi; 1917'de liman bölgesinde meydana gelen cephanelik patlaması ve ardından çıkan yangın gar binasına, özellikle çatısına ve kulelerine ağır hasar verdi (Aslan, 2025, s. 71, 126; Kösebay Erkan, 2013, s. 99–100). Onarım projeleri 1925'te başladı ve 1930'larda özgün çatıya yakın bir çözüm uygulandı; gar siluetine yeniden kavuştu. 1950'lerde limanın genişletilmesiyle yeni rıhtımlar, depolar ve silolar yapıldı, kıyı dolguları arttı (Pürsüz, 2023, s. 24–26).</p>
+        <p>1979'daki Independenta tanker kazasında Haydarpaşa açıklarında meydana gelen patlama ve yangın, gar binasında da hasara yol açtı; pencere camları ve tarihî vitraylar zarar gördü (Aslan, 2025, s. 126–127). 28 Kasım 2010'da çatıda çıkan yangın, yaklaşık bir yüzyıl sonra çatıyı ikinci kez ağır biçimde tahrip etti ve yapının geleceğine dair tartışmaları artırdı (Kösebay Erkan, 2013, s. 99–101). 2012'de ana hat, 2013'te banliyö seferleri durduruldu; 19 Haziran 2013'te son trenin kalkmasıyla gar yeni bir sürece girdi (Aslan, 2025, s. 131–132). 2005'te kurulan Haydarpaşa Dayanışması, bu süreçte garın kamusal kimliğinin korunması için çalışmalarını sürdürdü.</p>
+        <p>2018'den itibaren yapılan arkeolojik kazılarda farklı dönemlere ait mimari kalıntılar, hamam yapıları, eski yollar ve kıyı duvarları bulundu; bu buluntular Haydarpaşa'nın tarihinin demiryolu yapılarından çok daha eskiye uzandığını ve çok katmanlı bir alan olduğunu gösterdi (Aslan, 2025, s. 85–96). Restorasyon çalışmaları 2016'da başladı. Gar, 2024'te Kültür ve Turizm Bakanlığı'na devredildi; 2024'te belgelenen çalışmalarda çatı taşıyıcıları, arduvaz kaplama, cepheler, taş yüzeyler, doğramalar ve vitraylar ele alındı (Aslan, 2025, s. 136–137). Haziran 2026'da cephelerdeki restorasyon tamamlandı, 12 Aralık 2026'da yapılan test sürüşüyle gar 13 yıl sonra yeniden bir trene kavuştu.</p>
+        <p>Bu süreç, Haydarpaşa'nın yalnızca bir gar binasından ibaret olmadığını gösterir: bölge mesire alanından askerî, sağlık, ulaşım, ticaret ve kamusal yaşam işlevlerine uzanan bir değişim geçirmiştir. Aslan (2025) Haydarpaşa'yı İstanbul'un kültürel belleğini yansıtan tarihî bir kentsel peyzaj olarak ele alır; Kösebay Erkan ve Ahunbay (2008) ise demiryolu mirasının korunmasında yalnızca ana yapıların değil, demiryoluyla ilişkili diğer yapıların da değerlendirilmesi gerektiğini vurgular. Bu yüzden korumayı yalnızca gar binasının restorasyonuyla sınırlı tutmamak, yapının çevresiyle ilişkisini, ulaşım işlevini, tarihsel katmanlarını ve insanların hafızasındaki yerini birlikte ele almak gerekir.</p>
       </section>
 
     </main>
 
     <aside class="yan">
-      <h2>Dayanışmadan Haberler</h2>
-      <p class="yan-alt">Haydarpaşa Dayanışması</p>
-
-      <div class="sosyal">
-        <h3 class="sosyal-baslik">Facebook</h3>
-        <div class="fb-kutu">
-          <div class="fb-page"
-               data-href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/"
-               data-tabs=""
-               data-width="300"
-               data-height="100"
-               data-small-header="true"
-               data-adapt-container-width="true"
-               data-hide-cover="true"
-               data-show-facepile="false"></div>
-        </div>
-        <a class="devam" href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/" target="_blank" rel="noopener">Facebook'ta aç →</a>
-      </div>
-
-      <div class="sosyal">
-        <h3 class="sosyal-baslik">Instagram</h3>
-        <div class="ig-kutu">
-          <iframe
-            src="https://www.instagram.com/haydarpasadayanismasi/embed/?hl=tr"
-            title="Haydarpaşa Dayanışması Instagram paylaşımları"
-            loading="lazy" scrolling="no" frameborder="0" allowtransparency="true"></iframe>
-        </div>
-        <a class="devam" href="https://www.instagram.com/haydarpasadayanismasi/" target="_blank" rel="noopener">Instagram'da aç →</a>
-      </div>
-
-      <p class="fb-not">Paylaşımlar Facebook ve Instagram tarafından sunulur. Görünmüyorsa "aç" bağlantılarını kullanın.</p>
+      <h2>Harita</h2>
+      <p class="yan-alt">Anlattığımız yerler nerede?</p>
+      <div id="harita-mini"></div>
+      <p class="harita-not-mini">Bir işarete tıklayınca kısa bilgi açılır.</p>
+      <a class="devam" href="harita.html">Haritayı büyüt →</a>
     </aside>
 
   </div>
@@ -137,16 +122,53 @@
 
   <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
 
-  <script async defer crossorigin="anonymous"
-          src="https://connect.facebook.net/tr_TR/sdk.js#xfbml=1&version=v23.0"></script>
-
   <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/kronoloji.js"></script>
+  <script src="js/harita.js"></script>
   <script src="js/menu.js"></script>
 
   <script>
     // ---- Kronoloji ----
     kronolojiBaslat('timeline-embed');
+
+    // ---- Küçük harita (noktalar js/harita.js içinde) ----
+    (function () {
+      const uydu = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, attribution: 'Görüntü: Esri, Maxar, Earthstar Geographics'
+      });
+      const hm = L.map('harita-mini', { layers: [uydu], scrollWheelZoom: false });
+      const gr = [];
+      YERLER.forEach(function (y) {
+        const ikon = L.divIcon({
+          className: '', iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -11],
+          html: '<div class="pin' + (y.tahmini ? ' tahmini' : '') + '"></div>'
+        });
+        const m = L.marker([y.enlem, y.boylam], { icon: ikon, title: y.ad }).addTo(hm);
+        const d = document.createElement('div');
+        d.innerHTML = '<strong></strong><span></span>';
+        d.querySelector('strong').textContent = y.ad;
+        d.querySelector('span').textContent = y.ozet || '';
+        if (y.tahmini) {
+          const n = document.createElement('div');
+          n.className = 'tahmin-not';
+          n.textContent = 'Konum yaklaşıktır.';
+          d.appendChild(n);
+        }
+        if (y.url) {
+          const p = document.createElement('div');
+          p.style.marginTop = '.5rem';
+          const a = document.createElement('a');
+          a.href = y.url;
+          a.textContent = 'Sayfayı aç →';
+          p.appendChild(a);
+          d.appendChild(p);
+        }
+        m.bindPopup(d);
+        gr.push(m);
+      });
+      hm.fitBounds(L.featureGroup(gr).getBounds().pad(0.15));
+    })();
 
     // ---- Slayt gösterisi ----
     const kutu = document.querySelector('.slaytlar');
