@@ -137,8 +137,8 @@
       const uydu = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 19, attribution: 'Görüntü: Esri, Maxar, Earthstar Geographics'
       });
-      const hm = L.map('harita-mini', { layers: [uydu], scrollWheelZoom: false });
-      const gr = [];
+      const hm = L.map('harita-mini', { layers: [uydu], scrollWheelZoom: false, zoomSnap: 0.25 });
+      const gr = [];   // bölgeye sığdırılacak işaretler
       YERLER.forEach(function (y) {
         const ikon = L.divIcon({
           className: '', iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -11],
@@ -165,9 +165,11 @@
           d.appendChild(p);
         }
         m.bindPopup(d);
-        gr.push(m);
+        // Selimiye ve Kadıköy'deki kilise uzakta kaldığı için başlangıç görünümüne katılmaz
+        if (y.url !== 'selimiye-kislasi.html' && y.url !== 'kadikoy-konsili.html') gr.push(m);
       });
-      hm.fitBounds(L.featureGroup(gr).getBounds().pad(0.15));
+      // Başlangıç görünümü: gar çevresindeki küme. Daha çok yakınlaşmak için pad değerini küçültün.
+      hm.fitBounds(L.featureGroup(gr).getBounds().pad(0.05), { maxZoom: 17 });
     })();
 
     // ---- Slayt gösterisi ----
