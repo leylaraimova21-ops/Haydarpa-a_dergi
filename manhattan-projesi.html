@@ -9,6 +9,45 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/menu.css">
+  <style>
+    /* ---- Gazete kupürü slayt gösterisi ---- */
+    .kupur { position: relative; }
+    .kupur-sahne {
+      position: relative;
+      height: min(62vh, 620px);
+      background: #f3f0ec;
+      border: 1px solid var(--cizgi, #ddd);
+      overflow: hidden;
+    }
+    .kupur-sahne a { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+    .kupur-sahne a.aktif { opacity: 1; pointer-events: auto; }
+    .kupur-sahne img {
+      width: 100%; height: 100%;
+      object-fit: contain;      /* kupür kırpılmaz, tamamı görünür */
+      border: 0; background: transparent;
+    }
+    .kupur-ok {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%;
+      background: rgba(0,0,0,.6); color: #fff; font-size: 1.2rem; line-height: 1;
+      cursor: pointer; z-index: 2;
+    }
+    .kupur-ok:hover, .kupur-ok:focus-visible { background: var(--vurgu, #c8501e); }
+    .kupur-ok.geri { left: .5rem; }
+    .kupur-ok.ileri { right: .5rem; }
+    .kupur-alt { margin-top: .55rem; min-height: 3.2rem; font: .78rem/1.45 var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
+    .kupur-alt strong { color: var(--yazi, #111); font-weight: 600; }
+    .kupur-noktalar { display: flex; gap: .45rem; align-items: center; margin-top: .4rem; }
+    .kupur-noktalar button {
+      width: .6rem; height: .6rem; padding: 0; border-radius: 50%;
+      border: 1px solid var(--gri, #777); background: transparent; cursor: pointer;
+    }
+    .kupur-noktalar button.aktif { background: var(--vurgu, #c8501e); border-color: var(--vurgu, #c8501e); }
+    .kupur-sayac { margin-left: auto; font: .75rem var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
+    .kupur-ipucu { font: .72rem var(--sans, 'Inter', sans-serif); color: var(--gri, #777); margin: .3rem 0 0; }
+    @media (max-width: 900px) { .kupur-sahne { height: 60vh; } }
+  </style>
 </head>
 <body>
 
@@ -18,15 +57,16 @@
   </header>
 
   <div class="kapsayici fotolu">
-  <aside class="foto-sutun">
-    <figure>
-      <img src="img/manhattan-1.jpg" alt="Haydarpaşa Manhattan Olacak haberi, 2004" onerror="this.closest('figure').remove()">
-      <figcaption><strong>Başlık eklenecek</strong><br>Kaynak eklenecek</figcaption>
-    </figure>
-    <figure>
-      <img src="img/manhattan-2.jpg" alt="Haydarpaşa dönüşüm projesi" onerror="this.closest('figure').remove()">
-      <figcaption><strong>Başlık eklenecek</strong><br>Kaynak eklenecek</figcaption>
-    </figure>
+  <aside class="foto-sutun" id="kupur-sutun">
+    <div class="kupur" id="kupur" aria-roledescription="slayt gösterisi" aria-label="Manhattan projesiyle ilgili gazete kupürleri">
+      <div class="kupur-sahne" id="kupur-sahne">
+        <button type="button" class="kupur-ok geri" id="kupur-geri" aria-label="Önceki kupür">‹</button>
+        <button type="button" class="kupur-ok ileri" id="kupur-ileri" aria-label="Sonraki kupür">›</button>
+      </div>
+      <div class="kupur-alt" id="kupur-alt" aria-live="polite"></div>
+      <div class="kupur-noktalar" id="kupur-noktalar"></div>
+      <p class="kupur-ipucu">Kupürü büyütmek için üzerine tıklayın.</p>
+    </div>
   </aside>
 
   <main>
@@ -94,5 +134,121 @@
   <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
 
   <script src="js/menu.js"></script>
+  <script>
+    // ============================================================
+    // GAZETE KUPÜRLERİ — slayt gösterisi
+    // Kupür görsellerini "img/" klasörüne yükleyin ve aşağıya her biri için bir satır ekleyin.
+    //   dosya  : görselin yolu | baslik : kupürün başlığı | kaynak : gazete ve tarih
+    // Yüklenmemiş dosyalar sessizce atlanır. Satır eklemek ya da silmek serbesttir.
+    // ============================================================
+    const KUPURLER = [
+      { dosya: 'img/manhattan-1.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-2.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-3.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-4.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
+    ];
+    const BEKLEME_KUPUR = 6000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
+
+    (function () {
+      const sutun = document.getElementById('kupur-sutun');
+      const sahne = document.getElementById('kupur-sahne');
+      const alt = document.getElementById('kupur-alt');
+      const noktaKutu = document.getElementById('kupur-noktalar');
+      const bGeri = document.getElementById('kupur-geri');
+      const bIleri = document.getElementById('kupur-ileri');
+      const kutu = document.getElementById('kupur');
+
+      // Yalnızca gerçekten yüklenebilen görselleri al (sırayı koru)
+      let bekleyen = KUPURLER.length;
+      const sonuc = new Array(KUPURLER.length);
+      KUPURLER.forEach(function (k, i) {
+        const im = new Image();
+        im.onload = function () { sonuc[i] = k; bitti(); };
+        im.onerror = function () { bitti(); };
+        im.src = k.dosya;
+      });
+
+      function bitti() {
+        bekleyen--;
+        if (bekleyen === 0) baslat(sonuc.filter(Boolean));
+      }
+
+      function baslat(liste) {
+        if (!liste.length) {
+          // Hiç görsel yok: sütunu kaldır, metin tüm genişliği kullansın
+          sutun.remove();
+          document.querySelector('.kapsayici').style.gridTemplateColumns = 'minmax(0, 1fr)';
+          return;
+        }
+
+        const baglar = [];
+        const noktalar = [];
+        liste.forEach(function (k, i) {
+          const a = document.createElement('a');
+          a.href = k.dosya; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', (k.baslik || 'Kupür') + ' (yeni sekmede aç)');
+          const im = document.createElement('img');
+          im.src = k.dosya; im.alt = k.baslik || 'Gazete kupürü';
+          a.appendChild(im);
+          sahne.insertBefore(a, bGeri);
+          baglar.push(a);
+
+          const n = document.createElement('button');
+          n.type = 'button';
+          n.setAttribute('aria-label', (i + 1) + '. kupüre git');
+          n.addEventListener('click', function () { git(i, true); });
+          noktaKutu.appendChild(n);
+          noktalar.push(n);
+        });
+        const sayac = document.createElement('span');
+        sayac.className = 'kupur-sayac';
+        noktaKutu.appendChild(sayac);
+
+        let sira = 0, zamanlayici = null;
+
+        function goster() {
+          baglar.forEach(function (a, i) { a.classList.toggle('aktif', i === sira); });
+          noktalar.forEach(function (n, i) { n.classList.toggle('aktif', i === sira); });
+          const k = liste[sira];
+          alt.innerHTML = '<strong></strong><br><span></span>';
+          alt.querySelector('strong').textContent = k.baslik || '';
+          alt.querySelector('span').textContent = k.kaynak || '';
+          sayac.textContent = (sira + 1) + ' / ' + liste.length;
+        }
+        function git(i, elle) {
+          sira = (i + liste.length) % liste.length;
+          goster();
+          if (elle) yenidenBaslat();
+        }
+        function otomatik() {
+          if (liste.length < 2) return;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          durdur();
+          zamanlayici = setInterval(function () { git(sira + 1, false); }, BEKLEME_KUPUR);
+        }
+        function durdur() { if (zamanlayici) { clearInterval(zamanlayici); zamanlayici = null; } }
+        function yenidenBaslat() { durdur(); otomatik(); }
+
+        bGeri.addEventListener('click', function () { git(sira - 1, true); });
+        bIleri.addEventListener('click', function () { git(sira + 1, true); });
+        if (liste.length < 2) {
+          bGeri.style.display = 'none'; bIleri.style.display = 'none'; noktaKutu.style.display = 'none';
+        }
+        // Fare üstündeyken ya da odaktayken durur; okunabilsin
+        kutu.addEventListener('mouseenter', durdur);
+        kutu.addEventListener('mouseleave', otomatik);
+        kutu.addEventListener('focusin', durdur);
+        kutu.addEventListener('focusout', otomatik);
+        kutu.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') git(sira - 1, true);
+          if (e.key === 'ArrowRight') git(sira + 1, true);
+        });
+
+        goster();
+        otomatik();
+      }
+    })();
+  </script>
 </body>
 </html>
