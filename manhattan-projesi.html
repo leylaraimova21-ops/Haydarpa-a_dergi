@@ -12,6 +12,9 @@
   <style>
     /* ---- Gazete kupürü slayt gösterisi ---- */
     .kupur { position: relative; }
+    @media (min-width: 901px) {
+      .kapsayici.fotolu { grid-template-columns: minmax(0, 700px) minmax(0, 1fr); }   /* sol sütun daha geniş */
+    }
     .kupur-sahne { position: relative; }   /* bej zemin ve çerçeve yok: görsel kendi boyutunda görünür */
     .kupur-sahne a { display: none; }
     .kupur-sahne a.aktif { display: block; animation: kupurGel .6s ease; }
@@ -19,7 +22,7 @@
     .kupur-sahne img {
       display: block;
       width: 100%; height: auto;
-      max-height: 78vh;
+      max-height: 86vh;
       object-fit: contain;      /* kupür kırpılmaz, tamamı görünür */
       background: transparent;
       border: 1px solid var(--cizgi, #ddd);
@@ -137,12 +140,9 @@
       { dosya: 'img/manhattan-2.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-3.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
       { dosya: 'img/manhattan-4.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-6.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-7.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
-      { dosya: 'img/manhattan-8.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' },
+      { dosya: 'img/manhattan-5.jpg', baslik: 'Başlık eklenecek', kaynak: 'Kaynak eklenecek' }
     ];
-    const BEKLEME_KUPUR = 3000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
+    const BEKLEME_KUPUR = 5000;   // her kupürün ekranda kalma süresi (ms); okunabilsin diye uzun tutuldu
 
     (function () {
       const sutun = document.getElementById('kupur-sutun');
