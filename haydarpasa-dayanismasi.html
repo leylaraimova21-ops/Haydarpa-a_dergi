@@ -10,7 +10,47 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/menu.css">
   <style>
-    .dayanisma-kutu { max-width: 1160px; margin: 0 auto; padding: 0 1.2rem 2.5rem; }
+    /* ---- Görsel slayt gösterisi ---- */
+    .kupur { position: relative; }
+    @media (min-width: 901px) {
+      .kapsayici.fotolu {
+        max-width: 1400px;
+        grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+        gap: 2rem;
+        padding-left: 1rem;
+      }
+    }
+    .kupur-sahne { position: relative; }   /* bej zemin ve çerçeve yok: görsel kendi boyutunda görünür */
+    .kupur-sahne a { display: none; }
+    .kupur-sahne a.aktif { display: block; animation: kupurGel .6s ease; }
+    @keyframes kupurGel { from { opacity: 0; } to { opacity: 1; } }
+    .kupur-sahne img {
+      display: block;
+      width: 100%; height: auto;
+      max-height: 86vh;
+      object-fit: contain;      /* görsel kırpılmaz, tamamı görünür */
+      background: transparent;
+      border: 1px solid var(--cizgi, #ddd);
+    }
+    .kupur-ok {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%;
+      background: rgba(0,0,0,.6); color: #fff; font-size: 1.2rem; line-height: 1;
+      cursor: pointer; z-index: 2;
+    }
+    .kupur-ok:hover, .kupur-ok:focus-visible { background: var(--vurgu, #c8501e); }
+    .kupur-ok.geri { left: .5rem; }
+    .kupur-ok.ileri { right: .5rem; }
+    .kupur-alt { margin-top: .55rem; min-height: 3.2rem; font: .78rem/1.45 var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
+    .kupur-alt strong { color: var(--yazi, #111); font-weight: 600; }
+    .kupur-noktalar { display: flex; align-items: center; margin-top: .4rem; }
+    .kupur-sayac { margin-left: auto; font: .75rem var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
+    .kupur-ipucu { font: .72rem var(--sans, 'Inter', sans-serif); color: var(--gri, #777); margin: .3rem 0 0; }
+
+    /* ---- Haberler (Facebook / Instagram) daha küçük, sağ sütunda ---- */
+    .dayanisma-haber .sosyal-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-top: 1rem; }
+    .dayanisma-haber .sosyal { margin-bottom: 1rem; }
+    .dayanisma-haber .ig-kutu iframe { height: 480px; }
   </style>
 </head>
 <body>
@@ -22,12 +62,25 @@
     <nav data-menu></nav>
   </header>
 
-  <div class="dayanisma-kutu">
+  <div class="kapsayici fotolu">
+  <aside class="foto-sutun" id="kupur-sutun">
+    <div class="kupur" id="kupur" aria-roledescription="slayt gösterisi" aria-label="Haydarpaşa Dayanışması görselleri">
+      <div class="kupur-sahne" id="kupur-sahne">
+        <button type="button" class="kupur-ok geri" id="kupur-geri" aria-label="Önceki görsel">‹</button>
+        <button type="button" class="kupur-ok ileri" id="kupur-ileri" aria-label="Sonraki görsel">›</button>
+      </div>
+      <div class="kupur-alt" id="kupur-alt" aria-live="polite"></div>
+      <div class="kupur-noktalar" id="kupur-noktalar"></div>
+      <p class="kupur-ipucu">Görseli büyütmek için üzerine tıklayın.</p>
+    </div>
+  </aside>
+
+  <main>
     <p class="yol"><a href="katilimcilar.html">Katılımcılar</a> / Haydarpaşa Dayanışması</p>
     <h1 class="sayfa-baslik">Haydarpaşa Dayanışması</h1>
     <p class="sayfa-giris">2005'te, "Haydarpaşa Manhattan Olacak" haberlerinden kısa süre sonra kurulan Haydarpaşa Dayanışması, garın kamusal kimliğinin korunması için çalışmalarını sürdürüyor.</p>
 
-    <section>
+    <section class="dayanisma-haber">
       <h2>Dayanışmadan haberler</h2>
       <p>Dayanışmanın güncel duyuruları ve etkinlikleri, kendi Facebook ve Instagram sayfalarından buraya yansır.</p>
 
@@ -38,8 +91,8 @@
             <div class="fb-page"
                  data-href="https://www.facebook.com/p/Haydarpa%C5%9Fa-Dayan%C4%B1%C5%9Fmas%C4%B1-100064623882410/"
                  data-tabs="timeline"
-                 data-width="500"
-                 data-height="640"
+                 data-width="340"
+                 data-height="480"
                  data-small-header="true"
                  data-adapt-container-width="true"
                  data-hide-cover="true"
@@ -54,7 +107,7 @@
             <iframe
               src="https://www.instagram.com/haydarpasadayanismasi/embed/?hl=tr"
               title="Haydarpaşa Dayanışması Instagram paylaşımları"
-              style="height: 640px;"
+              style="height: 480px;"
               loading="lazy" scrolling="no" frameborder="0" allowtransparency="true"></iframe>
           </div>
           <a class="devam" href="https://www.instagram.com/haydarpasadayanismasi/" target="_blank" rel="noopener">Instagram'da aç →</a>
@@ -63,6 +116,7 @@
 
       <p class="fb-not">Paylaşımlar Facebook ve Instagram tarafından sunulur. Görünmüyorsa "aç" bağlantılarını kullanın.</p>
     </section>
+  </main>
   </div>
 
   <footer>© KIRMIZI AKS · Tarihi Çevre Koruma ve Restorasyon Tasarımı Grubu · Kocaeli Üniversitesi · <a href="kaynakca.html">Kaynakça</a></footer>
@@ -70,5 +124,115 @@
   <script async defer crossorigin="anonymous"
           src="https://connect.facebook.net/tr_TR/sdk.js#xfbml=1&version=v23.0"></script>
   <script src="js/menu.js"></script>
+  <script>
+    // ============================================================
+    // GÖRSELLER — slayt gösterisi (Manhattan Projesi sayfasındakiyle aynı)
+    // Görselleri "img/" klasörüne dayanisma-1.jpg, dayanisma-2.jpg ... adlarıyla yükleyin.
+    // Yüklenmemiş dosyalar sessizce atlanır. Satır eklemek ya da silmek serbesttir.
+    // Tek bir görsele özel başlık/kaynak için:
+    //   { dosya: 'img/dayanisma-2.jpg', baslik: 'Özel başlık', kaynak: 'Özel kaynak' }
+    // ============================================================
+    const GENEL_BASLIK = 'Haydarpaşa Dayanışması etkinliklerinden görseller';
+    const GENEL_KAYNAK = 'Kaynak: Haydarpaşa Dayanışması';
+    const KUPURLER = [
+      { dosya: 'img/dayanisma-1.jpg' },
+      { dosya: 'img/dayanisma-2.jpg' },
+      { dosya: 'img/dayanisma-3.jpg' },
+      { dosya: 'img/dayanisma-4.jpg' },
+      { dosya: 'img/dayanisma-5.jpg' },
+      { dosya: 'img/dayanisma-6.jpg' },
+      { dosya: 'img/dayanisma-7.jpg' },
+      { dosya: 'img/dayanisma-8.jpg' }
+    ];
+    const BEKLEME_KUPUR = 3000;   // her görselin ekranda kalma süresi (ms)
+
+    (function () {
+      const sutun = document.getElementById('kupur-sutun');
+      const sahne = document.getElementById('kupur-sahne');
+      const alt = document.getElementById('kupur-alt');
+      const noktaKutu = document.getElementById('kupur-noktalar');
+      const bGeri = document.getElementById('kupur-geri');
+      const bIleri = document.getElementById('kupur-ileri');
+      const kutu = document.getElementById('kupur');
+
+      // Yalnızca gerçekten yüklenebilen görselleri al (sırayı koru)
+      let bekleyen = KUPURLER.length;
+      const sonuc = new Array(KUPURLER.length);
+      KUPURLER.forEach(function (k, i) {
+        const im = new Image();
+        im.onload = function () { sonuc[i] = k; bitti(); };
+        im.onerror = function () { bitti(); };
+        im.src = k.dosya;
+      });
+
+      function bitti() {
+        bekleyen--;
+        if (bekleyen === 0) baslat(sonuc.filter(Boolean));
+      }
+
+      function baslat(liste) {
+        if (!liste.length) {
+          // Hiç görsel yok: sütunu kaldır, metin tüm genişliği kullansın
+          sutun.remove();
+          document.querySelector('.kapsayici').style.gridTemplateColumns = 'minmax(0, 1fr)';
+          return;
+        }
+
+        const baglar = [];
+        liste.forEach(function (k, i) {
+          const a = document.createElement('a');
+          a.href = k.dosya; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', (k.baslik || GENEL_BASLIK) + ' (yeni sekmede aç)');
+          const im = document.createElement('img');
+          im.src = k.dosya; im.alt = k.baslik || GENEL_BASLIK;
+          a.appendChild(im);
+          sahne.insertBefore(a, bGeri);
+          baglar.push(a);
+        });
+        const sayac = document.createElement('span');
+        sayac.className = 'kupur-sayac';
+        noktaKutu.appendChild(sayac);
+
+        let sira = 0, zamanlayici = null;
+
+        function goster() {
+          baglar.forEach(function (a, i) { a.classList.toggle('aktif', i === sira); });
+          const k = liste[sira];
+          alt.innerHTML = '<strong></strong><br><span></span>';
+          alt.querySelector('strong').textContent = k.baslik || GENEL_BASLIK;
+          alt.querySelector('span').textContent = k.kaynak || GENEL_KAYNAK;
+          sayac.textContent = (sira + 1) + ' / ' + liste.length;
+        }
+        function git(i, elle) {
+          sira = (i + liste.length) % liste.length;
+          goster();
+          if (elle) yenidenBaslat();
+        }
+        function otomatik() {
+          if (liste.length < 2) return;
+          durdur();
+          zamanlayici = setInterval(function () { git(sira + 1, false); }, BEKLEME_KUPUR);
+        }
+        function durdur() { if (zamanlayici) { clearInterval(zamanlayici); zamanlayici = null; } }
+        function yenidenBaslat() { durdur(); otomatik(); }
+
+        bGeri.addEventListener('click', function () { git(sira - 1, true); });
+        bIleri.addEventListener('click', function () { git(sira + 1, true); });
+        if (liste.length < 2) {
+          bGeri.style.display = 'none'; bIleri.style.display = 'none'; sayac.style.display = 'none';
+        }
+        // Fare üstündeyken ya da odaktayken durur; okunabilsin
+        kutu.addEventListener('mouseenter', durdur);
+        kutu.addEventListener('mouseleave', otomatik);
+        kutu.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') git(sira - 1, true);
+          if (e.key === 'ArrowRight') git(sira + 1, true);
+        });
+
+        goster();
+        otomatik();
+      }
+    })();
+  </script>
 </body>
 </html>
