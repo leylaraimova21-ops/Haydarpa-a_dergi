@@ -218,6 +218,9 @@ a.lg-iki {
   color: var(--gri);
 }
 .foto-sutun figcaption strong { color: var(--yazi); font-weight: 600; }
+/* Hiç fotoğraf yoksa sütun kalkar, metin ortalanır (fotoğraf yüklenince geri gelir) */
+.kapsayici.fotolu:has(.foto-sutun):not(:has(.foto-sutun > *)) { max-width: 900px; grid-template-columns: minmax(0, 1fr); }
+.kapsayici.fotolu:has(.foto-sutun):not(:has(.foto-sutun > *)) .foto-sutun { display: none; }
 @media (max-width: 900px) {
   .kapsayici.fotolu { grid-template-columns: minmax(0, 1fr); }
   .foto-sutun { position: static; order: 2; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
