@@ -1,0 +1,38 @@
+# Haydarpaşa ve Çevresi (Yaşayan Miras)
+
+KIRMIZI AKS grubunun (Kocaeli Üniversitesi, Tarihi Çevre Koruma ve Restorasyon Tasarımı) dergi sitesi.
+Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
+
+## Çalışma biçimi
+- Site sahibi kod yazmıyor: sade anlat, teknik terimleri açıkla. Türkçe ya da Rusça yazabilir; yazdığı dilde yanıt ver.
+- Değişikliği önce tarayıcıda (bilgisayar ve telefon genişliği) kontrol et, ekran görüntüsünü göster.
+- `main` dalına ancak site sahibi onaylayınca gönder.
+- Site sahibi GitHub'dan doğrudan dosya yüklüyor: işe başlamadan önce `main`'in son halini çek.
+
+## Yapı
+- `js/menu.js`: bütün menüler ve kartlar buradan oluşur. Yeni sayfa eklenince ya da adı değişince burayı güncelle.
+- `js/kronoloji.js`: zaman çizelgesindeki olaylar. Sayfalardaki tarihlerle tutarlı olmalı.
+- `css/style.css`: genel stiller. `css/menu.css`: menü ve alt sayfalar (fotoğraf sütunu, olay listesi).
+- `kaynakca.html`: genel kaynakça ve PDF kitaplığı.
+
+## Alt sayfa düzeni
+Örnek: `restorasyon.html`, `liman-ve-demiryolu.html`.
+- Üstte yol bağlantısı (`.yol`), `h1.sayfa-baslik`, giriş (`.sayfa-giris`).
+- Sonra "Kronolojiden" (`ul.olay-liste`), "Ayrıntılı anlatım" (`h3` alt başlıklar), "Kaynakça" (`ul.kaynak-liste`).
+- Kaynaklar çelişiyorsa sona "Tarihlere dair not" eklenir.
+- Fotoğraflar solda: `.kapsayici.fotolu` içinde `aside.foto-sutun`.
+
+## Görseller
+- `img/` klasöründe, `sayfa-adi-1.jpg` biçiminde: küçük harf, boşluk ve Türkçe karakter yok.
+- Alt yazıda kaynak belirtilir. Görselleri kırpma ya da değiştirme (bazıları CC BY-NC-ND).
+
+## Metinler
+- Site sahibinin metnini koru; eklenen bilgiyi kaynağa dayandır.
+- Doğrulanamayan bilgiyi ekleme, site sahibine bildir.
+
+## Yapılacaklar (27 Aralık 2026; bitenleri sil)
+- Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `katilimcilar.html`, `demiryolcular.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
+  İlk üçü menüdeki bölümlerin liste sayfası; kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
+- "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `haydarpasa-gari.html`, `lojmanlar-islev.html`, `savas-yillari.html`, `vapur-iskelesi.html`.
+- `restorasyon.html`: `restorasyon-1.jpg` – `restorasyon-4.jpg` fotoğrafları bekleniyor. Kaynakçadaki bağlantılar
+  açılıp kontrol edilmedi. Doğrulanmayanlar: vitraylarda O. Linneman adı, 23 Eylül 2026 günü, projenin 2014 tarihi.
