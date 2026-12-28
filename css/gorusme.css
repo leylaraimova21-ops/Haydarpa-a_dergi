@@ -99,6 +99,7 @@
   letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--g-gri);
 }
+.gorusme .yol { margin-bottom: 1.2rem; }
 .gm-baslik {
   font: 700 clamp(1.7rem, 3.4vw, 2.3rem)/1.15 var(--serif, "Source Serif 4", serif);
   margin: 0 0 1.4rem;
@@ -124,6 +125,11 @@
   color: var(--g-turuncu);
   margin-bottom: 0.4rem;
 }
+
+/* Bölüm başlıkları (Kısa özet, Soru-cevap) ve sondaki not */
+.gm-metin .gm-bolum { font: 700 1.35rem/1.3 var(--serif, "Source Serif 4", serif); margin: 0 0 1rem; clear: both; }
+.gm-metin p + .gm-bolum { margin-top: 2.4rem; }
+.gm-metin .gm-not { font-size: .88rem; line-height: 1.6; color: var(--g-gri); border-top: 1px solid var(--g-cizgi); padding-top: 1rem; }
 
 /* ---- Şeftali renkli alıntı kutusu (turuncu başharfli) ---- */
 .alinti {
@@ -185,7 +191,7 @@
   margin: 0 0 1rem;
   font: 400 .95rem/1.65 var(--serif, "Source Serif 4", serif);
 }
-.gl-alinti p { margin: 0; }
+.gl-alinti p { margin: 0; display: flow-root; }
 .gl-alinti p::first-letter {
   float: left;
   font: 800 2.7rem/0.85 "Playfair Display", serif;
@@ -198,6 +204,7 @@
 }
 .gl-oku::after { content: " →"; color: var(--g-turuncu); font-weight: 600; }
 .gl-oku:hover { text-decoration: underline; }
+.gl-yakinda { color: var(--g-gri); font: italic 1.02rem/1.75 var(--serif, "Source Serif 4", serif); margin: 0; }
 .gl-bos { color: var(--g-gri); font-style: italic; text-align: center; padding: 2rem 0; }
 
 /* ---- Dar ekran ---- */

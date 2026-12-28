@@ -42,15 +42,21 @@
     //   baslik    : görüşmenin başlığı
     //   ozet      : 1–2 cümlelik özet
     //   alinti    : şeftali kutudaki kısa alıntı (istemezseniz '' bırakın)
-    //   url       : görüşme sayfasının dosya adı
+    //   url       : görüşme sayfasının dosya adı (boşsa "Görüşme metni yakında eklenecek" yazar)
     // ============================================================
     const GORUSMELER = [
-      { ad: 'Örnek Kişi', unvan: 'Ünvanı / Mesleği', foto: '',
-        tarih: 'Aralık 2026', etiketler: ['demiryolu', 'lojman'],
-        baslik: 'Görüşmenin başlığı buraya gelir',
-        ozet: 'Bu bir örnek kayıttır. Gerçek görüşme eklediğinizde bu bloğu silin.',
-        alinti: 'Görüşmeden seçilmiş kısa bir alıntı burada görünür.',
-        url: 'gorusme-sablon.html' }
+      { ad: 'Tugay Kartal', unvan: 'Eski demiryolu çalışanı', foto: '',
+        tarih: '', etiketler: ['demiryolu'],
+        baslik: '', ozet: '', alinti: '', url: '' },
+      { ad: 'Ezgi Cemre Er', unvan: 'Kültür yönetimi yüksek lisans öğrencisi, Buradan Nereye', foto: '',
+        tarih: 'Aralık 2026', etiketler: ['kent hakkı', 'kültür', 'bellek'],
+        baslik: '“O ikinci trene güvenebilmek”',
+        ozet: 'Garda hiç trene binmemiş bir kültür emekçisi, Haydarpaşa\'nın kültür sanat alanına dönüştürülmesine neden karşı çıktığını anlatıyor.',
+        alinti: 'Kültürle ulaşım birbirini dışlamak zorunda olan işlevler değil.',
+        url: 'gorusme-ezgi-cemre-er.html' },
+      { ad: 'Ayça Yüksel', unvan: 'Haydarpaşa Garı üzerine yüksek lisans tezinin yazarı', foto: '',
+        tarih: '', etiketler: ['araştırma', 'dayanışma'],
+        baslik: '', ozet: '', alinti: '', url: '' }
     ];
 
     function el(tag, sinif, metin) {
@@ -80,7 +86,7 @@
       }
       gk.appendChild(f);
       const h = el('h2', 'gk-ad');
-      const ha = el('a', '', g.ad); ha.href = g.url;
+      const ha = el(g.url ? 'a' : 'span', '', g.ad); if (g.url) ha.href = g.url;
       h.appendChild(ha);
       gk.appendChild(h);
       gk.appendChild(el('p', 'gk-unvan', g.unvan || ''));
@@ -95,6 +101,12 @@
 
       // ---- sağ metin ----
       const sag = el('div', 'gl-sag');
+      if (!g.url) {   // metni henüz gelmemiş görüşme
+        sag.appendChild(el('p', 'gl-yakinda', 'Görüşme metni yakında eklenecek.'));
+        oge.appendChild(sag);
+        kutu.appendChild(oge);
+        return;
+      }
       const b = el('h2', 'gl-baslik');
       const ba = el('a', '', g.baslik || g.ad); ba.href = g.url;
       b.appendChild(ba);

@@ -116,7 +116,7 @@ function menuYaz() {
         const ali = document.createElement('li');
         const al = menuEl('a', '', a.ad);
         al.href = a.url;
-        if (yol === a.url) { al.setAttribute('aria-current', 'page'); buGrup = true; }
+        if (yol === a.url || (a.url === 'gorusmeler.html' && yol.indexOf('gorusme-') === 0)) { al.setAttribute('aria-current', 'page'); buGrup = true; }
         ali.appendChild(al);
         panel.appendChild(ali);
       });
