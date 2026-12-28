@@ -34,7 +34,6 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 - Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `demiryolcular.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
   İlk ikisi menüdeki bölümlerin liste sayfası (örnek: `katilimcilar.html`, menüdeki adı "Katılımcılık"); kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
 - `haydarpasa-dayanismasi.html`: metin site sahibinin PDF'inden + araştırmadan. Hrant Dink Ödülü (2018) cümlesi doğrulanamadığı için konmadı.
-  `manhattan-projesi.html` sit kararını 2010 yazıyor; doğrusu 26 Nisan 2006 görünüyor.
 - `sanat.html`: yalnızca sanatla ilgili görsel ve metin olsun; `sanat-10..12.jpg` film kareleri (site sahibi gönderdi), nereden alındığı eksik; `sanat-9.jpg` (afiş) küçük, büyüğü bulunursa değişsin; `sanat-2..8.jpg` Kent ve Demiryolu sitesinden alındı, kullanım izni sorulmadı; videodaki dans buluşmasının tarihi bilinmiyor; K24 yazısının yazarı eksik.
 - "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `haydarpasa-gari.html`, `lojmanlar-islev.html`, `savas-yillari.html`.
 - `restorasyon.html`: `restorasyon-1.jpg` – `restorasyon-4.jpg` fotoğrafları bekleniyor. Kaynakçadaki bağlantılar
