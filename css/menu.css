@@ -327,3 +327,10 @@ a.lg-iki {
 .kaynak-liste{margin:.4rem 0 0;padding-left:1.2rem;font:.88rem/1.6 var(--sans);color:var(--gri)}
 .kaynak-liste li{margin:0 0 .45rem}
 .kaynak-liste a{color:var(--vurgu)}
+
+/* ---- Sanat sayfası: ekran genişliğinde kapak videosu ---- */
+.kapak-video { margin: 0; background: #111; }
+.kapak-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.kapak-video figcaption { padding: .8rem 1.5rem; font: .82rem/1.6 var(--sans); color: #bbb; }
+.kapak-video figcaption strong { display: block; color: #fff; font-size: .95rem; font-weight: 600; }
+.kapak-video figcaption a { color: var(--acik); }
