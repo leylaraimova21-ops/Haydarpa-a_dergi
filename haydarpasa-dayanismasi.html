@@ -22,15 +22,15 @@
     }
     .kupur-sahne { position: relative; }   /* bej zemin ve çerçeve yok: görsel kendi boyutunda görünür */
     .kupur-sahne a { display: none; }
-    .kupur-sahne a.aktif { display: block; animation: kupurGel .6s ease; }
+    .kupur-sahne a.aktif { display: block; aspect-ratio: 3 / 2;   /* sabit yükseklik: görsel değişince altındaki haberler oynamaz */
+      animation: kupurGel .6s ease; }
     @keyframes kupurGel { from { opacity: 0; } to { opacity: 1; } }
     .kupur-sahne img {
       display: block;
-      width: 100%; height: auto;
-      max-height: 86vh;
+      width: 100%; height: 100%;
       object-fit: contain;      /* görsel kırpılmaz, tamamı görünür */
       background: transparent;
-      border: 1px solid var(--cizgi, #ddd);
+      border: 0;
     }
     .kupur-ok {
       position: absolute; top: 50%; transform: translateY(-50%);
@@ -47,7 +47,12 @@
     .kupur-sayac { margin-left: auto; font: .75rem var(--sans, 'Inter', sans-serif); color: var(--gri, #666); }
     .kupur-ipucu { font: .72rem var(--sans, 'Inter', sans-serif); color: var(--gri, #777); margin: .3rem 0 0; }
 
-    /* ---- Haberler (Facebook / Instagram) daha küçük, sağ sütunda ---- */
+    /* ---- Haberler (Facebook / Instagram) görsellerin altında ---- */
+    #kupur-sutun { position: static; align-content: start; }
+    @media (max-width: 900px) {   /* telefonda: önce görseller, sonra metin, en altta haberler */
+      #kupur-sutun { display: contents; }
+      #kupur-sutun .dayanisma-haber { order: 3; }
+    }
     .dayanisma-haber .sosyal-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-top: 1rem; }
     .dayanisma-haber .sosyal { margin-bottom: 1rem; }
     .dayanisma-haber .ig-kutu iframe { height: 480px; }
@@ -73,12 +78,6 @@
       <div class="kupur-noktalar" id="kupur-noktalar"></div>
       <p class="kupur-ipucu">Görseli büyütmek için üzerine tıklayın.</p>
     </div>
-  </aside>
-
-  <main>
-    <p class="yol"><a href="katilimcilar.html">Katılımcılık</a> / Haydarpaşa Dayanışması</p>
-    <h1 class="sayfa-baslik">Haydarpaşa Dayanışması</h1>
-    <p class="sayfa-giris">2005'te, "Haydarpaşa Manhattan Olacak" haberlerinden kısa süre sonra kurulan Haydarpaşa Dayanışması, garın kamusal kimliğinin korunması için çalışmalarını sürdürüyor.</p>
 
     <section class="dayanisma-haber">
       <h2>Dayanışmadan haberler</h2>
@@ -116,6 +115,90 @@
 
       <p class="fb-not">Paylaşımlar Facebook ve Instagram tarafından sunulur. Görünmüyorsa "aç" bağlantılarını kullanın.</p>
     </section>
+  </aside>
+
+  <main>
+    <p class="yol"><a href="katilimcilar.html">Katılımcılık</a> / Haydarpaşa Dayanışması</p>
+    <h1 class="sayfa-baslik">Haydarpaşa Dayanışması</h1>
+    <p class="sayfa-giris">2005'te, "Haydarpaşa Manhattan Olacak" haberlerinden kısa süre sonra kurulan Haydarpaşa Dayanışması, garın kamusal kimliğinin korunması için çalışmalarını sürdürüyor.</p>
+
+    <section>
+      <h2>Kronolojiden</h2>
+      <ul class="olay-liste">
+      <li><strong>13 Mayıs 2005</strong>BTS ile Mimarlar Odası İstanbul Büyükkent Şubesi'nin basın toplantısının ardından Haydarpaşa Dayanışması kurulur.</li>
+      <li><strong>26 Nisan 2006</strong>Koruma kurulu gar ve çevresini kentsel ve tarihi sit alanı ilan eder.</li>
+      <li><strong>28 Kasım 2010</strong>Garın çatısında büyük bir yangın çıkar.</li>
+      <li><strong>5 Şubat 2012</strong>Pazar nöbetleri başlar.</li>
+      <li><strong>30 Mayıs 2013</strong>"Haydarpaşa İçin Dans Et" etkinlikleri başlar.</li>
+      <li><strong>18 Haziran 2013</strong>Son banliyö treni kalabalık bir eylemle uğurlanır.</li>
+      <li><strong>Ağustos 2015</strong>Liman ve geri sahaya ilişkin nazım imar planı iptal edilir.</li>
+      <li><strong>15 Eylül 2019</strong>400. pazar nöbeti.</li>
+      <li><strong>4 Temmuz 2021</strong>495. nöbette Dayanışma gara alınmaz.</li>
+      <li><strong>9 Temmuz 2023</strong>600. pazar nöbeti.</li>
+      <li><strong>Ağustos 2024</strong>Haydarpaşa ve Sirkeci garları 29 yıllığına Kültür ve Turizm Bakanlığı'na devredilir.</li>
+      <li><strong>15 Haziran 2025</strong>700. pazar nöbeti.</li>
+      <li><strong>17 Aralık 2026</strong>Dayanışma, test sürüşünün ardından garın aslında kaybedildiğini savunan bir açıklama yapar.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Bir garın gar kalma mücadelesi</h2>
+
+      <h3>Dönüşümün zemini (1995–2005)</h3>
+      <p>Haydarpaşa Dayanışması, garın ve geri sahasının gar işlevinden koparılarak ticaret, turizm ve tüketim alanına dönüştürülmek istenmesine karşı doğdu. Ayça Yüksel'in tezi bu girişimi 1980 sonrasının neoliberal politikaları ve TCDD’nin özelleştirilmesi süreciyle ilişkilendirir. 1995’te Booz Allen &amp; Hamilton firmasının hazırladığı rapor, personelin azaltılmasını ve kâr getirmeyen hatların kapatılmasını önerdi. 2002’de CANAC firmasına benzer içerikte bir rapor daha hazırlatıldı.</p>
+      <p>2001’de düzenlenen bir tasarım yarışmasıyla Haydarpaşa ve çevresini dönüştürme fikri ilk kez ortaya çıktı, 2003’te ise Alman BEOS firmasının planı fark edildi. 2004 bir dönüm noktası oldu: 17 Eylül tarihli 5234 sayılı yasa dönüşümün hukuki yolunu açtı, Aralık ayında da “Haydarpaşa Manhattan olacak” haberleriyle Dünya Ticaret Merkezi ve kruvaziyer liman projesi kamuoyuna yansıdı. 2005 baharında proje Cannes’daki MIPIM gayrimenkul fuarında kendini gösterdi; 5335 sayılı yasa da taşınmazların satış ve planlama yetkisini TCDD’ye verdi.</p>
+
+      <h3>Kuruluş ve ilk kazanım (2005–2006)</h3>
+      <p>13 Mayıs 2005’te Birleşik Taşımacılık Çalışanları Sendikası (BTS) ile Mimarlar Odası İstanbul Büyükkent Şubesi öncülüğünde bir basın toplantısı düzenlendi ve yedi gökdelenli gizli plan açıklandı. Bu toplantının sonucunda, 70’i aşkın bileşenin katılımıyla Haydarpaşa Dayanışması kuruldu. Böylece demiryolcuların emek mücadelesi ile mimarların kent ve koruma mücadelesi aynı çatı altında buluştu.</p>
+      <p>Dayanışma, 16–17 Haziran 2005’te bir imza kampanyası başlattı ve yaklaşık 20 bin imzayla alanın sit alanı ilan edilmesi için koruma kuruluna başvurdu. 21 Haziran’da ilk şenlikli basın açıklaması yapıldı; bir aktiviste göre katılım yaklaşık iki bin kişiydi. Ağustos ayında trenlerde ve istasyonlarda “Artık bu trene binemeyeceksiniz!” bildirileri dağıtıldı.</p>
+      <p>Mücadele ilk büyük sonucunu 26 Nisan 2006’da aldı: koruma kurulu gar ve çevresini kentsel ve tarihi sit alanı ilan etti. Eylül ayında tiyatro, sinema, seminer ve konserlerden oluşan dört günlük bir festival düzenlendi. Sit kararı 17 Kasım 2006’da ilgili kurumlara tebliğ edildi.</p>
+
+      <h3>Yasal baskı ve yangın (2008–2010)</h3>
+      <p>24 Temmuz 2008 tarihli torba yasa, özelleştirmenin önündeki son engelleri kaldırdı. Dayanışma buna “Haydarpaşa 100 Yaşında” etkinliği ve internet üzerinden yürütülen bir imza kampanyasıyla karşılık verdi. 18 Aralık 2009’da İBB Meclisi, koruma kurulu onayı alınmadan sunulan imar planını kabul etti. 28 Kasım 2010’da ise denetimsiz bir tadilat sırasında garın çatısında büyük bir yangın çıktı. BTS ve Mimarlar Odası sorumlular hakkında suç duyurusunda bulundu.</p>
+
+      <h3>Trenlerin kaldırılması ve nöbetlerin başlaması (2012)</h3>
+      <p>31 Ocak 2012’de son anahat treni protestolar eşliğinde uğurlandı. 5 Şubat’ta aktivist Aylin Tuncer ve çevresi sosyal medyadan “Occupy Haydarpaşa” çağrısı yaptı. 12 Şubat’taki ikinci buluşmayı BTS ve Mimarlar Odası da sahiplendi. İşgal eylemi zamanla her hafta yinelenen pazar nöbetine dönüştü; bunlara yaklaşık 200 hafta süren perşembe nöbetleri eklendi.</p>
+      <p>Eylül ayında TCDD, alanın değerlendirilmesi için Özelleştirme İdaresi’ne yetki verilmesini kararlaştırdı. 5 Ekim’de ilk meşaleli yürüyüş yapıldı. 15 Kasım’da ise İBB Meclisi “Haydarpaşa Port” planını onayladı.</p>
+
+      <h3>En kitlesel dönem (2013–2014)</h3>
+      <p>Şubat 2013’te planlara karşı yeni bir dava açıldı; İstanbul’da meşaleli yürüyüş, Brüksel’de destek eylemi düzenlendi. 30 Mayıs’ta “Haydarpaşa İçin Dans Et” etkinlikleri başladı. 18 Haziran’da son banliyö treni, Gezi Direnişi’nin de etkisiyle çok kalabalık bir eylemle uğurlandı.</p>
+      <p>Mayıs 2014’te mahkeme, koruma amaçlı nazım imar planının yürütmesini durdurdu. 31 Mayıs’ta gar yeniden işgal edildi. Haziran ayında restorasyon ihalesini Delta İnşaat aldı; projede yeraltı çarşısı, otopark ve çatı katı restoranı gibi eklemeler bulunuyordu.</p>
+
+      <h3>Perşembe akşamları: müzik ve dans</h3>
+      <p>Pazar nöbetleri öğleden sonra, 13.00 ile 14.00 arasında tutuluyordu. Perşembe akşamları ise merdivenler sahneye dönüştü. Dayanışma, mücadelenin sanattan ve edebiyattan kopmaması için şarkılı, türkülü, keman dinletili, jonglörlü ve danslı buluşmalar düzenledi. 50. Perşembe'de İstanbul'daki tango sanatçıları garın önünde dans etti.</p>
+      <p>10 Ekim 2013'ün afişi “Haydarpaşa için dans et” diyordu. 8 Aralık'ta profesyonel ve amatör dansçılar garda swing, lindy hop ve salsa için bir araya geldi. Bu gecelerin fotoğrafları ve afişi <a href="sanat.html">Sanat</a> sayfasında.</p>
+
+      <h3>Kısmi kazanım ve daralma (2015–2019)</h3>
+      <p>Ağustos 2015’te liman ve geri sahaya ilişkin nazım imar planı iptal edildi. Aralık ayında Ulaştırma Bakanlığı, garın gar işlevi korunarak aslına uygun biçimde restore edileceğini açıkladı. Aynı yıldan sonra siyasi baskı ortamı ve OHAL ile birlikte katılım azaldı; geriye yaklaşık 30–40 kişilik bir çekirdek grup kaldı. Buna rağmen nöbetler sürdü. Nisan 2019’da nöbetlerin 380. haftasına giriliyordu.</p>
+
+      <h3>Depo ihalesi, pandemi ve kapanan kapı (2019–2023)</h3>
+      <p>2019'da Haydarpaşa ve Sirkeci gar sahalarındaki depo alanları kültür ve sanat etkinlikleri için kiraya verildi. Dayanışma, alanların bir bütün olduğunu ve parçalanamayacağını söyleyerek 20 Ekim'de İstanbulluları gara çağırdı. Gazete Kadıköy'e göre ihale, yargı sürecinin ardından iptal edildi.</p>
+      <p>Pandemide nöbetler evlere, balkonlara, teraslara ve bahçelere, oradan da sosyal medyaya taşındı. Kısıtlamalar bitince Dayanışma 4 Temmuz 2021'de 495. nöbeti için yeniden gara geldi, ancak güvenlik görevlileri tarafından içeri alınmadı. Nöbetler yine de sürdü; 9 Temmuz 2023'te 600. haftaya ulaşıldı.</p>
+
+      <h3>700. pazar ve tahliyeler (2025)</h3>
+      <p>15 Haziran 2025'teki 700. nöbette “Haydarpaşa gardır, gar kalacak” dövizleri taşındı. Dayanışma'nın açıklamasını mimar Mücella Yapıcı okudu. Gün; bir tiyatro oyunu, tango gösterisi ve Haydarpaşa Dayanışması Korosu'nun dinletisiyle bitti.</p>
+      <p>Temmuz 2025'te demiryolcu lojmanlarının 1 Nisan 2026'ya kadar boşaltılması kararı çıktı. Dayanışma ve demiryolu çalışanları, 10 Ağustos'taki 708. hafta nöbetinde devri ve tahliyeleri protesto etti.</p>
+
+      <h3>Güncel durum (2024–2026)</h3>
+      <p>Gazete Kadıköy’ün haberlerine göre Haydarpaşa ve Sirkeci garları Ağustos 2024’te 29 yıllığına Kültür ve Turizm Bakanlığı’na devredildi; Dayanışma da Haziran 2025’te 700. pazar nöbetine ulaştı. Politika Haber’e göre Bakanlığın projesinde arkeoloji müzesi, arkeopark, sergi alanları ve kütüphane yer alıyor. Dayanışma ise demiryolu işlevinin küçültülmeden sürdürülmesini istiyor. 12 Aralık 2026’daki test tren sürüşünün ardından Dayanışma, 17 Aralık’ta yaptığı açıklamada garın aslında tamamen kaybedildiğini savundu.</p>
+
+      <h3>Haydarpaşa gardır, gar kalacak</h3>
+      <p>Haydarpaşa Dayanışması’nın hikâyesi, bir yapının yalnızca fiziksel olarak ayakta kalmasının yeterli görülmediği bir koruma mücadelesidir. Hukuki başvurular, şenlikli eylemler ve kesintisiz nöbetler aynı talepte birleşmiştir: Haydarpaşa gardır, gar kalacak. Restorasyon açısından asıl soru da yapının nasıl onarılacağı kadar, hangi işlevle yaşayacağıdır.</p>
+    </section>
+
+    <section>
+      <h2>Kaynakça</h2>
+      <ul class="kaynak-liste">
+        <li>Yüksel, Ayça. <em>Kent Mekânında Ortak Alan Mücadelesi: Haydarpaşa Garı Örneği</em>. Yüksek lisans tezi, Mimar Sinan Güzel Sanatlar Üniversitesi, İstanbul, Mayıs 2019.</li>
+        <li>"Haydarpaşa Garı Güncesi", Mimarlar Odası İstanbul Büyükkent Şubesi. Erişim tarihi: 28 Aralık 2026. <a href="https://www.mimarist.org/haydarpasa-gari-guncesi/" target="_blank" rel="noopener">mimarist.org</a></li>
+        <li>"Tango Haydarpaşa Garda Merdivenlerden Sokağa İndi", Kent ve Demiryolu, 31 Mayıs 2013. Erişim tarihi: 28 Aralık 2026. <a href="http://kentvedemiryolu.com/tango-haydarpasa-garda-merdivenlerden-sokaga-indi/" target="_blank" rel="noopener">kentvedemiryolu.com</a></li>
+        <li>Gökhan Tan, "Haydarpaşa için dans", Haber Vesaire, 9 Aralık 2013. Erişim tarihi: 28 Aralık 2026. <a href="https://www.habervesaire.com/haydarpasa-icin-dans/" target="_blank" rel="noopener">habervesaire.com</a></li>
+        <li>"Haydarpaşa Gar 700. Pazar", Kent ve Demiryolu, 16 Haziran 2025. Erişim tarihi: 28 Aralık 2026. <a href="http://kentvedemiryolu.com/haydarpasa-gar-700-pazar/" target="_blank" rel="noopener">kentvedemiryolu.com</a></li>
+        <li>"Haydarpaşa 700 haftadır nöbette", Gazete Kadıköy. Erişim tarihi: 28 Aralık 2026. <a href="https://www.gazetekadikoy.com.tr/gundem/haydarpasa-700-haftadir-nobette" target="_blank" rel="noopener">gazetekadikoy.com.tr</a></li>
+        <li>"Haydarpaşa Dayanışması tahliye kararına direniyor", Gazete Kadıköy. Erişim tarihi: 28 Aralık 2026. <a href="https://www.gazetekadikoy.com.tr/cevre/haydarpasa-dayanismasi-tahliye-kararina-direniyor" target="_blank" rel="noopener">gazetekadikoy.com.tr</a></li>
+        <li>"Haydarpaşa Dayanışması: Haydarpaşa Garı’nı yeniden kazanmıyoruz, kaybediyoruz", Politika Haber. <a href="https://politikahaber.com/haydarpasa-dayanismasi-haydarpasa-garini-yeniden-kazanmiyoruz-kaybediyoruz/" target="_blank" rel="noopener">politikahaber.com</a></li>
+      </ul>
+    </section>
   </main>
   </div>
 
@@ -147,7 +230,6 @@
     const BEKLEME_KUPUR = 3000;   // her görselin ekranda kalma süresi (ms)
 
     (function () {
-      const sutun = document.getElementById('kupur-sutun');
       const sahne = document.getElementById('kupur-sahne');
       const alt = document.getElementById('kupur-alt');
       const noktaKutu = document.getElementById('kupur-noktalar');
@@ -172,9 +254,8 @@
 
       function baslat(liste) {
         if (!liste.length) {
-          // Hiç görsel yok: sütunu kaldır, metin tüm genişliği kullansın
-          sutun.remove();
-          document.querySelector('.kapsayici').style.gridTemplateColumns = 'minmax(0, 1fr)';
+          // Hiç görsel yok: slayt kalkar, altındaki haberler kalır
+          kutu.remove();
           return;
         }
 
