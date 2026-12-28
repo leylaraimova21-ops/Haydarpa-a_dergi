@@ -33,7 +33,7 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 ## Yapılacaklar (27 Aralık 2026; bitenleri sil)
 - Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `demiryolcular.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
   İlk ikisi menüdeki bölümlerin liste sayfası (örnek: `katilimcilar.html`, menüdeki adı "Katılımcılık"); kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
-- `sanat.html`: yalnızca sanatla ilgili görsel ve metin olsun; `sanat-1..6.jpg` Kent ve Demiryolu sitesinden alındı, kullanım izni sorulmadı; videodaki dans buluşmasının tarihi bilinmiyor; K24 yazısının yazarı eksik.
+- `sanat.html`: yalnızca sanatla ilgili görsel ve metin olsun; `sanat-1..8.jpg` Kent ve Demiryolu sitesinden alındı, kullanım izni sorulmadı; videodaki dans buluşmasının tarihi bilinmiyor; K24 yazısının yazarı eksik.
 - "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `haydarpasa-gari.html`, `lojmanlar-islev.html`, `savas-yillari.html`.
 - `restorasyon.html`: `restorasyon-1.jpg` – `restorasyon-4.jpg` fotoğrafları bekleniyor. Kaynakçadaki bağlantılar
   açılıp kontrol edilmedi. Doğrulanmayanlar: vitraylarda O. Linneman adı, 23 Eylül 2026 günü, projenin 2014 tarihi.
