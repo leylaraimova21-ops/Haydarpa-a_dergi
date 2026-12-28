@@ -347,3 +347,8 @@ main.sanat { max-width: 1240px; padding: 1rem 1.5rem; }
   .sanat-blok figure { margin: 0; }
   .sanat-blok:nth-of-type(even) figure { order: -1; }
 }
+.sanat-blok figure + figure { margin-top: 1.5rem; }
+/* Film kareleri küçük dosyalar: bulanıklaşmasın diye kendi boyutundan fazla büyütülmez */
+.sanat-kareler { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; justify-content: space-between; margin-top: 1.5rem; }
+.sanat-kareler figure { margin: 0 !important; width: 336px; max-width: 100%; }
+@media (min-width: 901px) { .sanat-film { display: block; } }
