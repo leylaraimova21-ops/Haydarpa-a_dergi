@@ -344,3 +344,4 @@ a.lg-iki {
 .taniklik p { margin: 0 0 .4rem; font-style: italic; }
 .taniklik cite { font: .85rem var(--sans); color: var(--gri); }
 .taniklik cite strong { color: var(--yazi); font-weight: 600; }
+.foto-sutun .kucuk img { width: auto; max-width: 100%; }  /* küçük dosya: büyütülmez */
