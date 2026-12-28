@@ -340,3 +340,7 @@ a.lg-iki {
   .kapsayici.fotolu.sanat { max-width: 1240px; grid-template-columns: 380px minmax(0, 1fr); gap: 3rem; }
   .sanat .foto-sutun { position: static; }
 }
+.taniklik { margin: 0 0 1.4rem; padding: .2rem 0 .2rem 1.2rem; border-left: 3px solid var(--vurgu); }
+.taniklik p { margin: 0 0 .4rem; font-style: italic; }
+.taniklik cite { font: .85rem var(--sans); color: var(--gri); }
+.taniklik cite strong { color: var(--yazi); font-weight: 600; }
