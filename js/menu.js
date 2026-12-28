@@ -60,10 +60,10 @@ const MENU = [
         ozet: 'Garda çalışmış ve demiryolu işlevinin sürmesini isteyenler.' },
       { ad: 'Haydarpaşa Dayanışması', url: 'haydarpasa-dayanismasi.html',
         ozet: '2005\'te kurulan Haydarpaşa Dayanışması.' },
-      { ad: 'Görüşmeler', url: 'gorusmeler.html',
-        ozet: 'Süreçte yer alan kişilerle yaptığımız görüşmeler.' },
       { ad: 'Sanat', url: 'sanat.html',
-        ozet: 'Arşiv fotoğrafları, videolar ve Haydarpaşa\'dan esinlenen sanat çalışmaları.' }
+        ozet: 'Arşiv fotoğrafları, videolar ve Haydarpaşa\'dan esinlenen sanat çalışmaları.' },
+      { ad: 'Görüşmeler', url: 'gorusmeler.html',
+        ozet: 'Süreçte yer alan kişilerle yaptığımız görüşmeler.' }
     ]
   }
 ];
