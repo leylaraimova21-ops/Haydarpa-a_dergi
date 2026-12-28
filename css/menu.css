@@ -335,20 +335,8 @@ a.lg-iki {
 .kapak-video figcaption strong { display: block; color: #fff; font-size: .95rem; font-weight: 600; }
 .kapak-video figcaption a { color: var(--acik); }
 
-/* ---- Sanat sayfası: geniş düzen, metin ve görsel yan yana (sırayla sağda ve solda) ---- */
-main.sanat { max-width: 1240px; padding: 1rem 1.5rem; }
-.sanat-blok { margin: 0 0 2.5rem; }
-.sanat-blok h3 { margin-top: 0; }
-.sanat-blok figure { margin: 1.2rem 0 0; }
-.sanat-blok img { display: block; width: 100%; height: auto; }
-.sanat-blok figcaption { margin-top: .5rem; font: .8rem/1.5 var(--sans); color: var(--gri); }
+/* ---- Sanat sayfası: fotoğraflar solda; dosyalar küçük olduğu için sütun dar tutulur ---- */
 @media (min-width: 901px) {
-  .sanat-blok { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3.5rem; }
-  .sanat-blok figure { margin: 0; }
-  .sanat-blok:nth-of-type(even) figure { order: -1; }
+  .kapsayici.fotolu.sanat { max-width: 1240px; grid-template-columns: 380px minmax(0, 1fr); gap: 3rem; }
+  .sanat .foto-sutun { position: static; }
 }
-.sanat-blok figure + figure { margin-top: 1.5rem; }
-/* Film kareleri küçük dosyalar: bulanıklaşmasın diye kendi boyutundan fazla büyütülmez */
-.sanat-kareler { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; justify-content: space-between; margin-top: 1.5rem; }
-.sanat-kareler figure { margin: 0 !important; width: 336px; max-width: 100%; }
-@media (min-width: 901px) { .sanat-film { display: block; } }
