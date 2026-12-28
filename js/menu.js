@@ -52,7 +52,7 @@ const MENU = [
     ]
   },
   {
-    baslik: 'Katılımcılar',
+    baslik: 'Katılımcılık',
     sayfa: 'katilimcilar.html',
     aciklama: 'Haydarpaşa\'nın geleceğine dair süreçte yer alan kişi ve gruplar.',
     alt: [
@@ -61,7 +61,9 @@ const MENU = [
       { ad: 'Haydarpaşa Dayanışması', url: 'haydarpasa-dayanismasi.html',
         ozet: '2005\'te kurulan Haydarpaşa Dayanışması.' },
       { ad: 'Görüşmeler', url: 'gorusmeler.html',
-        ozet: 'Süreçte yer alan kişilerle yaptığımız görüşmeler.' }
+        ozet: 'Süreçte yer alan kişilerle yaptığımız görüşmeler.' },
+      { ad: 'Sanat', url: 'sanat.html',
+        ozet: 'Arşiv fotoğrafları, videolar ve Haydarpaşa\'dan esinlenen sanat çalışmaları.' }
     ]
   }
 ];
