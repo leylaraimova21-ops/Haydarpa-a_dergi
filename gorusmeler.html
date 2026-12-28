@@ -37,6 +37,7 @@
     //   ad        : görüşülen kişi
     //   unvan     : ünvanı / mesleği
     //   foto      : img/gorusmeler/ içindeki dosya (yoksa '' bırakın)
+    //   yakinlastir : isteğe bağlı; yüz küçük kalıyorsa fotoğrafı yuvarlakta büyütür (dosya değişmez)
     //   tarih     : görüşme tarihi
     //   etiketler : gri kutucuklar, ör. ['demiryolu', 'lojman']
     //   baslik    : görüşmenin başlığı
@@ -45,7 +46,8 @@
     //   url       : görüşme sayfasının dosya adı (boşsa "Görüşme metni yakında eklenecek" yazar)
     // ============================================================
     const GORUSMELER = [
-      { ad: 'Tugay Kartal', unvan: 'Eski demiryolu çalışanı', foto: '',
+      { ad: 'Tugay Kartal', unvan: 'Eski demiryolu çalışanı', foto: 'tugay-kartal.jpg',
+        yakinlastir: { oran: 1.7, merkez: '55% 33%' },
         tarih: '', etiketler: ['demiryolu'],
         baslik: '', ozet: '', alinti: '', url: '' },
       { ad: 'Ezgi Cemre Er', unvan: 'Kültür yönetimi yüksek lisans öğrencisi, Buradan Nereye', foto: 'ezgi-cemre-er.jpg',
@@ -81,6 +83,10 @@
         const img = document.createElement('img');
         img.src = encodeURI('img/gorusmeler/' + g.foto);
         img.alt = g.ad;
+        if (g.yakinlastir) {
+          img.style.transform = 'scale(' + g.yakinlastir.oran + ')';
+          img.style.transformOrigin = g.yakinlastir.merkez;
+        }
         img.onerror = function () { img.remove(); };
         f.appendChild(img);
       }
