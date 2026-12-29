@@ -41,5 +41,5 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 - `yeldegirmeni.html`: metin site sahibinden, tarihler araştırmadan. Fotoğraf yok. Limanın başlangıcı burada 1900, `liman-ve-demiryolu.html`'de 1899: hangisinin kalacağı sorulacak.
 - `restorasyon.html`: `restorasyon-1.jpg` – `restorasyon-4.jpg` fotoğrafları bekleniyor. Kaynakçadaki bağlantılar
   açılıp kontrol edilmedi. Doğrulanmayanlar: vitraylarda O. Linneman adı, 23 Eylül 2026 günü, projenin 2014 tarihi.
-- `vapur-iskelesi.html`: `vapur-iskelesi-1.jpg` – `vapur-iskelesi-4.jpg` eskiden yeniye sıralı; kaynakları arandı, bulunamadı (Kent ve Demiryolu ile Atılgan Blog'daki fotoğraflar farklı; Wikimedia Commons bakılamadı). 1. fotoğraf 1928 sonrası (vapurun adı Latin harfleriyle). Kaynaklardan yalnızca Kent ve Demiryolu
-  ile Gazete Kadıköy açılıp okundu; diğerleri kontrol edilmeli. Sanat Tarihi Dergisi makalesinin yazarı ve adı eksik.
+- `vapur-iskelesi.html`: `vapur-iskelesi-1.jpg` – `vapur-iskelesi-4.jpg` eskiden yeniye sıralı; kaynakları arandı, bulunamadı (Kent ve Demiryolu ile Atılgan Blog'daki fotoğraflar farklı; Wikimedia Commons bakılamadı). 1. fotoğraf 1928 sonrası (vapurun adı Latin harfleriyle). Akademik kaynaklar eklendi (29 Aralık 2026); "Erişim tarihi" olanlar açılıp okundu,
+  diğerleri kontrol edilmeli. Sakarya Üniversitesi'ndeki Vedat Tek çinileri çalışması (Başak Özerkan) okunamadı.
