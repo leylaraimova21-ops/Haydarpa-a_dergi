@@ -35,7 +35,9 @@ const MENU = [
       { ad: 'Haydarpaşa Garı', url: 'haydarpasa-gari.html',
         ozet: '1908\'de açılan gar binası, 1909 yangını ve tescil.' },
       { ad: 'Vapur İskelesi', url: 'vapur-iskelesi.html',
-        ozet: '1915\'te Vedat Tek tarafından yapılan iskele.' }
+        ozet: '1915\'te Vedat Tek tarafından yapılan iskele.' },
+      { ad: 'Yeldeğirmeni Mahallesi', url: 'yeldegirmeni.html',
+        ozet: 'Garın yanı başındaki mahalle.' }
     ]
   },
   {

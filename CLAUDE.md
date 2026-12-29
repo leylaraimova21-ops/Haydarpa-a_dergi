@@ -38,7 +38,8 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
   Ezgi Cemre Er sayfadaki metni onayladı (site sahibi bildirdi); metin değişirse yeniden onayı gerekir. Video ve ses hiç yayınlanmaz; "aramızda" dedikleri kullanılmaz.
 - `sanat.html`: yalnızca sanatla ilgili görsel ve metin olsun; `sanat-10..12.jpg` film kareleri (site sahibi gönderdi), nereden alındığı eksik; `sanat-9.jpg` (afiş) küçük, büyüğü bulunursa değişsin; `sanat-2..8.jpg` Kent ve Demiryolu sitesinden alındı, kullanım izni sorulmadı; videodaki dans buluşmasının tarihi bilinmiyor; K24 yazısının yazarı eksik.
 - "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `haydarpasa-gari.html`, `lojmanlar-islev.html`, `savas-yillari.html`.
+- `yeldegirmeni.html`: içerik site sahibinden bekleniyor.
 - `restorasyon.html`: `restorasyon-1.jpg` – `restorasyon-4.jpg` fotoğrafları bekleniyor. Kaynakçadaki bağlantılar
   açılıp kontrol edilmedi. Doğrulanmayanlar: vitraylarda O. Linneman adı, 23 Eylül 2026 günü, projenin 2014 tarihi.
-- `vapur-iskelesi.html`: `vapur-iskelesi-1.jpg` – `vapur-iskelesi-4.jpg` fotoğrafları bekleniyor. Kaynaklardan yalnızca Kent ve Demiryolu
+- `vapur-iskelesi.html`: `vapur-iskelesi-1.jpg` – `vapur-iskelesi-4.jpg` eskiden yeniye sıralı; kaynakları ve tarihleri eksik. Kaynaklardan yalnızca Kent ve Demiryolu
   ile Gazete Kadıköy açılıp okundu; diğerleri kontrol edilmeli. Sanat Tarihi Dergisi makalesinin yazarı ve adı eksik.
