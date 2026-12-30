@@ -50,7 +50,9 @@ const MENU = [
       { ad: 'Restorasyon', url: 'restorasyon.html',
         ozet: '1909\'dan 2026\'ya garın onarım ve restorasyon tarihi.' },
       { ad: 'Lojmanlar', url: 'lojmanlar-islev.html',
-        ozet: '2026\'da lojmanların boşaltılması ve lojmanların işlev sorunu.' }
+        ozet: '2026\'da lojmanların boşaltılması ve lojmanların işlev sorunu.' },
+      { ad: 'Son Haberler', url: 'son-haberler.html',
+        ozet: 'Garın işlevi ve geleceği üzerine basına yansıyan son gelişmeler.' }
     ]
   },
   {

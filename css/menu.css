@@ -345,3 +345,11 @@ a.lg-iki {
 .taniklik cite { font: .85rem var(--sans); color: var(--gri); }
 .taniklik cite strong { color: var(--yazi); font-weight: 600; }
 .foto-sutun .kucuk img { width: auto; max-width: 100%; }  /* küçük dosya: büyütülmez */
+
+/* ---- Son Haberler sayfası ---- */
+.haber { padding: 20px 0; border-bottom: 1px solid #ddd; }
+.haber:last-child { border-bottom: 0; }
+.haber h3 { margin: 4px 0 8px; }
+.haber p { margin: 0 0 8px; }
+.haber .haber-tarih { font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; color: #8b2a1f; margin: 0; }
+.haber .haber-kaynak { font-family: 'Inter', sans-serif; font-size: .82rem; color: #666; margin: 0; }
