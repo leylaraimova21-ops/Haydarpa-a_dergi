@@ -31,7 +31,7 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 - Doğrulanamayan bilgiyi ekleme, site sahibine bildir.
 
 ## Yapılacaklar (27 Aralık 2026; bitenleri sil)
-- Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
+- Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `yanginlar.html`.
   İlk ikisi menüdeki bölümlerin liste sayfası (örnek: `katilimcilar.html`, menüdeki adı "Katılımcılık"); kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
 - `haydarpasa-dayanismasi.html`: metin site sahibinin PDF'inden + araştırmadan. Hrant Dink Ödülü (2018) cümlesi doğrulanamadığı için konmadı.
 - Görüşmeler (sıra: Tugay Kartal, Ezgi Cemre Er, Ayça Yüksel): her sayfada önce kısa özet, sonra soru-cevap. Üç metin de hazır. Tugay Kartal ve Ayça Yüksel uzun metinlerin yayınını onayladı (30 Aralık 2026); metin değişirse yeniden onay gerekir; Ayça Yüksel kesintisiz metni de onayladı; videolar için onay yok.
@@ -47,4 +47,5 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
   açılıp kontrol edilmedi. Doğrulanmayanlar: vitraylarda O. Linneman adı, 23 Eylül 2026 günü, projenin 2014 tarihi.
 - `vapur-iskelesi.html`: `vapur-iskelesi-1.jpg` – `vapur-iskelesi-4.jpg` eskiden yeniye sıralı; kaynakları arandı, bulunamadı (Kent ve Demiryolu ile Atılgan Blog'daki fotoğraflar farklı; Wikimedia Commons bakılamadı). 1. fotoğraf 1928 sonrası (vapurun adı Latin harfleriyle). Akademik kaynaklar eklendi (29 Aralık 2026); "Erişim tarihi" olanlar açılıp okundu,
   diğerleri kontrol edilmeli. Sakarya Üniversitesi'ndeki Vedat Tek çinileri çalışması (Başak Özerkan) okunamadı.
+- `bizim-gorusumuz.html`: "Görüşmelerden sonra" bölümü üç görüşmeden yola çıkılarak yazıldı; alıntılar sayfalardaki metinle birebir aynı kalmalı.
 - `bizim-gorusumuz.html` sonunda "Dergilerimiz": kapağa (`img/dergi-N.jpg`) tıklayınca FlipHTML5 dergisi yeni sekmede açılır.

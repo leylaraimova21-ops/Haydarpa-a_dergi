@@ -30,8 +30,6 @@ const MENU = [
         ozet: 'İlk gar binasıyla birlikte yapılan memur ve işçi lojmanları.' },
       { ad: 'Liman ve Bağdat Demiryolu', url: 'liman-ve-demiryolu.html',
         ozet: 'Limanın imtiyazı ve liman şirketinin kuruluşu.' },
-      { ad: 'Mekteb-i Tıbbiye-i Şahane', url: 'mekteb-i-tibbiye.html',
-        ozet: '1903\'te hizmete giren tıp okulu.' },
       { ad: 'Haydarpaşa Garı', url: 'haydarpasa-gari.html',
         ozet: '1908\'de açılan gar binası, 1909 yangını ve tescil.' },
       { ad: 'Vapur İskelesi', url: 'vapur-iskelesi.html',

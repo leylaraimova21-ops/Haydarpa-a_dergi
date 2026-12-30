@@ -37,7 +37,7 @@ const YERLER = [
     ozet: 'Demiryolu çalışanlarının yaşadığı memur ve işçi lojmanları.' },
   { ad: 'Haydarpaşa Limanı', enlem: 41.00181, boylam: 29.01197, url: 'liman-ve-demiryolu.html', tahmini: true,
     ozet: 'Bağdat Demiryolu\'nun denizle buluştuğu liman.' },
-  { ad: 'Mekteb-i Tıbbiye-i Şahane', enlem: 41.00400, boylam: 29.02084, url: 'mekteb-i-tibbiye.html', tahmini: true,
+  { ad: 'Mekteb-i Tıbbiye-i Şahane', enlem: 41.00400, boylam: 29.02084, url: '', tahmini: true,
     ozet: '1903\'te hizmete giren tıp okulu.' },
   { ad: 'Haydarpaşa Garı', enlem: 40.99619, boylam: 29.01871, url: 'haydarpasa-gari.html', tahmini: false,
     ozet: '1908\'de açılan gar binası; ilk gar 1872\'de aynı yerde yapılmıştı.' },
