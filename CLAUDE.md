@@ -34,7 +34,7 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 - Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `demiryolcular.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
   İlk ikisi menüdeki bölümlerin liste sayfası (örnek: `katilimcilar.html`, menüdeki adı "Katılımcılık"); kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
 - `haydarpasa-dayanismasi.html`: metin site sahibinin PDF'inden + araştırmadan. Hrant Dink Ödülü (2018) cümlesi doğrulanamadığı için konmadı.
-- Görüşmeler (sıra: Tugay Kartal, Ezgi Cemre Er, Ayça Yüksel): her sayfada önce kısa özet, sonra soru-cevap. Üç metin de hazır. Tugay Kartal ve Ayça Yüksel sayfaları, kendilerinin herkese açık yayın onayı gelmeden gönderilmez.
+- Görüşmeler (sıra: Tugay Kartal, Ezgi Cemre Er, Ayça Yüksel): her sayfada önce kısa özet, sonra soru-cevap. Üç metin de hazır. Tugay Kartal ve Ayça Yüksel metinlerin yayınını onayladı (30 Aralık 2026); videolar için onay yok.
   Ezgi Cemre Er sayfadaki metni onayladı (site sahibi bildirdi); metin değişirse yeniden onayı gerekir. Video ve ses hiç yayınlanmaz; "aramızda" dedikleri kullanılmaz.
 - `sanat.html`: yalnızca sanatla ilgili görsel ve metin olsun; `sanat-10..12.jpg` film kareleri (site sahibi gönderdi), nereden alındığı eksik; `sanat-9.jpg` (afiş) küçük, büyüğü bulunursa değişsin; `sanat-2..8.jpg` Kent ve Demiryolu sitesinden alındı, kullanım izni sorulmadı; videodaki dans buluşmasının tarihi bilinmiyor; K24 yazısının yazarı eksik.
 - "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `haydarpasa-gari.html`, `lojmanlar-islev.html`, `savas-yillari.html`.
