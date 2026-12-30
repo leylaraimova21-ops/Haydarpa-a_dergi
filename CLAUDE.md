@@ -31,7 +31,7 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 - Doğrulanamayan bilgiyi ekleme, site sahibine bildir.
 
 ## Yapılacaklar (27 Aralık 2026; bitenleri sil)
-- Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `demiryolcular.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
+- Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `mekteb-i-tibbiye.html`, `yanginlar.html`.
   İlk ikisi menüdeki bölümlerin liste sayfası (örnek: `katilimcilar.html`, menüdeki adı "Katılımcılık"); kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
 - `haydarpasa-dayanismasi.html`: metin site sahibinin PDF'inden + araştırmadan. Hrant Dink Ödülü (2018) cümlesi doğrulanamadığı için konmadı.
 - Görüşmeler (sıra: Tugay Kartal, Ezgi Cemre Er, Ayça Yüksel): her sayfada önce kısa özet, sonra soru-cevap. Üç metin de hazır. Tugay Kartal ve Ayça Yüksel uzun metinlerin yayınını onayladı (30 Aralık 2026); metin değişirse yeniden onay gerekir; Ayça Yüksel kesintisiz metni de onayladı; videolar için onay yok.
