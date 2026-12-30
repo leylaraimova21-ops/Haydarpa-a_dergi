@@ -360,3 +360,11 @@ a.lg-iki {
 @media (max-width: 900px) {
   .haber .foto-sutun { margin-bottom: 1.2rem; grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Dergilerimiz: kapağa tıklayınca dergi yeni sekmede açılır */
+.dergi-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.6rem; }
+.dergi { display: block; color: inherit; text-decoration: none; }
+.dergi img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }
+.dergi strong { display: block; margin-top: 10px; }
+.dergi span { font-family: 'Inter', sans-serif; font-size: .82rem; color: #8b2a1f; }
+.dergi:hover span, .dergi:focus-visible span { text-decoration: underline; }

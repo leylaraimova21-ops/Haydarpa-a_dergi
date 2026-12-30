@@ -45,3 +45,4 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
   açılıp kontrol edilmedi. Doğrulanmayanlar: vitraylarda O. Linneman adı, 23 Eylül 2026 günü, projenin 2014 tarihi.
 - `vapur-iskelesi.html`: `vapur-iskelesi-1.jpg` – `vapur-iskelesi-4.jpg` eskiden yeniye sıralı; kaynakları arandı, bulunamadı (Kent ve Demiryolu ile Atılgan Blog'daki fotoğraflar farklı; Wikimedia Commons bakılamadı). 1. fotoğraf 1928 sonrası (vapurun adı Latin harfleriyle). Akademik kaynaklar eklendi (29 Aralık 2026); "Erişim tarihi" olanlar açılıp okundu,
   diğerleri kontrol edilmeli. Sakarya Üniversitesi'ndeki Vedat Tek çinileri çalışması (Başak Özerkan) okunamadı.
+- `bizim-gorusumuz.html` sonunda "Dergilerimiz": kapağa (`img/dergi-N.jpg`) tıklayınca FlipHTML5 dergisi yeni sekmede açılır. İkinci derginin bağlantısı site sahibinden bekleniyor.

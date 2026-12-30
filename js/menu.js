@@ -85,7 +85,8 @@ function menuEl(tag, sinif, metin) {
 
 // ---- Açılır menü (kapaktaki ve alt sayfalardaki) ----
 function menuYaz() {
-  const yol = location.pathname.split('/').pop() || 'index.html';
+  let yol = location.pathname.split('/').pop() || 'index.html';
+  if (yol.indexOf('.') === -1) yol += '.html'; // Netlify adresin sonundaki .html'i kaldırabiliyor
 
   document.querySelectorAll('[data-menu]').forEach(function (nav) {
     const ul = menuEl('ul', 'mn');
