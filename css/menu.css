@@ -353,3 +353,10 @@ a.lg-iki {
 .haber p { margin: 0 0 8px; }
 .haber .haber-tarih { font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; color: #8b2a1f; margin: 0; }
 .haber .haber-kaynak { font-family: 'Inter', sans-serif; font-size: .82rem; color: #666; margin: 0; }
+.haber .foto-sutun { position: static; align-content: start; }
+@media (min-width: 901px) {
+  .fotolu-haber { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 2rem; }
+}
+@media (max-width: 900px) {
+  .haber .foto-sutun { margin-bottom: 1.2rem; grid-template-columns: minmax(0, 1fr); }
+}
