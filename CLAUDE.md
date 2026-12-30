@@ -38,7 +38,9 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
   Ezgi Cemre Er sayfadaki metni onayladı (site sahibi bildirdi); metin değişirse yeniden onayı gerekir. Video ve ses hiç yayınlanmaz; "aramızda" dedikleri kullanılmaz.
 - `sanat.html`: yalnızca sanatla ilgili görsel ve metin olsun; `sanat-10..12.jpg` film kareleri (site sahibi gönderdi), nereden alındığı eksik; `sanat-9.jpg` (afiş) küçük, büyüğü bulunursa değişsin; `sanat-2..8.jpg` Kent ve Demiryolu sitesinden alındı, kullanım izni sorulmadı; videodaki dans buluşmasının tarihi bilinmiyor; K24 yazısının yazarı eksik.
 - `son-haberler.html`: haberler yeniden eskiye; hepsi açılıp okundu (30 Aralık 2026). Yeni haber en üste eklenir, "Son güncelleme" tarihi değiştirilir.
-- "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `haydarpasa-gari.html`, `savas-yillari.html`.
+- "Metin buraya..." yazan sayfalar: `gorusme-sablon.html`, `savas-yillari.html`.
+- `haydarpasa-gari.html`: `haydarpasa-gari-1.jpg` – `haydarpasa-gari-10.jpg` grubun Canva sunumundan (DAHXPPEfZVM); kaynaklar sunumdaki gibi, Manap (2019) tezi açılmadı. Metin Kösebay Erkan (2013), Bilgili (2016), Mimarlar Odası raporu ve sunumdan (30 Aralık 2026).
+  Sunumdan alınmayanlar: peron ve hat sayıları, Linneman vitrayları, deprem için delikli taş (doğrulanmadı).
 - `lojmanlar-islev.html`: metin ve haberler araştırmadan (30 Aralık 2026, hepsi açılıp okundu). 1 Nisan 2026'dan sonra lojmanlara ne olduğu ve mahkemenin son kararı bulunamadı. `lojmanlar.html` talimatı hâlâ "Mart 2026" diye veriyor (haberler: 23 Temmuz 2025).
 - `yeldegirmeni.html`: metin site sahibinden, tarihler araştırmadan. Fotoğraf yok. Limanın başlangıcı burada 1900, `liman-ve-demiryolu.html`'de 1899: hangisinin kalacağı sorulacak.
 - `restorasyon.html`: `restorasyon-1.jpg` – `restorasyon-9.jpg` grubun Canva sunumundan alındı; kaynaklar sunumdaki gibi, tezler açılıp bakılmadı. Kaynakçadaki bağlantılar
