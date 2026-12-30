@@ -31,8 +31,9 @@ Düz HTML, CSS ve JavaScript; derleme adımı yok. Site dili Türkçe.
 - Doğrulanamayan bilgiyi ekleme, site sahibine bildir.
 
 ## Yapılacaklar (27 Aralık 2026; bitenleri sil)
-- Boş sayfalar: `islev-sorunu.html`, `katmanlasma.html`, `yanginlar.html`.
-  İlk ikisi menüdeki bölümlerin liste sayfası (örnek: `katilimcilar.html`, menüdeki adı "Katılımcılık"); kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
+- Boş sayfa: `yanginlar.html` (menüde yok).
+  Bölümlerin liste sayfaları (`katmanlasma.html`, `islev-sorunu.html`, `katilimcilar.html`): kartlar `<div data-grup="Bölüm adı"></div>` ile oluşur.
+- Netlify ücretsiz plan: ayda 300 kredi, her yayın 15 kredi. Kredi biterse site kapanır; düzeltmeleri biriktirip tek seferde yayınla.
 - `haydarpasa-dayanismasi.html`: metin site sahibinin PDF'inden + araştırmadan. Hrant Dink Ödülü (2018) cümlesi doğrulanamadığı için konmadı.
 - Görüşmeler (sıra: Tugay Kartal, Ezgi Cemre Er, Ayça Yüksel): her sayfada önce kısa özet, sonra soru-cevap. Üç metin de hazır. Tugay Kartal ve Ayça Yüksel uzun metinlerin yayınını onayladı (30 Aralık 2026); metin değişirse yeniden onay gerekir; Ayça Yüksel kesintisiz metni de onayladı; görüşme videolarının (YouTube, ana sayfa) yayınına da izin var (site sahibi bildirdi).
   Ezgi Cemre Er sayfadaki metni onayladı (site sahibi bildirdi); metin değişirse yeniden onayı gerekir. Video ve ses hiç yayınlanmaz; "aramızda" dedikleri kullanılmaz.
