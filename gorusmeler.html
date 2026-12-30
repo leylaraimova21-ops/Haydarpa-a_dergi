@@ -46,20 +46,26 @@
     //   url       : görüşme sayfasının dosya adı (boşsa "Görüşme metni yakında eklenecek" yazar)
     // ============================================================
     const GORUSMELER = [
-      { ad: 'Tugay Kartal', unvan: 'Eski demiryolu çalışanı', foto: 'tugay-kartal.jpg',
+      { ad: 'Tugay Kartal', unvan: 'Emekli demiryolcu, Haydarpaşa Dayanışması', foto: 'tugay-kartal.jpg',
         yakinlastir: { oran: 1.7, merkez: '55% 33%' },
-        tarih: '', etiketler: ['demiryolu'],
-        baslik: '', ozet: '', alinti: '', url: '' },
+        tarih: 'Aralık 2026', etiketler: ['demiryolu', 'dayanışma', 'lojman', 'bellek'],
+        baslik: '“Yapılar işlevleriyle beraber yaşıyor”',
+        ozet: 'Babası da Haydarpaşa\'da çalışmış bir demiryolcu, dayanışmanın kuruluşunu, gar binasındaki yaşamı ve "yaşayan gar" düşüncesini anlatıyor.',
+        alinti: 'Tango Haydarpaşa\'ya trenler kadar yakışıyor desem yalan olmaz.',
+        url: 'gorusme-tugay-kartal.html' },
       { ad: 'Ezgi Cemre Er', unvan: 'Kültür yönetimi yüksek lisans öğrencisi, Buradan Nereye', foto: 'ezgi-cemre-er.jpg',
         tarih: 'Aralık 2026', etiketler: ['kent hakkı', 'kültür', 'bellek'],
         baslik: '“O ikinci trene güvenebilmek”',
         ozet: 'Garda hiç trene binmemiş bir kültür emekçisi, Haydarpaşa\'nın kültür sanat alanına dönüştürülmesine neden karşı çıktığını anlatıyor.',
         alinti: 'Ben Kadıköylüyüm, beni etkiledi. Bana kimse bunun hakkında bir şey sormadı.',
         url: 'gorusme-ezgi-cemre-er.html' },
-      { ad: 'Ayça Yüksel', unvan: 'Haydarpaşa Garı üzerine yüksek lisans tezinin yazarı', foto: 'ayca-yuksel.jpg',
+      { ad: 'Ayça Yüksel', unvan: 'Sosyolog, Haydarpaşa Garı üzerine yüksek lisans tezinin yazarı', foto: 'ayca-yuksel.jpg',
         yakinlastir: { oran: 1.157, merkez: '46.5% 55.3%' },
-        tarih: '', etiketler: ['araştırma', 'dayanışma'],
-        baslik: '', ozet: '', alinti: '', url: '' }
+        tarih: 'Aralık 2026', etiketler: ['kamusal mekân', 'kent hakkı', 'dayanışma'],
+        baslik: '“Haydarpaşa Garı işlevini kaybetmemiş bir mekândı”',
+        ozet: 'Tezini yazmak için gittiği dayanışmada kalan bir sosyolog, mücadelenin neden yirmi yıldır sürdüğünü ve trenle vapurun bağı kopunca kentin ne kaybettiğini anlatıyor.',
+        alinti: 'Haydarpaşa\'da trenden inip vapura binmek de kamusal bir pratik.',
+        url: 'gorusme-ayca-yuksel.html' }
     ];
 
     function el(tag, sinif, metin) {
